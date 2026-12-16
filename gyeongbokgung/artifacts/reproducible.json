@@ -1,42 +1,89 @@
 {
-  "method": "상위 저장소 루트에서 git ls-files -z -- 경로/로 얻은 파일의 현재 내용만 두 새 폴더에 복사. 각각 npm ci 뒤 npm run build. 경로 목록, 바이트 수, SHA-256을 작업 폴더와 대조.",
+  "method": "검토 전 상태라 삭제된 파일을 제외하고 아직 추가되지 않은 코드와 조각 대장·출처, 검증 JSON도 포함했다. added·removed 참조. 상위 저장소 루트에서 git ls-files -z -- 경로/로 얻은 목록을 기준으로 대상 경로의 현재 내용을 두 새 폴더에 복사. 각각 npm ci 뒤 npm run build. 경로 목록, 바이트 수, SHA-256을 작업 폴더와 대조.",
   "node": "v26.8.1",
   "npm": "11.19.0",
   "platform": "darwin-arm64",
-  "trackedCount": 173,
+  "candidate": true,
+  "added": [
+    "artifacts/before-fix3/build.json",
+    "artifacts/before-fix3/perf-chrome-phone.json",
+    "artifacts/before-fix3/perf-chrome-retina.json",
+    "artifacts/before-fix3/perf-chrome-walk-phone.json",
+    "artifacts/before-fix3/perf-chrome-walk-retina.json",
+    "artifacts/before-fix3/perf-chromium-phone.json",
+    "artifacts/before-fix3/perf-chromium-retina.json",
+    "artifacts/before-fix3/perf-webkit-unavailable.json",
+    "artifacts/before-fix3/resources.json",
+    "artifacts/before-fix3/size.json",
+    "artifacts/before-fix3/startup.json",
+    "artifacts/before-fix3/test.json",
+    "artifacts/before-fix3/tile-normals.json",
+    "artifacts/carving-comparison.json",
+    "artifacts/relief-bake.json",
+    "scripts/compare-carvings.mjs",
+    "scripts/tile-normals.mjs",
+    "src/render/carvings/library-art.ts",
+    "src/render/carvings/twin-dragons.ts"
+  ],
+  "removed": [],
+  "trackedCount": 333,
+  "copiedCount": 352,
   "prefix": "gyeongbokgung-web/",
   "generated": [
     "data/buildings.json",
-    "data/inscriptions.woff2",
-    "public/fonts/OFL.html",
-    "public/fonts/OFL.txt"
+    "public/fonts/OFL.html"
   ],
   "lockSha256": "dc9166791787a58f090df9f7f7db91b55e12708350529e2fae0f2cbd10c41f60",
+  "publicLinks": {
+    "README.md": 71,
+    "REPORT.md": 105,
+    "data/carvings.md": 39
+  },
   "reference": {
     "dist": {
-      "assets/directions-KzAa2DZM.js": {
-        "sha256": "91516384ebe31d926f4138da922b27dad8cc0f357b274ccb3c78b69866a32e13",
-        "bytes": 358215
+      "THIRD_PARTY_LICENSES.txt": {
+        "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
+        "bytes": 5542
       },
-      "assets/index-BvPi307X.js": {
-        "sha256": "11cdf567235bdc7d197d710fcf5cdb3f08cd3b213989fc48520144f73c1325b7",
-        "bytes": 498285
+      "assets/directions-D3_GCQ43.js": {
+        "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
+        "bytes": 360182
       },
-      "assets/index-PMVZrMrO.css": {
-        "sha256": "f01be721c4b6131511f7e87f0a3ad638cd303f1073275951dfd287707ca61f19",
+      "assets/index-BD9tMd1a.js": {
+        "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
+        "bytes": 533974
+      },
+      "assets/index-C5E4a0yv.css": {
+        "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
         "bytes": 15092
       },
-      "assets/inscriptions-pSYNJqAW.woff2": {
-        "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-        "bytes": 180032
+      "assets/inscriptions-Bb4Q18VK.woff2": {
+        "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+        "bytes": 190000
       },
-      "assets/records-P86l1ruX.js": {
-        "sha256": "42d2a8d5726e045cebbb69c37190bae46f93e631a8a7f4ec249da144ceb98dd2",
-        "bytes": 1142987
+      "assets/measure-DQB7XmrM.js": {
+        "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
+        "bytes": 221
       },
-      "assets/three-DWHt4O9B.js": {
-        "sha256": "cd1761348a09174c5e31dbd17b1c178e5b815a2aa7d5eb43bcce105a822879cf",
-        "bytes": 537404
+      "assets/records-DrSZSrWR.js": {
+        "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
+        "bytes": 638409
+      },
+      "assets/routes-CGd9fVuG.js": {
+        "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
+        "bytes": 43845
+      },
+      "assets/stone-DtqT7ffm.js": {
+        "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
+        "bytes": 319028
+      },
+      "assets/stone.worker-CgMVBHGu.js": {
+        "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
+        "bytes": 309
+      },
+      "assets/three-B_vQijdj.js": {
+        "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
+        "bytes": 537244
       },
       "fonts/OFL.html": {
         "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -47,22 +94,22 @@
         "bytes": 4395
       },
       "index.html": {
-        "sha256": "96d5562d0c750f0895c633bc10dd484689c312ba354ba26dd1f79062074ccd14",
-        "bytes": 11946
+        "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
+        "bytes": 13459
       }
     },
     "inputs": {
       "data/buildings.json": {
-        "sha256": "15917ff4b730a03e05976b4a9d413caf99913478753054de66fae5c0449e3631",
-        "bytes": 1661957
-      },
-      "data/inscriptions.woff2": {
-        "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-        "bytes": 180032
+        "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
+        "bytes": 1667444
       },
       "public/fonts/OFL.html": {
         "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
         "bytes": 6225
+      },
+      "data/inscriptions.woff2": {
+        "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+        "bytes": 190000
       },
       "public/fonts/OFL.txt": {
         "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
@@ -73,29 +120,49 @@
   "clean": [
     {
       "dist": {
-        "assets/directions-KzAa2DZM.js": {
-          "sha256": "91516384ebe31d926f4138da922b27dad8cc0f357b274ccb3c78b69866a32e13",
-          "bytes": 358215
+        "THIRD_PARTY_LICENSES.txt": {
+          "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
+          "bytes": 5542
         },
-        "assets/index-BvPi307X.js": {
-          "sha256": "11cdf567235bdc7d197d710fcf5cdb3f08cd3b213989fc48520144f73c1325b7",
-          "bytes": 498285
+        "assets/directions-D3_GCQ43.js": {
+          "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
+          "bytes": 360182
         },
-        "assets/index-PMVZrMrO.css": {
-          "sha256": "f01be721c4b6131511f7e87f0a3ad638cd303f1073275951dfd287707ca61f19",
+        "assets/index-BD9tMd1a.js": {
+          "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
+          "bytes": 533974
+        },
+        "assets/index-C5E4a0yv.css": {
+          "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
           "bytes": 15092
         },
-        "assets/inscriptions-pSYNJqAW.woff2": {
-          "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-          "bytes": 180032
+        "assets/inscriptions-Bb4Q18VK.woff2": {
+          "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+          "bytes": 190000
         },
-        "assets/records-P86l1ruX.js": {
-          "sha256": "42d2a8d5726e045cebbb69c37190bae46f93e631a8a7f4ec249da144ceb98dd2",
-          "bytes": 1142987
+        "assets/measure-DQB7XmrM.js": {
+          "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
+          "bytes": 221
         },
-        "assets/three-DWHt4O9B.js": {
-          "sha256": "cd1761348a09174c5e31dbd17b1c178e5b815a2aa7d5eb43bcce105a822879cf",
-          "bytes": 537404
+        "assets/records-DrSZSrWR.js": {
+          "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
+          "bytes": 638409
+        },
+        "assets/routes-CGd9fVuG.js": {
+          "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
+          "bytes": 43845
+        },
+        "assets/stone-DtqT7ffm.js": {
+          "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
+          "bytes": 319028
+        },
+        "assets/stone.worker-CgMVBHGu.js": {
+          "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
+          "bytes": 309
+        },
+        "assets/three-B_vQijdj.js": {
+          "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
+          "bytes": 537244
         },
         "fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -106,22 +173,22 @@
           "bytes": 4395
         },
         "index.html": {
-          "sha256": "96d5562d0c750f0895c633bc10dd484689c312ba354ba26dd1f79062074ccd14",
-          "bytes": 11946
+          "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
+          "bytes": 13459
         }
       },
       "inputs": {
         "data/buildings.json": {
-          "sha256": "15917ff4b730a03e05976b4a9d413caf99913478753054de66fae5c0449e3631",
-          "bytes": 1661957
-        },
-        "data/inscriptions.woff2": {
-          "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-          "bytes": 180032
+          "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
+          "bytes": 1667444
         },
         "public/fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
           "bytes": 6225
+        },
+        "data/inscriptions.woff2": {
+          "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+          "bytes": 190000
         },
         "public/fonts/OFL.txt": {
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
@@ -131,29 +198,49 @@
     },
     {
       "dist": {
-        "assets/directions-KzAa2DZM.js": {
-          "sha256": "91516384ebe31d926f4138da922b27dad8cc0f357b274ccb3c78b69866a32e13",
-          "bytes": 358215
+        "THIRD_PARTY_LICENSES.txt": {
+          "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
+          "bytes": 5542
         },
-        "assets/index-BvPi307X.js": {
-          "sha256": "11cdf567235bdc7d197d710fcf5cdb3f08cd3b213989fc48520144f73c1325b7",
-          "bytes": 498285
+        "assets/directions-D3_GCQ43.js": {
+          "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
+          "bytes": 360182
         },
-        "assets/index-PMVZrMrO.css": {
-          "sha256": "f01be721c4b6131511f7e87f0a3ad638cd303f1073275951dfd287707ca61f19",
+        "assets/index-BD9tMd1a.js": {
+          "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
+          "bytes": 533974
+        },
+        "assets/index-C5E4a0yv.css": {
+          "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
           "bytes": 15092
         },
-        "assets/inscriptions-pSYNJqAW.woff2": {
-          "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-          "bytes": 180032
+        "assets/inscriptions-Bb4Q18VK.woff2": {
+          "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+          "bytes": 190000
         },
-        "assets/records-P86l1ruX.js": {
-          "sha256": "42d2a8d5726e045cebbb69c37190bae46f93e631a8a7f4ec249da144ceb98dd2",
-          "bytes": 1142987
+        "assets/measure-DQB7XmrM.js": {
+          "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
+          "bytes": 221
         },
-        "assets/three-DWHt4O9B.js": {
-          "sha256": "cd1761348a09174c5e31dbd17b1c178e5b815a2aa7d5eb43bcce105a822879cf",
-          "bytes": 537404
+        "assets/records-DrSZSrWR.js": {
+          "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
+          "bytes": 638409
+        },
+        "assets/routes-CGd9fVuG.js": {
+          "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
+          "bytes": 43845
+        },
+        "assets/stone-DtqT7ffm.js": {
+          "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
+          "bytes": 319028
+        },
+        "assets/stone.worker-CgMVBHGu.js": {
+          "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
+          "bytes": 309
+        },
+        "assets/three-B_vQijdj.js": {
+          "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
+          "bytes": 537244
         },
         "fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -164,22 +251,22 @@
           "bytes": 4395
         },
         "index.html": {
-          "sha256": "96d5562d0c750f0895c633bc10dd484689c312ba354ba26dd1f79062074ccd14",
-          "bytes": 11946
+          "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
+          "bytes": 13459
         }
       },
       "inputs": {
         "data/buildings.json": {
-          "sha256": "15917ff4b730a03e05976b4a9d413caf99913478753054de66fae5c0449e3631",
-          "bytes": 1661957
-        },
-        "data/inscriptions.woff2": {
-          "sha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
-          "bytes": 180032
+          "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
+          "bytes": 1667444
         },
         "public/fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
           "bytes": 6225
+        },
+        "data/inscriptions.woff2": {
+          "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
+          "bytes": 190000
         },
         "public/fonts/OFL.txt": {
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
@@ -192,16 +279,19 @@
     "dev": {
       "regenerated": [
         "data/buildings.json",
-        "data/inscriptions.woff2",
         "public/fonts/OFL.html"
       ]
     },
     "test": {
       "regenerated": [
         "data/buildings.json",
-        "data/inscriptions.woff2",
         "public/fonts/OFL.html"
       ]
+    },
+    "reports": {
+      "artifacts/size.json": "e117af80c8514192c462b6dcfc096cb1fa3451d0b76187ec0d6738b2b998837d",
+      "README.md": "029c790659189b0082324915dd47f4630c5254665a7c14de29f4cb520413ea37",
+      "REPORT.md": "6348e94a2c3813c2114c6730b5ef8d3e5e60aefaef14bbd760e7c368f73dd49c"
     }
   },
   "testEngines": [
@@ -211,7 +301,7 @@
     },
     {
       "engine": "webkit",
-      "skipped": "macOS 샌드박스에서 LaunchServices 등록 차단 · 페이지 생성 전 종료"
+      "skipped": "Abort trap: 6"
     }
   ],
   "identical": true

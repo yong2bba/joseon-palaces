@@ -1,161 +1,196 @@
 {
-  "method": "Chromium SwiftShader 912×648, DPR 1. UI를 숨기고 같은 순서로 방문한 9곳의 RGB 원시 화소를 비교했다. SHA-256과 바이트별 평균 절대차(mae), 세 단계 건물 수, 주 화면 호출·삼각형 수를 대조했다.",
-  "control": "수정 전 동기 생성 코드에만 최종 WOFF2, 로드 대기, 동일한 글꼴 선택과 획 굵기를 적용한 대조군이다. 기존 Mac 글꼴과의 동일성 비교가 아니다.",
-  "after": "구역 및 수목 사전 생성을 마친 뒤 목적지로 이동. synchronous는 도착 시 미리 준비되지 않아 즉시 생성한 누적 개수다.",
-  "fontSha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
+  "method": "Chromium SwiftShader 912×648 DPR 1. 안내를 숨기고 같은 순서로 방문한 12곳의 원시 RGB SHA-256, 세 단계의 건물 수와 주 화면 호출·삼각형 수를 대조했다.",
+  "control": "동일한 수정본에서 Worker가 없는 경우의 메인 스레드 생성 경로다. 이전 조각과 외관을 비교하는 시험은 별도의 사진 대조표를 사용한다.",
+  "after": "앱의 기본 워커를 이용해 조각을 미리 만든다. synchronous는 도착 시 미리 준비되지 않아 즉시 생성한 구역 수다.",
+  "device": {
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 912,
+    "height": 648,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+  },
   "results": [
     {
       "place": "광화문",
-      "hash": "86a7142c1e05a145c0b01f30739b10bb366062d3175d590760a5a56839bb643a",
       "levels": [
-        2341,
+        2339,
         8,
         1
       ],
-      "mainCalls": 275,
-      "mainTris": 523374,
+      "mainCalls": 466,
+      "mainTris": 1015008,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "86a7142c1e05a145c0b01f30739b10bb366062d3175d590760a5a56839bb643a"
+      "controlHash": "30f681883b22fd5432099c571158b538a5411c13f0c02d1bab0a9332044a2a4f"
+    },
+    {
+      "place": "흥례문",
+      "levels": [
+        2310,
+        36,
+        2
+      ],
+      "mainCalls": 429,
+      "mainTris": 1181372,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "controlHash": "cade2fb5dca8ddaf960d805c19ae91421d3678b7c125e761b2361a38fd4a047c"
+    },
+    {
+      "place": "영제교",
+      "levels": [
+        2278,
+        61,
+        9
+      ],
+      "mainCalls": 219,
+      "mainTris": 530621,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "controlHash": "b333184d5372073bc68489c24bf711291da45350793e9476c5b4ed9d21df9527"
+    },
+    {
+      "place": "근정문",
+      "levels": [
+        2290,
+        44,
+        14
+      ],
+      "mainCalls": 475,
+      "mainTris": 1240436,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "controlHash": "f5c486333e47926420b441ea624c98f18d59706039aab6692a6a608631fc128e"
     },
     {
       "place": "근정전",
-      "hash": "bf8274e90c63823490e6ee9bc26a354b46c717ec98b2e471c0d042e8929038be",
       "levels": [
-        2248,
+        2246,
         92,
         10
       ],
-      "mainCalls": 291,
-      "mainTris": 824079,
+      "mainCalls": 633,
+      "mainTris": 1401515,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "bf8274e90c63823490e6ee9bc26a354b46c717ec98b2e471c0d042e8929038be"
+      "controlHash": "e8573224bde5523e5c0f3767b4b4148be6c575c88bcaaeffea42b2e90d3e07ac"
     },
     {
       "place": "경회루",
-      "hash": "297513c2efb09cd077cf707a4110a31c7b0b0700ab5ccdc3e346c428f436f574",
       "levels": [
-        2154,
-        167,
+        2138,
+        181,
         29
       ],
-      "mainCalls": 301,
-      "mainTris": 650478,
+      "mainCalls": 518,
+      "mainTris": 1061022,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "297513c2efb09cd077cf707a4110a31c7b0b0700ab5ccdc3e346c428f436f574"
+      "controlHash": "420ddf059b073bee0a8677d639514f4d4f83fc29b002bc1214cfd7b7863d8045"
     },
     {
       "place": "향원정",
-      "hash": "ff1cb44ee806ef26707a45d64350459d3229f6b305a077ca107419e480e70dd3",
       "levels": [
-        2099,
+        2097,
         174,
         77
       ],
-      "mainCalls": 165,
-      "mainTris": 407408,
+      "mainCalls": 229,
+      "mainTris": 618586,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "ff1cb44ee806ef26707a45d64350459d3229f6b305a077ca107419e480e70dd3"
+      "controlHash": "7619b68b4dea2345392e7552212e099c8ed1c5f33ed2d0452754c7c8250ea36c"
     },
     {
       "place": "내소주방",
-      "hash": "97480ad0a587a2af7bae9580b6e1ba0864ab8ee2285a95b6a9f4681864dc8b4b",
       "levels": [
-        1971,
-        266,
+        1975,
+        260,
         113
       ],
-      "mainCalls": 333,
-      "mainTris": 920989,
+      "mainCalls": 461,
+      "mainTris": 1126731,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "97480ad0a587a2af7bae9580b6e1ba0864ab8ee2285a95b6a9f4681864dc8b4b"
+      "controlHash": "31a8753a19499e6678f5b24c6100d706a39cc663e47d440a6d3973b8e09c97d4"
     },
     {
       "place": "신무문",
-      "hash": "ba73066612b889a30690095e0b97dfd8a28de40cda79d4c046b0d91deb7e2c38",
       "levels": [
-        2186,
+        2184,
         116,
         48
       ],
-      "mainCalls": 85,
-      "mainTris": 288427,
+      "mainCalls": 122,
+      "mainTris": 340207,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "ba73066612b889a30690095e0b97dfd8a28de40cda79d4c046b0d91deb7e2c38"
+      "controlHash": "87b61c079c5832791944b832f18285ffb66a5f01ea2dec7de9d0482966838922"
     },
     {
       "place": "집옥재",
-      "hash": "cbcc616b319b3f56c6332b2f27f9b00e3ae9d7c0575520aa1bd5c8454fc72d03",
       "levels": [
-        2181,
+        2179,
         94,
         75
       ],
-      "mainCalls": 97,
-      "mainTris": 357881,
+      "mainCalls": 158,
+      "mainTris": 907247,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "cbcc616b319b3f56c6332b2f27f9b00e3ae9d7c0575520aa1bd5c8454fc72d03"
+      "controlHash": "8b814ae862e46a33c95d278db6548d2b1f92de452d1fd7e5e1654c48648c8063"
     },
     {
       "place": "태원전",
-      "hash": "91e394271fe609320ce9fdc82bf7ce3aa87fdf41d40723a9e013ac21a715a682",
       "levels": [
-        2217,
+        2215,
         92,
         41
       ],
-      "mainCalls": 182,
-      "mainTris": 399084,
+      "mainCalls": 296,
+      "mainTris": 734786,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "91e394271fe609320ce9fdc82bf7ce3aa87fdf41d40723a9e013ac21a715a682"
+      "controlHash": "9c361cfc1f3a5e993dc7257c143809ee94b7467e98a352eea27f5df6ee950343"
     },
     {
       "place": "교태전",
-      "hash": "9b2010ee2cddd2dd9ba3dcd141718d9032e1b2fcecc2508fba59143c9a021c5d",
       "levels": [
         1948,
-        298,
-        104
+        306,
+        94
       ],
-      "mainCalls": 330,
-      "mainTris": 809691,
+      "mainCalls": 593,
+      "mainTris": 1419783,
       "synchronous": {
         "palace": 0,
         "groves": 0
       },
-      "mae": 0,
-      "controlHash": "9b2010ee2cddd2dd9ba3dcd141718d9032e1b2fcecc2508fba59143c9a021c5d"
+      "controlHash": "fa64dd5f8a73e86e52a3fc19e7fa5ada516ce4d57ccc59a778dd8b2830072df3"
     }
-  ]
+  ],
+  "fontSha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89"
 }

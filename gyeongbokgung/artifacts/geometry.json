@@ -17,55 +17,91 @@
     {
       "near": false,
       "haetaeHeight": 3.6312,
-      "carvedCurbHeight": 0.8475
+      "carvedCurbHeight": 0.8569
     },
     {
       "near": true,
       "haetaeHeight": 3.6354,
-      "carvedCurbHeight": 0.8503
+      "carvedCurbHeight": 0.8608
     }
   ],
-  "buildings": 2350,
-  "checked": 7050,
+  "buildings": 2348,
+  "checked": 7044,
   "totals": [
     {
       "level": 0,
-      "buildings": 2350,
-      "faces": 188736,
-      "instances": 1191,
-      "vertices": 287395,
-      "roofs": 2310,
+      "buildings": 2348,
+      "faces": 272212,
+      "instances": 2163,
+      "vertices": 314397,
+      "roofs": 2309,
       "panels": 0
     },
     {
       "level": 1,
-      "buildings": 2350,
-      "faces": 2452956,
-      "instances": 110925,
-      "vertices": 929625,
-      "roofs": 2310,
-      "panels": 333
+      "buildings": 2348,
+      "faces": 3656986,
+      "instances": 118310,
+      "vertices": 1164175,
+      "roofs": 2305,
+      "panels": 327
     },
     {
       "level": 2,
-      "buildings": 2350,
-      "faces": 8606542,
-      "instances": 392002,
-      "vertices": 1573530,
-      "roofs": 2310,
-      "panels": 333
+      "buildings": 2348,
+      "faces": 76582314,
+      "instances": 738715,
+      "vertices": 15157357,
+      "roofs": 2305,
+      "panels": 327
     }
   ],
-  "joinedRows": 575,
-  "throughGates": 204,
+  "joinedRows": 570,
+  "throughGates": 202,
   "sharedRoofs": 3,
   "coveredCorners": 60,
-  "seams": 414,
+  "seams": 409,
   "turns": 19,
-  "checks": 3726,
+  "checks": 3681,
   "maxSeamErrorMM": 1.0275,
   "failures": [],
-  "notes": [],
+  "notes": [
+    [
+      "아미산굴뚝",
+      2,
+      "지정 높이와 외피 상단",
+      3.189,
+      5.748
+    ],
+    [
+      "아미산굴뚝-2",
+      2,
+      "지정 높이와 외피 상단",
+      3.074,
+      5.633
+    ],
+    [
+      "아미산굴뚝-3",
+      2,
+      "지정 높이와 외피 상단",
+      2.977,
+      5.536
+    ],
+    [
+      "아미산굴뚝-4",
+      2,
+      "지정 높이와 외피 상단",
+      3.088,
+      5.647
+    ],
+    [
+      "향원정",
+      2,
+      "지정 높이와 외피 상단",
+      11.154,
+      8.851
+    ]
+  ],
   "brackets": [
     {
       "id": "광화문",
@@ -340,6 +376,38 @@
       ]
     },
     {
+      "id": "융무루",
+      "boards": 1,
+      "field": [
+        1.36,
+        0.518
+      ],
+      "frame": [
+        1.508,
+        0.641
+      ],
+      "outline": [
+        2.022,
+        0.862
+      ]
+    },
+    {
+      "id": "융문루",
+      "boards": 1,
+      "field": [
+        1.349,
+        0.492
+      ],
+      "frame": [
+        1.527,
+        0.634
+      ],
+      "outline": [
+        2.075,
+        0.895
+      ]
+    },
+    {
       "id": "근정전",
       "boards": 1,
       "field": [
@@ -385,6 +453,38 @@
       "outline": [
         2.68,
         1.08
+      ]
+    },
+    {
+      "id": "강녕전",
+      "boards": 1,
+      "field": [
+        2.312,
+        0.739
+      ],
+      "frame": [
+        2.591,
+        1.008
+      ],
+      "outline": [
+        2.837,
+        1.226
+      ]
+    },
+    {
+      "id": "교태전",
+      "boards": 1,
+      "field": [
+        2.283,
+        0.714
+      ],
+      "frame": [
+        2.573,
+        0.974
+      ],
+      "outline": [
+        2.803,
+        1.084
       ]
     },
     {
@@ -449,6 +549,70 @@
       "outline": [
         0.815,
         0.29
+      ]
+    },
+    {
+      "id": "취규문",
+      "boards": 1,
+      "field": [
+        0.642,
+        0.298
+      ],
+      "frame": [
+        0.649,
+        0.305
+      ],
+      "outline": [
+        0.649,
+        0.305
+      ]
+    },
+    {
+      "id": "장안당",
+      "boards": 1,
+      "field": [
+        0.864,
+        0.241
+      ],
+      "frame": [
+        0.922,
+        0.299
+      ],
+      "outline": [
+        0.922,
+        0.299
+      ]
+    },
+    {
+      "id": "곤녕합",
+      "boards": 1,
+      "field": [
+        0.872,
+        0.247
+      ],
+      "frame": [
+        0.93,
+        0.304
+      ],
+      "outline": [
+        0.93,
+        0.304
+      ]
+    },
+    {
+      "id": "함광문",
+      "boards": 1,
+      "field": [
+        0.64,
+        0.296
+      ],
+      "frame": [
+        0.647,
+        0.303
+      ],
+      "outline": [
+        0.647,
+        0.303
       ]
     },
     {

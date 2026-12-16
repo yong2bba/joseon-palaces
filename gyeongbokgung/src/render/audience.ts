@@ -1,16 +1,17 @@
-import {type Building} from '../plan'
-import {type Brush} from './brush'
+import type {Building} from '../plan'
+import type {Brush} from './brush'
 import {Tex,tint} from './paint'
 import type {Level} from './roofs'
+import {templeFlower,councilSash,fixedLight} from './carvings/sash'
+import {cornerIron,crossIron,pinHinge,windowPull} from './carvings/fittings'
+import {doorRing} from './carvings/hardware'
 
-const white=0xffffff,bronze=0x433a2e,verdigris=0x51836b
-// Axes are local to each facade. Positive z faces the courtyard.
-// The outer red sill, the door, and the muntins all sit at different
-// depths. The lattice itself is painted to keep the silhouette stable.
+// Positive z faces the yard. Read the clear joinery dimensions separately
+// from the post grid. Doorways are framed by a narrower pair of jambs.
 export function audienceFace(g:Brush,b:Building,xs:number[],side:number,base:number,crown:number,c:number,upper:boolean,lod:Level){
  const throne=b.id==='근정전',lateral=side%2===1
- const n=xs.length-1,wide=xs[n]-xs[0]
- const red=throne?0x993e32:0x8a372b,frame=throne?0x3d7965:0x917752
+ const n=xs.length-1,wide=xs[n]-xs[0],full=lod===2
+ const red=throne?0x993e32:0x8a372b,frame=throne?0x759562:0xbe9d65
  const panel=(x:number,width:number,bottom:number,top:number,z:number,color:number,tex:Tex,u=1,shade=1)=>{
    const l=x-width*.5,r=x+width*.5
    g.quad([l,bottom,z],[r,bottom,z],[r,top,z],[l,top,z],color,tex,u,1,shade,shade*.971)
@@ -18,97 +19,124 @@ export function audienceFace(g:Brush,b:Building,xs:number[],side:number,base:num
  const bar=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>{
    g.pin(x,y,z,w,h,d,color,Tex.Wood,Math.max(.3,w*.61),Math.max(.3,h*.51))
  }
- const y0=base+(upper?.311:.278),y1=crown-(upper?.55:throne?1.357:1.264)
- const head=y1+.318,lintel=crown-.366
- const H=(y1-y0)
+ const y0=base+(upper?.311:throne?.395:.334)
+ const y1=upper?crown-.55:y0+(throne?2.962:2.73)
+ const head=y1+(throne?.333:.291),lintel=head+(throne?.607:.608)
  panel(0,wide,base,crown,-.149,red,Tex.Wood,wide*.67)
  if(!upper){
-   bar(0,head-.151,-.016,wide,.329,.29,red)
-   bar(0,base+.144,-.026,wide,.296,.209,red)
+   bar(0,(head+y1)*.5,-.014,wide,head-y1+.021,.29,red)
+   bar(0,(y0+base)*.5,-.027,wide,y0-base+.016,.209,red)
+   bar(0,(lintel+crown)*.5,-.012,wide,crown-lintel,.251,red)
  }else{
    bar(0,base+.189,.006,wide,.303,.269,red)
    bar(0,y1+.184,.006,wide,.414,.269,red)
  }
  for(let i=0;i<n;i++){
-   const last=i===0||i===n-1
+   const last=i===0||i===n-1,center=i===(n-1)/2
    const count=throne?upper?(last||lateral?2:4):last?3:lateral?2:4:4
-   const opening=xs[i+1]-xs[i]-c*.927
+   const bay=xs[i+1]-xs[i]
+   const opening=upper?bay-c*.927:throne?last?4.249:lateral?2.49:center?5.808:5.366:center?4.752:2.364
    const pitch=opening/count,mid=(xs[i]+xs[i+1])*.5
-   const row=(x:number,y:number,h:number,d:number,col:number)=>bar(x,y,.019,opening,h,d,col)
+   const row=(y:number,h:number,d:number,col:number)=>bar(mid,y,.019,opening+.137,h,d,col)
    const raised=last&&!upper
-   const sill=y0+(raised?throne?.546:.445:0)
-   const split=upper||raised&&throne?sill:sill+(last?.364:throne?.79:.831)
-   const stile=throne?.082:.054
-   const s=upper?.116:stile
+   const height=upper?y1-y0:throne?last?2.307:2.962:last?2.301:2.73
+   const sill=y1-height
+   const s=upper?.116:throne?.103:.063
+   const hi=y1-s,lo=upper?sill+s:hi-(throne?last?2.098:2.071:1.815)
+   const split=Math.max(sill,lo-s)
    if(raised){
-     const low=sill-.103
-     const strips=throne?8:6
+     const low=sill-.103,strips=throne?8:6
      for(let j=0;j<strips;j++){
        const x=mid+opening*((j+.5)/strips-.5)
-       panel(x,opening/strips-.069,y0+.06,low,-.047,throne?0x83523d:0xd7c38c,Tex.Wood,1,.843)
+       panel(x,opening/strips-.059,y0+.033,low,-.047,throne?0x83523d:0xd7c38c,Tex.Wood,1,.843)
      }
-     row(mid,sill-.043,.123,.25,red)
+     row(sill-.043,.123,.25,red)
    }
-   const dark=upper?.822:1
+   if(!upper){
+      const lights=throne?count:center?4:2
+      for(let j=0;j<lights;j++){
+         const span=opening/lights,x=mid+span*(j+.5-lights*.5)
+         fixedLight(g,x,head+.051,-.021,span-.073,lintel-head-.102,throne,false,full)
+         if(lod)bar(x-span*.5+.021,(head+lintel)*.5,.005,.063,lintel-head,.118,frame)
+      }
+      if(lod){
+         row(head+.026,.05,.145,frame)
+         row(lintel-.026,.052,.173,frame)
+         row(sill-.052,.094,.247,red)
+         for(const k of [-1,1]){
+            const thick=(bay-opening-c*.798)*.5
+            bar(mid+k*(opening+thick)*.5,(y0+lintel)*.5,-.023,thick+.021,lintel-y0,.207,red)
+         }
+      }
+   }
    for(let j=0;j<count;j++){
      const x=mid+pitch*((j+.5)-count*.5),left=x-pitch*.5
-     const shade=dark*(1-.017*((i*11+j*7+side)%4))
-     const color=upper?0x7e916d:frame
-     const lo=split+s,hi=y1-s
-     // The transom and the sash have the same number of leaves.
-     if(!upper){
-       panel(x,pitch-.037,head,lintel,-.039,throne?0xdfebcb:0xf4dcba,Tex.ThroneLight,1,.932)
-       if(lod)bar(left+.026,(head+lintel)*.5,.02,.055,lintel-head,.105,throne?verdigris:frame)
-     }
+     const shade=(upper?.822:1)*(1-.017*((i*11+j*7+side)%4))
+     const color=upper?0x5a805c:frame
      panel(x,pitch-.012,sill,y1,-.055,tint(color,shade),Tex.Wood)
-     const aperture=upper?Tex.UpperLight:throne?Tex.ThroneLattice:Tex.CouncilLattice
-     panel(x,pitch-2*s,lo,hi,-.026,white,aperture,!throne&&pitch>.981?2:1,shade)
-     if(split>sill){
-       const panels=!throne&&!last?2:1
-       for(let j=0;j<panels;j++){
-         const h=(split-sill)/panels
-         panel(x,pitch-.036,sill+h*j,sill+h*(j+1),.003,white,throne?Tex.ThronePanel:Tex.CouncilPanel,1,shade)
+     const w=pitch-2*s
+     if(upper)fixedLight(g,x,lo,0,w,hi-lo,true,true,full)
+     else if(throne)templeFlower(g,x,lo,0,w,hi-lo,last?7:lateral?6:8,full)
+     else councilSash(g,x,lo,0,w,hi-lo,full)
+     if(split>sill+.01){
+       const panels=!throne&&last?1:2
+       const bottom=sill+s
+       const y=panels===1?0:throne?sill+.433:sill+.423
+       for(let k=0;k<panels;k++){
+          const a=k===0?bottom:y+s*.52,b=k+1===panels?split:y-s*.52
+          if(!full)panel(x,pitch-.036,a-.027,b+.021,.003,0xffffff,throne?Tex.ThronePanel:Tex.CouncilPanel,1,shade)
+          else {
+             // The field is let into the lower rail, proud of the frame rebate.
+             bar(x,(a+b)/2,-.016,w,b-a,.049,tint(frame,.929))
+             for(const dir of [-1,1])bar(x+dir*(w-.018)*.5,(a+b)*.5,.012,.018,b-a,.017,tint(frame,1.162))
+             for(const v of [a+.012,b-.012])bar(x,v,.013,w-.036,.024,.017,tint(frame,1.139))
+          }
+       }
+       if(lod){
+          bar(x,sill+s*.5,-.007,pitch-.008,s,.079,color)
+          if(panels===2)bar(x,y,-.003,pitch-.008,s*1.04,.077,color)
+       }
+       if(full)for(const d of [-1,1]){
+          const a=x-d*(pitch*.5-.008)
+          crossIron(g,a,lo-s*.53,.034,d,throne?1.21:.903,true)
+          if(panels===2)crossIron(g,a,y,.038,d,throne?1.226:.879,true)
        }
      }
-     if(lod){
-        const d=upper?.054:.079
-        const height=y1-sill
-        const v=stile*.902
-        for(const dir of [-1,1]){
-           bar(x+dir*(pitch*.5-s*.532),(y1+sill)*.5,-.011,s*.844,height,d,color)
+     if(!lod)continue
+     for(const dir of [-1,1]){
+        bar(x+dir*(pitch*.5-s*.532),(y1+sill)*.5,-.008,s*.935,height,upper?.063:.079,color)
+        if(full&&!upper){
+           const edge=x+dir*(pitch/2-.006)
+           for(const v of [-1,1])cornerIron(g,edge,v===1?sill+.005:y1-.005,.033,-dir,v,throne?.969:.731,true)
         }
-        for(const y of [lo-v*.427,hi+v*.427])bar(x,y,-.008,pitch-.036,v,d,color)
-        if(upper)continue
-        if(lod===2){
-          const latch=j%2===0?1:-1
-          // Pivot fittings and a pair of round pull rings at the meeting stile.
-          const hinge=x-latch*(pitch/2-.045),pull=x+latch*(pitch/2-.084)
-          for(let k=0;k<4;k++){
-             const y=sill+height*(.1+.269*k)
-             g.pin(hinge,y,.052,throne?.123:.084,throne?.133:.121,.033,bronze)
-             g.part('wood',hinge-latch*.047,y,.066,.035,.182,.033,0x302d28)
-          }
-          const y=sill+(raised?H*.308:H*.41)
-          g.ball(pull,y,.041,throne?.126:.092,.128,.042,bronze)
-          g.ball(pull,y,.069,.047,.046,.044,0x978666)
-          g.beam([pull,y,.081],[pull,y-.084,.092],.027,.028,bronze,'roll')
-          g.ball(pull,y-.091,.088,.039,.055,.037,bronze)
+     }
+     for(const y of [lo-s*.5,hi+s*.5])bar(x,y,-.008,w,s,.079,color)
+     if(!full||upper)continue
+     // The central seam of an even set is free. In a group of three the
+     // pivot is on the opposite side of the corner light in the other bay.
+     const pivot=count===3?(i===0?1:2):count/2
+     const pullY=throne?sill+1.298:lo+(hi-lo)*.499
+     if(j===pivot||j===pivot-1){
+        const dir=j===pivot?1:-1,handle=mid+pitch*(pivot-count*.5)+dir*s*.558
+        if(count!==3){
+           windowPull(g,handle,pullY,.034,throne?.912:.655,true)
+           if(throne)windowPull(g,handle,pullY+.178,.034,1.128,true,false)
+        }
+     }
+     if(throne&&j!==pivot&&j!==pivot-1){
+        windowPull(g,x+(j===0?1:-1)*(pitch/2-.254),sill+.057,.034,.833,true,false)
+        windowPull(g,x+(j===0?1:-1)*(pitch/2-.254),y1-.06,.034,.833,true,false)
+     }
+     const hinges=raised&&throne?4:5
+     for(const edge of j===count-1?[j,count]:[j]){
+        if(edge===pivot)continue
+        for(let k=0;k<hinges;k++){
+           const y=sill+height*(.113+k*.77/(hinges-1))
+           pinHinge(g,left+pitch*(edge-j),y,.042,throne?1:.651,true)
         }
      }
    }
-   if(!upper&&lod){
-      row(mid,head+.026,.05,.145,throne?verdigris:frame)
-      row(mid,lintel-.019,.052,.173,throne?verdigris:frame)
-      row(mid,sill-.052,.094,.247,red)
-   }
  }
- // Keep the bay ends closed at the lowest LOD where columns are omitted.
  if(!lod)for(const x of [xs[0],xs[n]])g.box(x,(base+crown)*.5,-.037,c,crown-base,c,red,Tex.Wood)
- if(lod===2&&throne&&!upper){
-   // Rings for the ceremonial canopy attached high on the posts.
-   for(const x of xs){
-     g.ball(x,crown-.81,c*.483,.14,.137,.085,bronze)
-     g.beam([x,crown-.79,c*.508],[x,crown-.942,c*.597],.057,.031,bronze,'wood')
-   }
- }
+ if(full&&throne&&!upper)for(const x of xs)doorRing(g,x,crown-.805,c*.483,.949,0,true)
 }

@@ -1,4 +1,5 @@
 import type {JarStore} from '../jars'
+import {onggi} from './carvings/onggi'
 import type {Brush} from './brush'
 import {Tex,paint as p} from './paint'
 
@@ -18,7 +19,7 @@ export function jarTerraces(g:Brush,store:JarStore,near:boolean){
       for(const v of units){
          const {x,z,w,h,color,turn}=v
          g.pin(x,y+.025,z,w*.791,.056,w*.779,p.shadeStone,Tex.Brick,1.479,1)
-         g.part(near?'onggi':'smallJar',x,y+.051,z,w,h,w,color,Tex.White,1,1,turn)
+         onggi(g,x,y+.051,z,w,h,color,near,turn)
       }
    }
 }

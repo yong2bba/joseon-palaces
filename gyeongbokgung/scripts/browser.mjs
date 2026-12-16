@@ -63,7 +63,7 @@ export async function app(browser,url,options=desktop,query='?test',init){
  page.setDefaultTimeout(45000)
  page.on('pageerror',err=>{console.error(err);errors.push(String(err))})
  page.on('console',msg=>{
-   if(msg.type()==='error'||/WebGL: (INVALID|CONTEXT_LOST)|GL_INVALID|Shader Error/.test(msg.text())){
+   if(msg.type()==='error'||/WebGL: (INVALID|CONTEXT_LOST)|GL_INVALID|Shader Error|돌조각을 주 화면에서/.test(msg.text())){
       errors.push(msg.text())
       console.error(msg.text().slice(0,820))
    }

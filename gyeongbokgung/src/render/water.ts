@@ -4,7 +4,8 @@ import {streams,waterShapes} from '../sections'
 import {skyFn,sun,type Daylight} from './light'
 import {Brush} from './brush'
 import {Tex} from './paint'
-import {geumcheon,shore,streamLevel,surface,waterHeight} from './site'
+import {lakeLevel,banquetPond} from '../sections'
+import {banquetShore,geumcheon,shore,streamLevel,surface,waterHeight} from './site'
 import {hyangwonIsland} from './lotus'
 
 // Tile a band-limited superposition of directional waves. Store horizontal
@@ -110,7 +111,7 @@ export class Water {
  private fov=0
  constructor(light:Daylight){
    const g=new Brush()
-   for(const p of shore)surface(g,p,p===geumcheon?streamLevel:waterHeight,0xffffff,Tex.White,1)
+   for(const p of shore)surface(g,p,p===geumcheon?streamLevel:p===banquetShore?lakeLevel:waterHeight,0xffffff,Tex.White,1)
    const {sunVP,shade}=light.material.uniforms
    const pool=waterShapes.find(q=>q.g.name==='향원지')!,isle=hyangwonIsland
    this.mesh=new THREE.Mesh(g.geometry(),new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,
@@ -128,7 +129,10 @@ export class Water {
    if(!(cam instanceof THREE.PerspectiveCamera))return
    const p=cam.position
    let d=1000,y=waterHeight
-   for(const q of waterShapes)d=Math.min(d,Math.hypot(Math.max(Math.abs(p.x-q.x)-q.w/2,0),Math.max(Math.abs(p.z-q.z)-q.d/2,0),p.y*.8))
+   for(const q of waterShapes){
+      const test=Math.hypot(Math.max(Math.abs(p.x-q.x)-q.w/2,0),Math.max(Math.abs(p.z-q.z)-q.d/2,0),p.y*.8)
+      if(test<d){d=test;y=q===banquetPond?lakeLevel:waterHeight}
+   }
    if(d>36)for(const q of streams)if(q.g.name==='금천'){
       const a=Math.sin(q.angle),b=Math.cos(q.angle),x=p.x-q.x,z=p.z-q.z
       const t=clamp(x*a+z*b,-q.length*.5,q.length*.5)

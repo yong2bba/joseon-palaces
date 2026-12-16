@@ -8,6 +8,7 @@ import {framing} from './view-cone.mjs'
 export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,index,east,south,clear}){
   const {buildings,at,span,clamp}=await server.ssrLoadModule('/src/plan.ts')
   const {Walk}=await server.ssrLoadModule('/src/walk.ts')
+  const {terraceBase}=await server.ssrLoadModule('/src/sections.ts')
   const {stores}=await server.ssrLoadModule('/src/jars.ts')
   const {abs,min,max,hypot,atan2}=Math
   const walk=new Walk(estate),camera=new PerspectiveCamera(54,1.6,.081,3740)
@@ -18,7 +19,7 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
     if(skip.has(id)||name==='미상')return
     const bridge=structure==='bridge',gate=structure==='gate'
     const neck=structure==='chimney',low=bridge||height<3.3
-    const yAim=bridge?.65:clamp(height*.52,1.4,4.337)
+    const yAim=neck?terraceBase(b)+height*.47:bridge?.65:clamp(height*.52,1.4,4.337)
     const options=[],used=new Set()
     // Prefer looking along an axis. In a service court allow a diagonal or a
     // view across the narrow strip between walls. Check camera and head height.

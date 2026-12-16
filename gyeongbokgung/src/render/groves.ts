@@ -21,7 +21,7 @@ const Y:V3=[0,1,0]
 
 // Independent vertex normals around a crown keep crossed branchlets shaded
 // like a volume, including when seen across a pond or from above.
-function fan(g:Brush,x:number,y:number,z:number,w:number,h:number,angle:number,tip:number,col:number,tx:Tex,light=1){
+export function fan(g:Brush,x:number,y:number,z:number,w:number,h:number,angle:number,tip:number,col:number,tx:Tex,light=1){
   const a=sin(angle),b=cos(angle),t=cos(tip),r=sin(tip)
   const dx=w*.5*b,dz=-w*.5*a
   const u=a*r*h*.5,v=t*h*.5,k=b*r*h*.5

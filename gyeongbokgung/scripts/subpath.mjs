@@ -16,7 +16,7 @@ for(const entry of fs.readdirSync('dist',{recursive:true}).sort()){
    const path=join('dist',entry)
    assert(!fs.lstatSync(path).isSymbolicLink())
    if(!fs.statSync(path).isFile())continue
-   assert(/^(index\.html|THIRD_PARTY_LICENSES\.txt|fonts\/OFL\.(html|txt)|assets\/(index|directions|three|records|inscriptions)-[\w-]+\.(js|css|woff2))$/.test(entry),'배포 파일 확인 필요 '+entry)
+   assert(/^(index\.html|THIRD_PARTY_LICENSES\.txt|fonts\/OFL\.(html|txt)|assets\/(index|directions|three|records|inscriptions|stone\.worker|stone|measure|routes)-[\w-]+\.(js|css|woff2))$/.test(entry),'배포 파일 확인 필요 '+entry)
    const bytes=fs.readFileSync(path)
    if(extname(entry)!=='.woff2')assert(!forbidden.test(bytes.toString()),'시험 코드 또는 참고 자료 '+entry)
    files.set(entry,bytes)
@@ -45,7 +45,22 @@ async function delayedFont(browser){
    page.on('pageerror',error=>errors.push(String(error)))
    page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))errors.push(r.url())})
    await page.addInitScript(()=>{
-      const log=window.lettering={before:0,total:0,progress:[]}
+      const stone={workers:0,received:0,unique:0,bytes:0,failures:[]}
+      const log=window.lettering={before:0,total:0,progress:[],stone}
+      const names=new Set()
+      window.Worker=class extends Worker{
+         constructor(...args){
+            super(...args)
+            stone.workers++
+            this.addEventListener('message',({data})=>{
+               names.add(data.name)
+               stone.received++
+               stone.unique=names.size
+               for(const a of Object.values(data.buffers))if(a)stone.bytes+=a.byteLength
+            })
+            this.addEventListener('error',e=>stone.failures.push(e.message))
+         }
+      }
       for(const method of ['strokeText','fillText']){
          const proto=CanvasRenderingContext2D.prototype,draw=proto[method]
          proto[method]=function(...args){
@@ -77,6 +92,12 @@ async function delayedFont(browser){
       await page.waitForFunction(()=>window.lettering.progress.at(-1)===100,null,{timeout:60000})
       const final=await page.evaluate(()=>window.lettering)
       assert.equal(final.before,0)
+      const {workers,received,unique,bytes,failures}=final.stone
+      assert.deepEqual(failures,[])
+      assert.equal(workers,3)
+      assert.equal(unique,received,'조각 원형 중복 생성')
+      assert.equal(received,542,'조각 원형 누락')
+      assert(bytes>0)
       assert(final.total>0&&final.progress.length>=4)
       assert.deepEqual(final.progress,final.progress.toSorted((a,b)=>a-b))
       assert.deepEqual(errors,[])
@@ -106,7 +127,7 @@ try{
    await page.locator('#help-open').click()
    await page.locator('#credits summary').click()
    const credits=await page.locator('#credits').innerText()
-   for(const term of ['奎貴9978','공공누리 제1유형','문화재원형기록정보시스템','복원정비계획 기술용역','© OpenStreetMap contributors','ODbL','궁궐지','발굴조사보고서','SIL Open Font License','LXGW WenKai KR','CC0'])assert(credits.includes(term),term)
+   for(const term of ['奎貴9978','공공누리 제1유형','문화재원형기록정보시스템','복원정비계획 기술용역','© OpenStreetMap contributors','ODbL','궁궐지','발굴조사보고서','유리건판','근정전 드므','SIL Open Font License','LXGW WenKai KR','CC0'])assert(credits.includes(term),term)
    const [reader]=await Promise.all([
      page.context().waitForEvent('page'),
      page.locator('#credits a[href$="OFL.html"]').click()

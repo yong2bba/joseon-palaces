@@ -29,6 +29,19 @@ try{
  const {visits}=await load('stops')
  const {path}=await load('routes')
  const {buildings}=await load('plan')
+ // Reproduce the browser's precomputed shared prototype cache before the
+ // first parcel request. The serial preparation cost is reported separately.
+ await load('render/site')
+ const {Surface}=await load('render/surface')
+ const {prepareShape}=await load('render/brush')
+ const {templates}=await load('render/carvings/chisel')
+ const start=time()
+ for(const shape of templates){
+    const g=new Surface(false)
+    shape.make(g)
+    prepareShape(shape,g.pack())
+ }
+ const shared={count:templates.length,serialMs:round(time()-start)}
  const light={material:new MeshBasicMaterial()}
  const estate=new Estate(),palace=new Palace(light),groves=new Groves(light,estate.planting)
  const busy=[],frames=[],jumps=[],starting=[],arrivals=[],misses=[]
@@ -121,7 +134,7 @@ try{
    const overlap=walking=>overBudget.filter(s=>s.walking===walking&&collections.some(g=>
      g.startTime<s.end&&g.startTime+g.duration>s.start)).length
    const report={
-     note:'렌더링을 분리해 검색 목적지를 남북으로 번갈아 방문했다. 8회마다 첫 5ms 작업 뒤 취소하고 원래 장소에서 후진했다. 모든 도착 직후 8방향 중 하나로 빠르게 걷다가 방향을 바꿨다. 프레임당 115ms, 보행 준비 예산 3ms, 시간 단위 ms.',
+     shared,note:'렌더링을 분리해 검색 목적지를 남북으로 번갈아 방문했다. 8회마다 첫 5ms 작업 뒤 취소하고 원래 장소에서 후진했다. 모든 도착 직후 8방향 중 하나로 빠르게 걷다가 방향을 바꿨다. 프레임당 115ms, 보행 준비 예산 3ms, 시간 단위 ms.',
      destinations:checked.length,cancellations:cancelled.length,records:buildings.length,
      metres:round(walk.distance),frames:frames.length,changes,misses,walkJobs:stats(busy),mapJobs:stats(jumps),mapCpu:stats(arrivals),
      gc:{note:'8ms 초과 구간 중 Node.js GC 관측 구간과 겹친 횟수. 전체 경과에서 빼지 않았다.',observations:collections.length,walking:overlap(true),map:overlap(false)},
@@ -157,7 +170,7 @@ try{
    move(spot.x,spot.z,true)
    assert.equal(palace.ids().length,buildings.length)
    const report={
-     note:'Node.js에서 실시간 렌더링을 제외한 건물·수목 전환만 재생. 최대 보폭으로 경로를 따라 전진하고 지도 명소를 왕복했다. 작업 단위 하나와 GC는 목표 시간을 넘길 수 있다. 시간은 ms.',
+     shared,note:'Node.js에서 실시간 렌더링을 제외한 건물·수목 전환만 재생. 최대 보폭으로 경로를 따라 전진하고 지도 명소를 왕복했다. 작업 단위 하나와 GC는 목표 시간을 넘길 수 있다. 시간은 ms.',
      metres:round(metres),maxStride,walkBudgetMs:budget,changes,prefetch,misses,reorderedAfterEveryYield:{target:spot.id,rescheduled},
      startup:stats(starting),walkJobs:stats(busy),walkFrame:stats(frames),mapJobs:stats(jumps),mapCpu:stats(arrivals)
    }

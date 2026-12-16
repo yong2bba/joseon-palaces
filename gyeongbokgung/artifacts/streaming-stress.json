@@ -1,48 +1,52 @@
 {
+  "shared": {
+    "count": 542,
+    "serialMs": 3697.126
+  },
   "note": "Node.js에서 실시간 렌더링을 제외한 건물·수목 전환만 재생. 최대 보폭으로 경로를 따라 전진하고 지도 명소를 왕복했다. 작업 단위 하나와 GC는 목표 시간을 넘길 수 있다. 시간은 ms.",
-  "metres": 1204.915,
+  "metres": 1208.459,
   "maxStride": 0.3473,
   "walkBudgetMs": 0.35,
-  "changes": 1430,
-  "prefetch": 1611,
+  "changes": 1452,
+  "prefetch": 1278,
   "misses": [],
   "reorderedAfterEveryYield": {
     "target": "내소주방",
-    "rescheduled": 1448
+    "rescheduled": 1535
   },
   "startup": {
-    "samples": 28,
-    "median": 6.034,
-    "p95": 7.586,
-    "max": 10.209,
+    "samples": 18,
+    "median": 6.021,
+    "p95": 10.222,
+    "max": 17.056,
     "above8": 2
   },
   "walkJobs": {
-    "samples": 1611,
-    "median": 0.404,
-    "p95": 0.916,
-    "max": 10.314,
-    "above8": 1
+    "samples": 1278,
+    "median": 0.378,
+    "p95": 0.856,
+    "max": 7.557,
+    "above8": 0
   },
   "walkFrame": {
-    "samples": 3496,
-    "median": 0.07,
-    "p95": 0.703,
-    "max": 10.395,
-    "above8": 1
+    "samples": 3506,
+    "median": 0.031,
+    "p95": 0.546,
+    "max": 7.659,
+    "above8": 0
   },
   "mapJobs": {
-    "samples": 388,
-    "median": 5.064,
-    "p95": 6.218,
-    "max": 9.906,
-    "above8": 7
+    "samples": 311,
+    "median": 5.05,
+    "p95": 7.356,
+    "max": 11.377,
+    "above8": 8
   },
   "mapCpu": {
     "samples": 50,
-    "median": 36.185,
-    "p95": 72.254,
-    "max": 94.88,
+    "median": 30.134,
+    "p95": 57.691,
+    "max": 86.039,
     "above8": 46
   }
 }

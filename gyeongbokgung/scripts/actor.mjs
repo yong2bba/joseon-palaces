@@ -94,18 +94,40 @@ try{
  }
  const mm=d=>Math.round(d*10000)/10||0
  const cases=[]
- function check(name,x,z,end){
-    const up=end<z
-    w.visit({x,z,yaw:up?0:Math.PI})
+ const {known}=await s.ssrLoadModule('/src/plan.ts')
+ const {lintelDip}=await s.ssrLoadModule('/src/sections.ts')
+ const door=known('원지문')
+ // Measure the hat itself at the front, back and mid-plane of the
+ // timber, including the forward excursion due to the shallow bow.
+ function lintelGap(){
+    let gap=Infinity
+    man.hat.traverse(o=>{
+       if(!o.isMesh)return
+       const pos=o.geometry.getAttribute('position')
+       for(let i=0;i<pos.count;i++){
+          point.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
+          if(Math.abs(w.x+point.z*Math.sin(w.heading)-point.x*Math.cos(w.heading)-door.center[0])<.17){
+             gap=Math.min(gap,door.platform+door.columnHeight-w.y-point.y)
+          }
+       }
+    })
+    return gap
+ }
+ function check(name,x,z,end,axis='z'){
+    const gate=axis==='x'
+    const up=end<(gate?x:z)
+    w.visit({x,z,yaw:gate?(up?-1:1)*Math.PI/2:up?0:Math.PI})
+    let crownGap=Infinity
     let frames=0,penetration=-1,hi=-1,lo=1,gapHand=1
     const keys={forward:1,right:0,turn:0,fast:false}
     const start=total,from=fingers
     for(let i=0;i<1800;i++){
-       if((w.z-end)*(up?1:-1)<=0)keys.forward=0
+       if((w[axis]-end)*(up?1:-1)<=0)keys.forward=0
        w.update(1/30,keys)
        const ground=w.footing()
-       man.pose(w.time,w.gait,w.motion,ground,w.strideScale)
+       man.pose(w.time,w.gait,w.motion,ground,w.strideScale,lintelDip(w.x,w.z))
        man.group.updateMatrixWorld(true)
+       if(gate)crownGap=Math.min(crownGap,lintelGap())
        penetration=Math.max(penetration,lining())
        gapHand=Math.min(gapHand,handGap())
        const gap=footGap(ground)
@@ -114,8 +136,9 @@ try{
        frames++
        if(!keys.forward&&!w.motion)break
     }
-    assert.ok(Math.abs(w.z-end)<.065,name+' 통행 중단 '+w.z)
-    cases.push({name,frames,samples:total-start,coatMm:mm(penetration),hands:fingers-from,handMm:mm(gapHand),footMinMm:mm(lo),footMaxMm:mm(hi)})
+    assert.ok(Math.abs(w[axis]-end)<.065,name+' 통행 중단 '+w[axis])
+    if(gate)assert.ok(Number.isFinite(crownGap)&&crownGap>.01,name+' 갓과 문틀 여유 '+crownGap)
+    cases.push({name,frames,samples:total-start,coatMm:mm(penetration),hands:fingers-from,handMm:mm(gapHand),footMinMm:mm(lo),footMaxMm:mm(hi),...(gate?{hatGapMm:mm(crownGap)}:{})})
  }
  // Check both shoes separately at rest. The supporting-foot test during
  // the walk permits one shoe to be airborne, which could mask uneven idle.
@@ -137,6 +160,18 @@ try{
  check('답도 오름',.333,-251,-267)
  check('답도 내림',.333,-267,-251)
  check('취향교',-1,-756,-722)
+ const [cx,cz]=door.center
+ check('원지문 동행',cx-1.53,cz,cx+1.53,'x')
+ check('원지문 서행',cx+1.53,cz,cx-1.53,'x')
+ // A long stop at the threshold is taller than the walking pose.
+ for(const delta of [-.46,-.2,0,.2,.46])for(const yaw of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
+    w.visit({x:cx+delta,z:cz,yaw})
+    for(let i=0;i<18;i++){
+       man.pose(i*.21,0,0,w.footing(),1,lintelDip(w.x,w.z))
+       man.group.updateMatrixWorld(true)
+       assert.ok(lintelGap()>.01,'원지문 정지 자세')
+    }
+ }
  console.table(cases)
  for(const c of cases){
     assert.ok(c.samples>10000&&c.coatMm<=0,c.name+' 도포 관통')

@@ -1,13 +1,18 @@
+import {clockCorner,dial} from './carvings/clock'
+import {stack} from './carvings/stack'
+import {lotusWing} from './carvings/wings'
 import {finish} from './pixels'
 import {library,libraryLink,octagonalLibrary} from './library'
 import {chimney} from './chimneys'
 import {hyangwon} from './hyangwon'
 import {at,rad,span,tau,type Building,type V3} from '../plan'
 import {banquet} from './banquet'
-import {terraceBase} from '../sections'
+import {gardenGate} from './garden-gates'
+import {sundial} from './carvings/sundial'
+import {seasonalStacks,stepsById,terraceBase} from '../sections'
 import {Brush} from './brush'
 import {Tex,paint as p} from './paint'
-import {wall,moonGate,bridgeDeck,wh} from './masonry'
+import {wall,stair,moonGate,bridgeDeck,wh} from './masonry'
 import {frame,balustrade,column,frontage,sign,timber} from './timber'
 import {radialRoof,roof,type Level} from './roofs'
 
@@ -19,7 +24,7 @@ function* gyeonghoe(g:Brush,b:Building,lod:Level){
   yield
   frame(g,b,{x,z,base,crown,eave,mode:'banquet',sign:true},lod)
   yield
-  roof(g,b,{w:b.width,d:b.depth,e:s.overhang!,y:eave,top:b.height,gable:.36,inset:.34,up:1.65,sweep:.443,spring:.62},lod)
+  roof(g,b,{w:b.width,d:b.depth,e:s.overhang!,y:eave,top:b.height,gable:.36,inset:.34,up:1.65,sweep:.443,spring:.483},lod)
 }
 function polygonal(g:Brush,b:Building,lod:Level){
  const n=b.form==='hex'?6:8
@@ -44,11 +49,11 @@ function polygonal(g:Brush,b:Building,lod:Level){
       g.box(0,top-.091,0,w+.27,.338,.452,wh,Tex.Beam,1.551,1)
       if(lod&&two){
         g.pin(0,base+.053,.037,w+.548,.126,1.121,p.red2,Tex.Wood)
-        balustrade(g,w+.18,base+.106,.526,lod,false,true)
+        balustrade(g,w+.18,base+.106,.526,lod)
       }
    }
    if(lod){
-      g.part('step',-w*.5,hi+.371,.177,1.211,.869,1.481,wh)
+      g.part(lod===2?lotusWing.near:lotusWing.far,-w*.5,hi+.371,.177,1.211,.869,1.481,wh,Tex.White,1,1,-dh*.5)
       g.box(0,hi+.304,0,w+.75,.482,.521,wh,Tex.Eave,1.735)
       if(i===(n===6?1:1))sign(g,b,hi-.041,.481,1.564,lod)
    }
@@ -61,10 +66,16 @@ export function build(g:Brush,b:Building,lod:Level){
 }
 export function* buildParts(g:Brush,b:Building,lod:Level){
  g.origin(b)
+ for(const {x,z,h} of seasonalStacks(b)){
+    g.set(...g.place([x,0,z]),b.orientation*rad)
+    stack(g,h,lod===2)
+    g.origin(b)
+ }
  if(b.structure==='wall')return wall(g,b,lod)
+ if(b.survey?.roofSize)return gardenGate(g,b,lod)
  if(b.form==='moon'||b.form==='postern'){
     moonGate(g,b,lod)
-    sign(g,b,b.form==='moon'?2.834:3.507,b.depth*.5+.284,b.form==='moon'?.863:1.172,lod)
+    if(b.form==='moon')sign(g,b,2.834,b.depth*.5+.284,.863,lod)
     return
  }
  if(b.structure==='bridge')return bridgeDeck(g,b,lod)
@@ -77,8 +88,8 @@ export function* buildParts(g:Brush,b:Building,lod:Level){
  if(b.name==='향원정')return hyangwon(g,b,lod)
  if(b.form==='hex'||b.form==='oct')return polygonal(g,b,lod)
  if(b.form==='sundial'){
-   g.box(0,1.078,0,b.width,2.156,b.depth,p.stone,Tex.Blocks,1.7,1.4)
-   g.lathe(0,2.156,0,[[.29,0],[.53,.28],[.43,.28],[.22,.069]],16,0x4d695f)
+   sundial(g,b,lod===2)
+   stair(g,stepsById.get(b.id)![0],lod)
    return
  }
  yield* timber(g,b,lod)
@@ -105,6 +116,7 @@ function clockTower(g:Brush,b:Building,lod:Level){
     const u=side%2===0?w:d
     const r=1.315,y=(second+e)*.5-.117
     g.quad([-r,y-r,-.062],[r,y-r,-.062],[r,y+r,-.062],[-r,y+r,-.062],wh,Tex.Clock)
+    dial(g,y,lod===2)
     if(!lod)continue
     for(const side of [-1,1]){
       g.pin((u*.5-.13)*side,(b.platform+e)*.5,-.122,.281,e-b.platform,.277,wood,Tex.Wood,1,4)
@@ -136,10 +148,7 @@ function clockTower(g:Brush,b:Building,lod:Level){
    const v=vertices[i],next=vertices[(i+1)%4]
    g.tri(v,next,apex,roofTone,Tex.Granite)
    g.beam(v,apex,.078,.08,0x68766b)
-   if(lod){
-     g.beam(v,[v[0],e+.477,v[2]],.061,.061,dark,'wood')
-     g.ball(v[0],e+.481,v[2],.156,.194,.156,roofTone)
-   }
+   if(lod)clockCorner(g,v[0],e,v[2],lod===2)
  }
  const spire=b.survey!.spire!
  g.lathe(0,b.height,0,[[.179,-.09],[.117,.15],[.136,.3],[.054,.44],[.031,spire-.16],[.012,spire]],8,roofTone)

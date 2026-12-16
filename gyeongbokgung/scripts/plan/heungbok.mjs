@@ -35,7 +35,7 @@ export function heungbok(){
    const x=690+w/(2*m),y=779.25-d/(2*m)
    const base={rank:2,form:'rearHall',platform:1.354,bracket:'ikgong',height:8.666}
    H('흥복전|興福殿',665,770,715,788.5,9,4,{...base,size:[w,d],
-      survey:{eave:5.187,overhang:2.612,postWidth:.328,porch:[1.296,1.875],rooms:'누방방청청청방방누',figurines:0,
+      survey:{eave:5.187,overhang:2.612,postWidth:.328,porch:[1.296,1.875],rooms:'누방방청청청방방누',figurines:5,
        alcove:{name:'만의루',hanja:'萬宜樓',bay:0}},
       note:'궁궐지 219쪽과 2008년 흥복전지 발굴조사 55쪽 주간의 중간값. 원도와 실록사전 흥복전의 서쪽 끝 누마루가 만의루. 가운데 대청과 양 옆의 온돌방. 궁능유적본부 5763~5767 참조'})
    S('흥복전 침방',x-side/m,y-10.977,x,y,2,2,{...base,post:2.79,tier:'B',height:7.084,form:'rearWing',roof:'paljak',

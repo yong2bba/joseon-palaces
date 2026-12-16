@@ -1,21 +1,21 @@
 {
-  "destinations": 572,
-  "gates": 403,
-  "openings": 453,
+  "destinations": 576,
+  "gates": 404,
+  "openings": 454,
   "cases": {
-    "visit": 1144,
-    "orbit": 18304,
-    "clearance": 20314,
-    "gate": 18120,
-    "perimeter": 48432,
-    "court": 3968
+    "visit": 1152,
+    "orbit": 18432,
+    "clearance": 22309,
+    "gate": 18160,
+    "perimeter": 48322,
+    "court": 3912
   },
-  "cameras": 89968,
-  "tests": 110282,
-  "buildings": 2350,
-  "courts": 39,
-  "buildingTriangles": 8606542,
-  "triangles": 9413764,
-  "rays": 113026,
+  "cameras": 89978,
+  "tests": 112287,
+  "buildings": 2348,
+  "courts": 41,
+  "buildingTriangles": 76582314,
+  "triangles": 84414966,
+  "rays": 104388,
   "failures": []
 }

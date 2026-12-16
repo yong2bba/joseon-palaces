@@ -1,8 +1,22 @@
+import {deepStrictEqual} from 'node:assert'
+import {packRecords,readRecords} from './src/records.ts'
+import {resolve} from 'node:path'
 import {readFileSync} from 'node:fs'
 import {defineConfig} from 'vite'
 export default defineConfig(({mode})=>({
   base: './',
   plugins:[{
+    // Emit the module worker in this graph. Building it separately
+    // duplicates every sculpting function in the first download.
+    name:'shared-stone',apply:'build',enforce:'pre',
+    transform(source,id){
+      if(!id.endsWith('/carvings/prepare.ts'))return
+      const worker="new URL('./stone.worker.ts',import.meta.url)"
+      if(!source.includes(worker))this.error('조각 워커 진입점 확인 필요')
+      const ref=this.emitFile({type:'chunk',name:'stone.worker',id:resolve('src/render/carvings/stone.worker.ts')})
+      return source.replace(worker,'import.meta.ROLLUP_FILE_URL_'+ref)
+    }
+  },{
     name:'palace-plan',apply:'build',enforce:'pre',
     load(id){
       if(!id.replaceAll('\\','/').endsWith('/data/buildings.json?raw'))return
@@ -12,7 +26,9 @@ export default defineConfig(({mode})=>({
       this.addWatchFile(file)
       const plan=JSON.parse(readFileSync(file,'utf8'))
       for(const item of plan)delete item.source
-      return 'export default '+JSON.stringify(JSON.stringify(plan))
+      const packed=packRecords(plan)
+      deepStrictEqual(readRecords(packed),plan,'배포용 배치 데이터 불일치')
+      return 'export default '+JSON.stringify(packed)
     }
   },{
     name:'no-production-inspector',apply:'build',enforce:'post',
@@ -31,7 +47,10 @@ export default defineConfig(({mode})=>({
     target: ['es2022','safari16'],
     chunkSizeWarningLimit: 1450,
     rolldownOptions: {
-      output: {codeSplitting:{groups:[
+      output: {
+        chunkFileNames:chunk=>chunk.moduleIds.some(id=>id.endsWith('/carvings/chisel.ts'))
+          ?'assets/stone-[hash].js':'assets/[name]-[hash].js',
+        codeSplitting:{groups:[
         {name:'records',test:/data\/buildings\.json/},
         {name:'three',test:/node_modules\/three\//},
       ]}},

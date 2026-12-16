@@ -1,3 +1,5 @@
+import {bedchamber} from './carvings/lattice'
+
 // One leaf per repeat, with a separate band above the lintel. The rectangles
 // are joinery, not text. A small shadow and an offset face keep the edge of
 // each strip legible as the image is minified on the long flanking bays.
@@ -15,43 +17,19 @@ export function chamberScreens(g:CanvasRenderingContext2D,finish:()=>void){
    f.addColorStop(.81,'#f7f1d9');f.addColorStop(1,'#dbd5ba')
    g.fillStyle=f;g.fillRect(0,0,256,256)
  }
- // Long and short strips interlock around two wider paper fields.
+ // Three aligned lights, each four units wide.
  paper()
- for(const [color,t,k] of [['#574331',4.9,1],['#988059',3.97,0],['#d5ba8c',1.27,-1]] as const){
+ for(const [color,t,k] of [['#56422d',6.1,1],['#aa986f',4.57,0],['#e9d6a9',1.37,-1]] as const){
    g.save()
-   g.translate(k*2,k)
-   g.scale(1,.4183)
-   for(const x of [23,45,67,89,167,189,211,233]){
-      for(const [y,h] of [[12,98],[204,204],[502,98]]){
-        rule(color,t,x,y,x,y+h)
-      }
-      if(x!==89&&x!==167)for(const y of [110,408])rule(color,t,x,y,x,y+94)
-   }
-   for(const s of [1,-1]){
-     g.save()
-     if(s===-1){g.translate(0,612);g.scale(1,-1)}
-     for(const y of [32,55,78,101,204,227,250,273,296]){
-       rule(color,t,14,y,89,y);rule(color,t,167,y,242,y)
-       if(y!==55&&y!==250)rule(color,t,89,y,167,y)
-     }
-     for(const x of [89,111,145,167]){
-        rule(color,t,x,9,x,78)
-        rule(color,t,x,227,x,308)
-     }
-     stroke(color,t,66,100,124,105)
-     for(const x of [44,189])for(const y of [121,153,185]){
-        stroke(color,t,x,y-7,23,14)
-        rule(color,t,22,y,x===44?45:22,y)
-        rule(color,t,211,y,235,y)
-     }
-     g.restore()
-   }
+   g.translate(15+k*2,250+k)
+   g.scale(1,-.43)
+   bedchamber((x,y,u,v)=>rule(color,t,x*226,y*568,u*226,v*568))
    g.restore()
  }
- stroke('#745934',18,8,4,240,248)
- stroke('#d4bf9b',11,9,5,238,246)
- stroke('#918266',2,10,8,236,240)
- stroke('#4e382b',4,2,1,252,254)
+ stroke('#70593c',19,8,4,240,248)
+ stroke('#c4ae80',12,9,5,238,246)
+ stroke('#e0cc99',2,13,7,230,242)
+ stroke('#58341c',3,1,1,254,254)
  finish()
  // Side rooms and Sujeongjeon. A fine screen over a paper field, paired
  // bronze fastenings and close-set horizontal rails at the ends.

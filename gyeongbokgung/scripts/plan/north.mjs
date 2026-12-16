@@ -6,7 +6,7 @@ D('취향교|醉香橋',705.02,311.5,711.32,363.5,1,4,{vertical:false,form:'wood
 plane('roundPond',616,312,784,486,{radius:14,name:'향원지'})
 plane('island',679.5,363,738.5,422.5,{name:'향원지 중도',shape:'circle'})
 plot('spring','631,301 631,305 636,305 636,317',{name:'열상진원',width:1.14})
-wall('632.5,316 632.5,313 627.4,313 627.4,308 625.4,306 625.4,298 629.1,294.5 635.4,294.5 639,296.4 641.3,300.3 641.3,307',{form:'spring',roof:'none',height:1.78,thick:.539,existence:'surviving',tag:'열상진원석담',note:'샘 둘레 꺾인 돌담. CAD 굴곡과 현존 석축 사진 참조'})
+wall('632.5,316 632.5,313 627.4,313 627.4,308 625.4,306 625.4,298 629.1,294.5 635.4,294.5 639,296.4 641.3,300.3 641.3,307',{form:'spring',roof:'none',height:2.287,thick:.539,existence:'surviving',tag:'열상진원석담',note:'샘 둘레 꺾인 돌담. CAD 굴곡과 현존 석축 사진 참조'})
 areaOf('건청궁','restored')
 // 남행각은 건청궁 현판, 중앙에는 곤녕합, 동남의 누는 옥호루 겸 사시향루
 row(729,251.7,785,258.7,11,1,[[3,'건청궁|乾淸宮',1,{tier:'A',form:'gate',height:5.46,platform:.178,post:3.166,rank:1,survey:{overhang:1.268,eave:4.028},note:'원도 남면 서쪽부터 車·轎·房·門 순. 서쪽 끝 두 수레칸과 남행각 9칸'}]],{rank:0,form:'housewall',height:4.189,post:2.597,note:'궁궐지 222쪽 남행각 9칸과 원도의 서편 車·轎 칸'})
@@ -84,7 +84,7 @@ H('집옥재|集玉齋',510.5,101.5,548,123.5,5,4,{...hero,form:'library',roof:'
    heightRef:'궁능유적본부 집옥재 사진 5796~5798과 주열 너비의 비례 추정. 지면에서 용마루까지',size:[15.65,9.41],survey:{ganpo:[[2,2,2,2,2],[]],overhang:1.593,eave:7.214,porch:[.57,.433]}})
 plane('libraryCourt',510,101.5,548,137,{name:'집옥재 월대',height:2.066,source:'북궐도형 월대·삼도 계단. 전면 단차는 궁능유적본부 전경 5797 도상 비례 추정'})
 P('팔우정|八隅亭',486.5,112.5,504,130,1,1,{tier:'B',sides:8,form:'oct',roof:'palmo',height:11.616,stories:2,kan:8,post:2.282,platform:.661,rank:3,
-  note:'궁궐지 팔각정. 8면 각 1칸, 누하 석주와 상하 창호. 궁능유적본부 전경 사진 비례',
+  note:'궁궐지 팔각정. 8면 각 1칸, 누하 석주와 아래층 창호. 유리건판 016685·017664에서 열린 상층과 두 단 풍혈',
   survey:{lowerFloor:2.376,upperBase:4.969,upperCrown:7.249,eave:7.896,roofRadius:5.142,finialBase:10.712,corner:8.153}})
 C(503.35,119.5,512.64,124,2,1,{name:'팔우정동복도',form:'libraryLink',stories:2,height:8.205,platform:2.324,post:2.376,rank:2,note:'궁궐지 서복도 2칸. 팔우정과 잇는 2층 복도'})
 C(545.85,119.5,555,124,2,1,{name:'집옥재동복도',form:'libraryLink',height:5.69,platform:1.684,post:2.286,rank:2,note:'궁궐지 동복도 2칸. 협길당 연결'})

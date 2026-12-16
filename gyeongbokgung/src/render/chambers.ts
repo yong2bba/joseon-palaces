@@ -1,8 +1,13 @@
+import {sashes,hung,hanger,sillBand,transoms} from './carvings/domestic'
+import {windowPull} from './carvings/fittings'
+import {chamberField} from './carvings/tablet-cut'
 import {span,type Building,type V3} from '../plan'
-import {chamberFloor,facade,stepsById} from '../sections'
+import {chamberFloor,porchDepth,facade,stepsById} from '../sections'
 import type {Brush} from './brush'
 import {paint as p,Tex,tint} from './paint'
 import {stair,wh} from './masonry'
+import {gallery} from './carvings/porch'
+import {doorRing} from './carvings/hardware'
 import type {Level} from './roofs'
 
 // The royal bedrooms have square posts, light paper screens and an open
@@ -101,7 +106,7 @@ function openHall(g:Brush,b:Building,l:number,r:number,y:number,top:number,lod:L
      if(lod)for(let j=1;j<4;j++){
         const x=l+w*j*.25
         g.pin(x,(top+y)*.5,rear+.013,.013,h,.012,0x574539)
-        if(lod===2&&j%2)for(const s of [-1,1])g.pin(x+s*.048,y+h*.455,rear+.036,.038,.079,.035,0x312726)
+        if(lod===2&&j%2)for(const s of [-1,1])windowPull(g,x+s*.048,y+h*.455,rear+.02,.411,true)
      }
    }else g.quad([l,y,rear],[r,y,rear],[r,top,rear],[l,top,rear],0x827162,Tex.CourtScreen,4,1,.38,.643)
    g.box(mid,y-.174,rear/2,w,.348,depth+.03,0x996243,Tex.Wood,w*.623,1,.974,.754)
@@ -119,9 +124,9 @@ function openHall(g:Brush,b:Building,l:number,r:number,y:number,top:number,lod:L
    if(lod<2)return
    for(const s of [-1,1]){
       const x=mid+s*w*.305,leaf=w*.34,t=top-.189
-      g.pin(x,t,-.6,leaf,.082,2.08,painted?0xd5e7c6:0xd7b778,painted?Tex.GreenLeaf:Tex.SideScreen,2,1)
+      g.pin(x,t+.018,-.6,leaf,.079,2.08,painted?0x519671:0xb98b65,Tex.Wood)
+      hung(g,x,t-.051,-.6,leaf-.032,2.039,false,painted)
       g.pin(x,t-.043,.393,leaf+.039,.032,.087,painted?0x619659:0xe1ca99,Tex.Wood)
-      for(const k of [-1,1])g.pin(x+k*leaf*.42,t+.28,.251,.014,.584,.014,0x997444)
    }
    for(let i=0;i<6;i++){
       const u=l+(i+.5)*w/6
@@ -139,19 +144,19 @@ function furnace(g:Brush,x:number,r:number,z:number,lod:Level){
      return [x+Math.cos(t)*radius,y+Math.sin(t)*radius,z+gap]
    }
    for(let i=0;i<14;i++){
-      g.tri([x,y,z+.105],v(i,a,.105),v(i+1,a,.105),p.green,Tex.Wood)
+      g.tri([x,y,z+.105],v(i,a,.105),v(i+1,a,.105),0x639e7d,Tex.Wood)
       g.quad(v(i,a,.122),v(i,a+.114,.122),v(i+1,a+.114,.122),v(i+1,a,.122),tint(0xaf6544,.961+.05*(i%3)),Tex.Granite)
    }
-   g.box(x,y*.5,z+.082,a*2,y,.047,0x327960,Tex.Wood)
+   g.box(x,y*.5,z+.082,a*2,y,.047,0x639e7d,Tex.Wood)
    if(!lod)return
    for(let j=0;j<=10;j++){
       const u=(j/5-1)*a,h=y+Math.sqrt(Math.max(a*a-u*u,0))
       g.pin(x+u,h*.5,z+.11,j===5?.022:.008,h,.013,p.deep)
-      if(j%2)for(const H of [y-.403,y+.12])g.ball(x+u,H,z+.148,.049,.049,.052,p.ink)
+      if(j>0&&j<10)for(const H of [.117,y+.248])g.ball(x+u,H,z+.131,.033,.033,.034,p.ink)
    }
    for(const s of [-1,1]){
-      g.pin(x+s*.109,y-.127,z+.139,.086,.108,.028,p.ink)
-      g.pin(x+s*.109,y-.219,z+.147,.03,.115,.036,p.darkwood)
+      g.pin(x+s*.069,y-.127,z+.139,.086,.108,.028,p.ink)
+      doorRing(g,x+s*.069,y-.117,z+.156,.446,0,lod===2)
    }
 }
 // Side elevations are inferred where only the main elevation survives.
@@ -193,13 +198,17 @@ function courtRooms(g:Brush,b:Building,xs:number[],side:number,base:number,crown
       if(!open){
          block(l,r,z-.031,toe,head,study?0x97443b:p.red,w<2?Tex.Wood:Tex.White)
          const lattice=sideHall?end?Tex.SideScreen:Tex.CourtScreen:twin?central||outer||loft?Tex.LongLattice:Tex.ShortLattice:Tex.GreenLeaf
-         block(l+trim,r-trim,z,sill,head-.079,rearPanel?0xb55b43:residence?0xe7eddc:wh,rearPanel?Tex.Wood:residence?Tex.SideScreen:lattice,leaves)
+         if(lod===2&&!rearPanel)sashes(g,l+trim,r-trim,sill,head-.079,z,leaves,residence?Tex.SideScreen:lattice)
+         else block(l+trim,r-trim,z,sill,head-.079,rearPanel?0xb55b43:residence?0xe7eddc:wh,rearPanel?Tex.Wood:residence?Tex.SideScreen:lattice,leaves)
          if(twin&&central){
             g.floor(mid,sill-.031,z*.5,w,-z+.093,p.umber,Tex.Maru)
             // Recess the hall doors one sill behind the outer posts.
             for(const t of [l+.049,r-.049])g.box(t,(toe+head)*.5,z*.49,.079,head-toe,-z,p.red2)
          }
-         if(!central&&!residence&&(!twin||outer||loft))block(l+.164,r-.164,z,toe+.088,sill-.061,assembly?0xffe1a7:0xb2e8a4,Tex.Sill,w>2.346?3:2)
+         if(!central&&!residence&&(!twin||outer||loft)&&sill-toe>.15){
+            if(lod===2)sillBand(g,l+.164,r-.164,toe+.088,sill-toe-.149,z,w>2.346?9:6)
+            else block(l+.164,r-.164,z,toe+.088,sill-.061,wh,Tex.Sill,w>2.346?2.25:1.5)
+         }
          if(reveal)for(const s of [-1,1]){
            const x=mid+s*(w*.5-trim*.5),d=trim*.5-.122
            block(x-d,x+d,z,sill,head-.068,residence?0xd5d5cb:0x713222)
@@ -208,18 +217,12 @@ function courtRooms(g:Brush,b:Building,xs:number[],side:number,base:number,crown
          if(lod){
            g.pin(mid,sill-.044,z+.042,w,.091,.13,p.red2,Tex.Wood)
            for(const x of [l+trim,r-trim])g.pin(x,(sill+head)*.5,z+.018,.053,head-sill,.107,residence?p.red2:0x568d62,Tex.Wood)
-           if(lod===2&&!rearPanel)for(let j=1;j<leaves;j++){
-              const x=l+trim+j*(w-trim*2)/leaves
-              g.pin(x,(sill+head-.07)*.5,z+.013,.021,head-.07-sill,.049,0x679170)
-              if(j%2)for(const s of [-1,1]){
-                 g.pin(x+s*.047,sill+(head-sill)*.446,z+.034,.045,.077,.047,0x343327)
-                 g.pin(x+s*.052,sill+.104,z+.038,.053,.079,.028,0x473c2a)
-              }
-           }
+
          }
       }else openHall(g,b,l,r,sill,head,lod)
       const decorated=(!reveal||central)&&!residence
-      if(!residence&&!loft&&!twin)block(l+.15,r-.15,z,head+.059,cap-.035,decorated?wh:0xd89288,decorated?Tex.Diamond:Tex.Plaster,decorated?Math.round(w/.571):1)
+      if(decorated&&lod===2&&!loft&&!twin&&cap>head+.107)transoms(g,l+.15,r-.15,head+.059,cap-.035,z,2)
+      else if(!residence&&!loft&&!twin)block(l+.15,r-.15,z,head+.059,cap-.035,decorated?wh:0xd89288,decorated?Tex.Diamond:Tex.Plaster,decorated?Math.round(w/.571):1)
       if(lod){
          g.pin(mid,toe+.043,z+.049,w,.095,.177,p.red2,Tex.Wood)
          g.pin(mid,head,z+.042,w,.139,.183,p.red2,Tex.Wood)
@@ -232,7 +235,7 @@ function courtRooms(g:Brush,b:Building,xs:number[],side:number,base:number,crown
       for(const [i,j] of pieces){
          const x=xs[i],y=crown-.139,d=(b.survey?.postWidth??.286)*.5+.049,k=.083
          g.pin(x,y-.541,d-.025,.188,1.114,.041,p.umber)
-         g.quad([x-k,y-1.08,d],[x+k,y-1.08,d],[x+k,y,d],[x-k,y,d],wh,Tex.HamhwaScroll,.189,.99,1,1,j/5+.005,.005)
+         g.part(lod===2?chamberField.near:chamberField.far,x,y-.54,d,2*k,1.08,1,wh,Tex.HamhwaScroll,j/5+.005,.005)
       }
    }
 }
@@ -254,8 +257,13 @@ function ritualRooms(g:Brush,b:Building,xs:number[],side:number,base:number,crow
     wall(l,r,base,threshold,-.079,0xb7ae9c,Tex.BlackBrick,width*.43)
     wall(l,r,threshold,crown,-.113,p.red2)
     if(gate){
-      wall(L,R,threshold+.098,head-.054,-.072,wh,Tex.ShrineLeaf,4)
-      wall(l+.184,r-.184,head+.082,top,-.066,0x869c82,Tex.Diamond,Math.round(width/.438))
+      if(lod===2){
+         sashes(g,L,R,threshold+.098,head-.054,-.072,4,Tex.ShrineLeaf)
+         transoms(g,l+.184,r-.184,head+.082,top,-.066,2)
+      }else {
+         wall(L,R,threshold+.098,head-.054,-.072,wh,Tex.ShrineLeaf,4)
+         wall(l+.184,r-.184,head+.082,top,-.066,0x869c82,Tex.Diamond,Math.round(width/.438))
+      }
     }else{
       wall(L,R,threshold+.082,top,-.062,0xe3d5b9,Tex.Plaster,width*.42)
       // Protective wooden rails below the limewashed wall.
@@ -269,33 +277,69 @@ function ritualRooms(g:Brush,b:Building,xs:number[],side:number,base:number,crow
        if(lod===2)for(const s of [-1,1])g.pin(mid+s*width*.166,(top+threshold+.618)*.5,-.032,.084,top-threshold-.618,.168,0x9d4332,Tex.Wood)
     }else{
        g.pin(mid,head+.011,.007,width,.14,.198,p.red2,Tex.Wood)
-       if(lod===2){
-          for(let leaf=0;leaf<=4;leaf++){
-             const x=L+(R-L)*leaf/4
-             g.pin(x,(threshold+head+.037)*.5,-.031,.059,head-threshold-.131,.119,0x4b8267,Tex.Wood)
-             if(leaf===2)for(const s of [-1,1]){
-                const y=threshold+(head-threshold)*.422,k=x+s*.118
-                g.pin(k,y,.027,.11,.176,.059,0x2c2a24)
-                g.ball(k,y+.015,.071,.084,.09,.067,0xb29554)
-             }
-          }
-          for(const x of [l+.323,r-.323])for(const y of [threshold+.234,head-.213])
-            g.pin(x,y,.035,.259,.037,.044,0x302d27)
-       }
+
     }
     if(portrait)g.pin(mid,base+.167,-.058,width-.422,.224,.077,0x9f9480,Tex.Vents,4)
   }
+}
+// In plate 035115 the three middle bays are open under rolled screens.
+// The outer row of posts stands on long tapering stones in the clear.
+function kingPorch(g:Brush,b:Building,xs:number[],base:number,top:number,lod:Level){
+   const y=base+.336,h=top-.956,d=b.grid[0][0]
+   for(let i=1;i<xs.length;i++){
+      const a=xs[i-1],c=xs[i],x=(a+c)/2,w=c-a,open=i===1||i===xs.length-1
+      g.box(x,y-.06,-d/2,w,.128,d+.216,p.umber,Tex.Maru,w*.723,d*.447)
+      g.box(x,(y+top)*.5,-d,w,top-y,.115,0x936850,Tex.Wood)
+      if(lod===2)sashes(g,a+.097,c-.097,y+.278,h+.314,-d+.083,open?2:4,Tex.SideScreen)
+      else g.quad([a,y+.278,-d+.061],[c,y+.278,-d+.061],[c,h+.314,-d+.061],[a,h+.314,-d+.061],
+         0xcbbe9e,Tex.SideScreen,open?2:4,1,.713,.492)
+      g.box(x,top-.168,0,w,.329,.145,0x8b3c2a,Tex.Wood)
+      g.box(x,(top+h)*.5-.152,.016,w-.361,top-h-.301,.035,0xe3cd9e,Tex.Plaster,w*.486,.517)
+      if(lod){
+         g.pin(x,h-.018,.017,w-.377,.07,.079,0x875d43,Tex.Wood)
+         g.pin(c-.004,(y+top)*.5,-d+.04,.199,top-y,.23,p.rust,Tex.Wood)
+         g.pin(a,top-.114,-d/2,.211,.204,d,p.rust,Tex.Wood)
+         g.pin(x,y-.078,.038,w,.139,.194,p.rust,Tex.Wood)
+         g.pin(x,.645,-d+.138,.39,.435,.088,0x302919)
+         g.pin(x,.885,-d+.179,.862,.161,.242,p.slab,Tex.Granite)
+      }
+      if(open)continue
+      g.box(x,y+.164,0,w,.318,.113,p.red2,Tex.Wood)
+      if(lod===2)sillBand(g,a+.161,c-.161,y+.057,.201,.071,7)
+      else g.quad([a+.161,y+.057,.069],[c-.161,y+.057,.069],[c-.161,y+.258,.069],[a+.161,y+.258,.069],
+         0xffeebe,Tex.Sill,1.75,1)
+      if(lod)g.pin(x,y+.316,0,w,.069,.152,p.rust,Tex.Wood)
+   }
+}
+function porch(g:Brush,w:number,y:number,d:number,step:boolean,lod:Level){
+   if(!lod)return
+   const half=w*.5+.016,z=d-.043
+   g.pin(0,y-.091,d*.465,w+.103,.179,d*1.155,0x903827,Tex.Wood,w*.472,1)
+   g.floor(0,y+.002,d*.5,w,d+.075,0xbc7f57,Tex.Maru,w*.331,.63)
+   if(!step)gallery(g,-half,half,y,z,lod===2)
+   else for(const sign of [-1,1])gallery(g,sign<0?-half:.585,sign<0?-.585:half,y,z,lod===2)
 }
 export function chamberFace(g:Brush,b:Building,xs:number[],side:number,base:number,crown:number,lod:Level){
    if(b.form==='ritual')return ritualRooms(g,b,xs,side,base,crown,lod)
    if(b.survey?.daechong)return courtRooms(g,b,xs,side,base,crown,lod)
    const h=crown-base,width=xs.at(-1)!-xs[0],front=side===0,lateral=side%2===1
    const queen=b.id==='교태전',king=b.id==='강녕전',office=b.id==='수정전'
+   if(king&&lateral)return kingPorch(g,b,xs,base,crown,lod)
    const wing=b.form==='annex'
    const block=(l:number,r:number,z:number,y:number,top:number,color:number,tex=Tex.White,u=1,v=1,ao=.918)=>{
       g.quad([l,y,z],[r,y,z],[r,top,z],[l,top,z],color,tex,u,v,1,ao)
    }
    const foot=base+.341,threshold=base+h*(wing?.26:.183),head=base+h*.788
+   const rear=queen&&side===2
+   const depth=porchDepth(b,side)
+   if(wing&&depth)porch(g,width,base+.061,depth,front,lod)
+   if(rear){
+      porch(g,width,foot+.01,depth,true,lod)
+      if(lod){
+         for(const x of xs)g.pin(x,base+.098,.867,.18,.204,.183,p.slab,Tex.Granite)
+         g.pin(0,base+.072,1.161,1.318,.144,.302,p.stone,Tex.Granite)
+      }
+   }
    const n=xs.length-1
    const cap=base+h*.952
    const Z=-.066
@@ -311,13 +355,12 @@ export function chamberFace(g:Brush,b:Building,xs:number[],side:number,base:numb
    for(let i=0;i<n;i++){
      const l=xs[i],r=xs[i+1],a=r-l,m=(l+r)*.5
      const centre=open&&Math.abs(i-(n-1)*.5)<1.5
-     const toe=king&&(lateral||i===0||i===n-1)
-     const endDoor=toe&&lateral&&(i===0||i===n-1)
-     const slatted=wing||lateral||office||side===2
+     const toe=king&&(i===0||i===n-1)
+     const slatted=wing||lateral||office||side===2&&(!queen||i>=3&&i<6)
      const bright=office&&front&&i>=3&&i<6
      const num=a<2.678?2:a>4.36?6:4
      const dark=office&&(i===0||i===n-1)
-     const sill=bright||endDoor?foot+.061:threshold
+     const sill=wing?base+.157:bright||rear?foot+.061:threshold
      const light=slatted?(dark?0x59997d:0xe6e8dc):0xfff6e1
      block(l,r,Z,head,crown,p.red2,Tex.Wood,a*.375)
      if(!toe&&!wing)block(l,r,Z,base,foot,centre?0xb1a188:0xc8bca9,Tex.Granite,a*.395)
@@ -326,27 +369,28 @@ export function chamberFace(g:Brush,b:Building,xs:number[],side:number,base:numb
        // their two central pairs of windows.
        const trim=wing?a*.178:.171
        block(l,r,Z-.028,toe||wing?base+.099:foot,head,wing?0xdc8263:p.red,Tex.Wood,a*.381)
-       if(sill>foot+.12)block(l+.14,r-.14,Z,foot+.035,sill-.029,bright?0x49a277:wh,Tex.Sill,2)
-       block(l+trim,r-trim,Z,sill,head-.049,light,slatted?Tex.SideScreen:Tex.CourtScreen,wing?2:num)
-       if(bright)block(l+trim,r-trim,Z+.014,sill,sill+.461,0x367965,Tex.Wood,num)
+       if(sill>foot+.12){
+          if(lod===2)sillBand(g,l+.14,r-.14,foot+.035,sill-foot-.064,Z,8)
+          else block(l+.14,r-.14,Z,foot+.035,sill-.029,wh,Tex.Sill,2)
+       }
+       const low=sill+(bright?.461:0),style=slatted?Tex.SideScreen:Tex.CourtScreen
+       if(lod===2)sashes(g,l+trim,r-trim,low,head-.049,Z,wing?2:num,style,dark?0x8ac9aa:wh)
+       else block(l+trim,r-trim,Z,low,head-.049,light,style,wing?2:num)
+       if(bright)block(l+trim,r-trim,Z+.014,sill,low,0x367965,Tex.Wood,num)
        if(lod){
          for(const m of [l+trim,r-trim])g.pin(m,(sill+head)/2,Z+.035,.077,head-sill,.115,wing?p.red2:0x9d6a41)
          g.pin(m,sill-.04,Z+.047,a,.095,.134,p.red2,Tex.Wood)
-         g.pin(m,foot,Z+.052,a,.081,.121,p.red2,Tex.Wood)
-         if(wing)g.pin(m,foot-.158,Z+.092,a,.218,.11,0xd5d59a,Tex.Carving,5)
-         if(lod===2)for(let j=1;j<(wing?2:num);j++){
-           const x=l+trim+j*(a-trim*2)/(wing?2:num)
-           g.pin(x,(sill+head-.049)*.5,Z+.011,.023,head-.049-sill,.053,slatted?dark?p.green:0x777757:0x966942)
-           if(j%2)for(const s of [-1,1]){
-             g.pin(x+s*.05,sill+(head-sill)*.455,Z+.024,.039,.062,.026,0x493422)
-           }
-         }
+         if(!wing)g.pin(m,foot,Z+.052,a,.081,.121,p.red2,Tex.Wood)
+
        }
      }else{
        openHall(g,b,l,r,foot+.061,head,lod)
        if(lod)for(const s of [-1,1])g.pin(m+s*(a*.5-.38),base+.14,-.04,.361,.282,.293,0x826c58,Tex.Brick,.5,.465)
      }
-     if(!wing)block(l+.172,r-.172,Z+.008,head+.075,cap-.024,centre?0x82735a:wh,Tex.Transom,2)
+     if(!wing){
+       if(lod===2)transoms(g,l+.172,r-.172,head+.075,cap-.024,Z+.008,2,true,centre?0xbea376:wh)
+       else block(l+.172,r-.172,Z+.008,head+.075,cap-.024,centre?0x82735a:wh,Tex.Transom,2)
+     }
      if(lod){
        g.pin(m,head,Z+.064,a,.122,.177,p.red2,Tex.Wood)
        g.pin(m,cap,Z+.047,a,.086,.151,p.red2,Tex.Wood)
@@ -354,4 +398,75 @@ export function chamberFace(g:Brush,b:Building,xs:number[],side:number,base:numb
      }
    }
    if(front&&queen&&lod)for(const s of [-1,1])furnace(g,s*(width*.5-1.535),base,1.953,lod)
+}
+
+// Cheonchujeon 034, 047, 049, 072–077. Read each elevation from
+// outside. The second rank of doors fronts the central wooden hall.
+export function seasonalFace(g:Brush,b:Building,xs:number[],side:number,y:number,top:number,lod:Level){
+   const spring=b.id==='만춘전',back=side===2,end=side%2===1
+   const n=xs.length-1,finish=spring?0xa3f18e:0xfefbf1
+   const jamb=0x803a29
+   for(let i=0;i<n;i++){
+      const l=xs[i],r=xs[i+1],x=(l+r)/2,w=r-l
+      const edge=i===0||i===n-1
+      const ln=side===3?n-1-i:i
+      const core=!end&&(i===2||i===3),hall=core&&!back
+      const blank=end&&ln===3,short=back&&!core||end&&ln>0
+      const leaves=short||edge?2:4
+      const z=hall?-b.grid[1][0]:-.073
+      const sill=y+(hall?.223:.615)
+      const high=y+(short?1.91:spring?2.513:2.185)
+      const trim=short&&!edge?.671:.179
+      const paint=(a:number,b:number,lo:number,hi:number,t:number,tone:number,tex=Tex.Wood,u=1)=>{
+         g.quad([a,lo,t],[b,lo,t],[b,hi,t],[a,hi,t],tone,tex,u,1,.933,.868)
+      }
+      paint(l,r,y,top,z-.047,jamb)
+      if(hall){
+         g.box(x,y+.087,z/2,w,.174,.136-z,p.rust,Tex.Wood)
+         g.floor(x,y+.175,z/2,w,-z,0x714d35,Tex.Maru,.733,.617)
+         g.box(x,top-.062,z/2,w,.174,.038-z,p.red2,Tex.Wood)
+         const a=i===2?l:r
+         g.box(a,(y+top)*.5,z*.5,.119,top-y,-z,0x71513c,Tex.Wood)
+         if(lod){
+            g.pin(x,y+.157,z+.022,w,.14,.136,p.umber,Tex.Wood)
+            for(const k of [l,r])g.pin(k,(top+y)*.5,z+.029,.206,top-y,.228,jamb,Tex.Wood)
+            g.pin(x,top-.164,0,w,.307,.223,0x803323,Tex.Wood)
+            g.pin(x,top-.205,-.966,w,.195,.163,p.umber,Tex.Wood)
+            if(lod===2)for(const s of [-1,1])hanger(g,x+s*.715,top-.494,.372,.525)
+         }
+      }else{
+         const count=edge?4:6
+         if(lod===2)sillBand(g,l+.18,r-.18,y+.202,.258,z,count,spring?0x91ba71:wh)
+         else paint(l+.18,r-.18,y+.212,y+.445,z,spring?0x91ba71:wh,Tex.Sill,count/4)
+         if(lod)for(const t of [.126,.539])g.pin(x,y+t,z+.023,w,.161,.147,jamb,Tex.Wood)
+      }
+      if(short){
+         // Contrasting double border to the U-shaped plaster return.
+         const gap=blank?w*.5-.17:trim
+         for(const s of [-1,1]){
+            const a=x+s*(w*.5-gap*.5+.073)
+            if(gap>.33)paint(a-(gap-.195)/2,a+(gap-.195)/2,sill,high,z,0xd1826d,Tex.Plaster)
+         }
+         paint(l+.174,r-.174,blank?sill:high+.057,top-.113,z,0xd1826d,Tex.Plaster)
+         if(lod){
+            const ends=blank?[l+.17,r-.17]:[l+.17,l+trim-.054,r-trim+.054,r-.17]
+            for(const a of ends)g.pin(a,(sill+(a===ends[0]||a===ends.at(-1)?top-.084:high+.068))*.5,
+               z+.003,.023,(a===ends[0]||a===ends.at(-1)?top-.084:high+.068)-sill,.039,0x58231a,Tex.Wood)
+            g.pin(x,top-.104,z+.01,w-.316,.025,.027,darkWall)
+            if(!blank)g.pin(x,high+.052,z+.016,w-trim*2+.137,.029,.039,darkWall)
+         }
+      }else if(!spring){
+         if(lod===2)transoms(g,l+.188,r-.188,high+.176,top-.094,z,2,true,hall?0x989a89:0xd1e8d6)
+         else paint(l+.188,r-.188,high+.176,top-.094,z,0xd1e8d6,Tex.Transom,2)
+      }
+      if(blank)continue
+      const tint=hall?spring?0x68ce70:0xc9cdcb:finish
+      if(lod===2)sashes(g,l+trim,r-trim,sill,high,z,leaves,Tex.SideScreen,tint,
+         hall?'inner':leaves===2?'double':'four')
+      else paint(l+trim,r-trim,sill,high,z,tint,Tex.SideScreen,leaves)
+      if(lod){
+         g.pin(x,high+.071,z+.023,w-2*trim+.087,.145,.127,jamb,Tex.Wood)
+         for(const a of [l+trim,r-trim])g.pin(a,(sill+high)/2,z+.011,.051,high-sill,.089,jamb,Tex.Wood)
+      }
+   }
 }

@@ -1,8 +1,8 @@
-import {mix,type V2} from '../plan'
+import {mix} from '../plan'
 import {gateRailing,type Ramp,type rails} from '../sections'
 import type {Brush} from './brush'
 import {Tex,paint as p} from './paint'
-import {Stone,stampStone} from './sculpt'
+import {stairBeast} from './carvings/stair-beast'
 
 const rock=0xdbd1be
 export function gateRail(g:Brush,r:typeof rails[number],lod:1|2){
@@ -29,73 +29,8 @@ export function gateRail(g:Brush,r:typeof rails[number],lod:1|2){
    }else g.pin(x+d*.5,top*.5,0,.284,top,.283,p.stone,Tex.Granite)
  }
 }
-// The long curbs of the central ramp end in two seated auspicious
-// animals. The body of each stone continues below the sloping cover.
-function carving(near:boolean){
- const s=new Stone([-.438,-.081,-.717],[.876,.981,1.391],near?.0165:.047)
- const bump=(x:number,y:number,z:number,w:number,h:number,d:number,k=.029)=>s.volume([x,y,z],[w,h,d],k)
- bump(0,.336,-.279,.315,.395,.303,.061)
- bump(0,.482,.038,.309,.277,.391,.046)
- bump(0,.356,.136,.271,.128,.284,.02)
- bump(0,.469,.299,.203,.099,.192,.022)
- bump(0,.544,.393,.139,.111,.102,.031)
- bump(0,.136,-.056,.322,.169,.416,.041)
- for(const i of [-1,1]){
-   bump(i*.186,.108,.151,.135,.139,.307,.025)
-   for(let j=0;j<3;j++)bump(i*(.095+j*.083),.078,.374-j*.031,.061,.098,.079,.012)
-   bump(i*.152,.601,.193,.095,.085,.135,.025)
-   bump(i*.16,.635,.24,.099,.048,.097,.016)
-   bump(i*.18,.575,.329,.078,.039,.069,-.013)
-   bump(i*.171,.573,.29,.062,.037,.052,.012)
-   bump(i*.247,.591,-.154,.105,.108,.177,.025)
-   bump(i*.312,.554,-.13,.067,.086,.121,.016)
-   bump(i*.13,.714,-.255,.059,.057,.166,.021)
-   bump(i*.071,.497,.471,.035,.033,.046,-.01)
-   bump(i*.096,.541,.428,.049,.06,.057,.021)
- }
- bump(0,.391,.427,.202,.015,.069,-.004)
- bump(0,.377,.392,.093,.019,.035,.012)
- s.plane(0)
- const marks:ReturnType<Stone['relief']>[]=[]
- if(near)for(const i of [-1,1]){
-    const lateral=(steps:number,r:number,loop:(t:number)=>V2)=>{
-       marks.push(s.relief(steps,t=>{
-          const [y,z]=loop(t)
-          return s.surface([i*.411,y,z],[i,0,0],.403)
-       },r,.864,.289))
-    }
-    const front=(steps:number,r:number,loop:(t:number)=>V2)=>{
-       marks.push(s.relief(steps,t=>{
-          const [x,y]=loop(t)
-          return s.surface([i*x,y,.583],[0,0,1],.37)
-       },r,.827,.18))
-    }
-    // Locks above the cheek and between the forepaws, curled upper lip.
-    for(const [y,z,R] of [[.55,-.142,.089],[.127,-.304,.074],[.468,.008,.041],[.422,.042,.031]])lateral(31,.012,t=>{
-       const r=R*(1-t*.898),a=t*10.81
-       return [y+r*Math.sin(a),z+r*Math.cos(a)]
-    })
-    for(let j=0;j<8;j++)lateral(23,.013,t=>[.542-.269*t+.008*j,-.011-.024*j-.045*Math.sin(2.77*t)+.062*t*t])
-    for(let j=0;j<3;j++)lateral(22,.014,t=>[.459+.026*j-.091*t+.02*Math.sin(t*4.282),.012+t*.347])
-    for(let j=0;j<4;j++)lateral(9,.01,t=>[.565+.05*t+.016*j,.023+t*.101-.015*j])
-    for(let j=0;j<5;j++)lateral(14,.013,t=>[.192+.094*Math.sin(2.893*t)-.024*j,.264*t-.234+.026*j])
-    front(23,.022,t=>[.208-.211*t,.393+.039*Math.sin(t*2.369)+.039*Math.cos(t*3.782)])
-    front(19,.015,t=>[.165-.169*t,.361+.012*Math.cos(t*3.237)])
-    for(const f of [1,-1])marks.push(s.relief(17,t=>{
-       const x=.113+.115*t,y=.561+.022*t+f*.025*Math.sin(Math.PI*t)
-       return s.surface([i*x,y,.366],[0,0,1],.199)
-    },f>0?.015:.009,.897))
- }
- const body=s.mesh(([x,y,z])=>{
-    if(z>.306&&Math.abs(y-.39)<.029)return .738
-    if(z>.41&&y<.533&&Math.abs(Math.abs(x)-.071)<.046)return .754
-    return Math.abs(y-.571)<.038&&z>.248&&z<.325?.836:1
- })
- return {body,marks}
-}
 export function drive(g:Brush,s:Ramp,lod:0|1|2){
  const l=s.length,b=s.bottom,y=s.top,u=s.w/2
- const {body,marks}=carving(lod===2)
  g.set(s.x,0,s.z)
  g.quad([-u,b+.009,l],[u,b+.009,l],[u,y,0],[-u,y,0],0xddc7a6,Tex.Earth,1.75,1.505)
  for(const sign of [-1,1]){
@@ -115,9 +50,6 @@ export function drive(g:Brush,s:Ramp,lod:0|1|2){
        g.beam([x-.287,y+.388,.026],[x+.287,y+.388,.026],.224,.168,rock,'wood',Tex.Granite)
     }
     g.pin(x,b+.071,l-.469,.646,.073,1.097,p.stone,Tex.Granite)
-    g.set(s.x+x,b+.08,s.z+l-.391)
-    stampStone(g,body,1,0xc8b59b)
-    for(const a of marks)stampStone(g,a,1,0xcdbc9e)
-    g.set(s.x,0,s.z)
+    stairBeast(g,'ramp',x,b+.098,l-.392,lod===2)
  }
 }

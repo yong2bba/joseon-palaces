@@ -1,5 +1,5 @@
 import {bounds,buildings,clamp,inPoly,len,local,mix,random,ring,tau,type Building,type V2} from './plan'
-import {gardenStones,isles,platforms,streams,wells} from './sections'
+import {gardenStones,isles,platforms,streams,towerStair,wells} from './sections'
 import {stores} from './jars'
 import {visits} from './stops'
 import type {Estate} from './navigation'
@@ -147,7 +147,13 @@ export function plant(estate:Estate):Planting{
  scatter(-170,-355,-62,-189,39,garden,4.86,8.94)
  // Amisan is terraced. Small flowering shrubs occupy the bed edges.
  const amisan=platforms.find(q=>q.kind==='garden')!
- for(const [x,z,h] of [[-36,-489,5.5],[-21,-488,5.8],[-13.1,-483,4.73],[6,-490,5.96],[-34,-478,4.22],[-2,-481,4.87],[-26,-483.2,6.412],[-15.8,-490,7.12]])tree(x,z,h,choose(garden),true)
+ // Survey 90/208. Lower azaleas and one broad pine in front,
+ // taller elms and pines on the slope behind the four chimneys.
+ for(const [x,z,h,kind] of [[-34,-483,6.33,'pine'],[-31.26,-474.76,7,'elm'],[-31,-487,5.2,'pine'],
+    [-19,-487,9.32,'elm'],[-12.1,-487,8.73,'elm'],[3,-485,8.06,'pine'],[-23,-478,7.2,'elm'],
+    [-36,-477,4.22,'maple'],[-14.12,-476.9,7.3,'pine'],[-7.34,-482.2,10.93,'elm'],
+    [-3.159,-487.2,14,'elm'],[-4.05,-476.3,6.864,'elm'],[6.831,-481,7.28,'pine'],
+    [-20.4,-464.186,7,'pine']] as const)tree(x,z,h,kind,true)
  function shrub(x:number,z:number,w:number,h:number,flower=false,wet=false){
     const y=estate.walkY(x,z,.16)
     if(!Number.isFinite(y)||!wet&&y>.04)return
@@ -157,11 +163,15 @@ export function plant(estate:Estate):Planting{
     }
     shrubs.push({x,z,y,w,h,flower,seed:floor(rand()*1e7)})
  }
- for(const y of [.72,3.66,5.54,8.04,10.16,12.84,15.22,18.18])for(let x=amisan.l+1.04;x<amisan.r-1;x+=rng(.85,1.78)){
+ const chimneys=buildings.filter(b=>b.name==='아미산굴뚝')
+ for(const y of [1.03,3.66,5.54,7.54,9.231,10.664,12.84,14.22,16.18,19.1,23.573,25.38])for(let x=amisan.l+1.04;x<amisan.r-1;x+=rng(.95,1.86)){
    const z=amisan.b-y-rand()*.75
-   if(amisan.ramps.some(p=>abs(p.x-x)<1.57)||gardenStones.some(q=>abs(q.x-x)<q.w*.5+.692&&abs(q.z-z)<q.d*.5+.587))continue
-   const low=y<1
-   if(rand()<.832)shrub(x,z,rng(1.342,2.34),low?rng(.37,.626):rng(.64,1.46),rand()<(low?.21:.55),true)
+   if(estate.floorAt(x,z)<.72||amisan.ramps.some(p=>abs(p.x-x)<1.57)||
+      gardenStones.some(q=>abs(q.x-x)<q.w*.5+.86&&abs(q.z-z)<q.d*.5+.814))continue
+   const d=Math.min(...chimneys.map(b=>hypot(x-b.center[0],z-b.center[1])))
+   if(d<2.548)continue
+   const low=y<13||d<4.8
+   if(rand()<.897)shrub(x,z,rng(1.206,2.054),low?rng(.311,.579):rng(.55,1.236),rand()<(low?.138:.175),true)
  }
  for(const q of isles.filter(a=>!a.stone&&a.w>4))for(let j=0;j<29;j++){
    const a=tau*j/29,v=rand()*.21+.65
@@ -203,7 +213,13 @@ export function plant(estate:Estate):Planting{
    return x>s.x-s.w*.5-2&&x<s.x+s.w*.5+(west?11.52:3.4)&&z>s.z-s.d*.5-2.71&&z<s.z+s.d*.5+(west?2.856:9.784)
  })
  for(const q of isles)if(q.w<4)tree(q.x,q.z,5.85,'pine',true)
- const retained=trees.filter(clear)
+ // Keep the approach beside each watchtower free of trunks and
+ // low limbs. The flight is outside the tower's own footprint.
+ const towerEnds=buildings.filter(b=>b.form==='corner').map(b=>towerStair(b).ramp)
+ const retained=trees.filter(t=>clear(t)&&!towerEnds.some(r=>{
+    const x=t.x-r.x,z=t.z-r.z,u=x*cos(r.angle)-z*sin(r.angle),v=x*sin(r.angle)+z*cos(r.angle)
+    return abs(u)<r.w/2+2.417&&v>=-2&&v<=r.length+3.346
+ }))
  for(const t of retained)estate.obstacle(t.x,t.z,t.diameter,t.y+t.height*.42,'나무')
  // Preserve both shoulders of the paved island approach.
  const crossing=buildings.find(b=>b.name==='취향교')!

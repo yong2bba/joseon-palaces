@@ -1,6 +1,7 @@
 // Loaded only by the local verification suite with ?test. The same controls,
 // collision solver, camera and renderer are used during a fixed-time replay.
 import * as THREE from 'three'
+import {templateGeometries} from './render/brush'
 import {sample,bench} from './benchmark'
 import type {PalaceWalk} from './main'
 import {path} from './routes'
@@ -139,6 +140,12 @@ export function install(world:PalaceWalk){
     }
     for(const c of palace.cells)for(const v of c.versions.values()){
        if(v!==c.active)count(v.group,v.level?'standby':'distant')
+    }
+    // Workers populate the shared cache before distant cells are visited.
+    // Include buffers even when no resident instance currently references them.
+    for(const geo of templateGeometries()){
+       add('templates','index',geo.index?.array)
+       for(const [name,a] of Object.entries(geo.attributes))add('templates',name,a.array)
     }
     for(const m of mat)if(m instanceof THREE.ShaderMaterial){
        for(const [name,u] of Object.entries(m.uniforms)){

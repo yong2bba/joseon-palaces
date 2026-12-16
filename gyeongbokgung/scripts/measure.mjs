@@ -9,19 +9,20 @@ import {randomBytes,createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {build} from 'vite'
 import {launch,summary,route} from './browser.mjs'
-import {measurePage} from './measure-page.mjs'
+import {detailScreens} from './carving-views.mjs'
+import {measurePage,measureWorker} from './measure-page.mjs'
 
 const flag=s=>process.argv.includes('--'+s)
 const option=(s,d)=>process.argv.find(t=>t.startsWith('--'+s+'='))?.split('=')[1]??d
 const quick=flag('quick'),framed=flag('window')
 const stage=flag('before')?'before':'after',startup=flag('startup')
-const walking=flag('walk')
+const walking=flag('walk'),heapOnly=flag('memory-only')
 assert(!walking||!startup,'종주 측정은 perf 명령으로 실행')
 const engine=option('engine',framed||!startup?'chrome':'chromium')
 assert(['chrome','webkit','chromium'].includes(engine))
 assert(!framed||engine==='chrome')
-assert(startup||stage==='after','수정 전 배포본은 시동 측정 전용')
-const baseline=resolve(option('baseline','.work/fix/original-dist'))
+assert(!heapOnly||(startup&&!quick&&engine==='chromium'),'--memory-only는 Chromium 시동의 별도 정밀 측정에 사용하세요.')
+const baseline=resolve(option('baseline',startup?'.work/fix3/before/dist':'.work/fix3/before/dist-test'))
 const folder=stage==='before'?baseline:resolve(startup?'dist':'.work/dist-test')
 assert(relative('.',folder)&&!relative('.',folder).startsWith('..'))
 if(startup&&stage==='after'&&flag('compare')){
@@ -40,20 +41,23 @@ const trials=quick?1:Number(option('trials',3))
 assert(Number.isInteger(trials)&&trials>=1&&trials<=10)
 // The allocation probe gets its own load before the timing series. In a
 // normal Chrome window this avoids retaining data from earlier test frames.
+const loads=heapOnly?Array(trials).fill('memory'):['memory',...Array(trials).fill('startup')]
 const cases=(startup||quick?[desktop]:[desktop,phone]).flatMap(screen=>
-   (startup?['memory',...Array(trials).fill('startup')]:[walking?'walk':'perf']).map(kind=>({
-     ...screen,kind,stage,quick,framed,precise:!framed&&engine!=='webkit',route:walking?route:undefined
+   (startup?loads:[walking?'walk':'perf']).map(kind=>({
+     ...screen,kind,stage,quick,framed,
+     details:!quick&&kind==='perf'&&engine==='chrome'?detailScreens:[],
+     precise:!framed&&engine!=='webkit',route:walking?route:undefined
    })))
 const suffix=walking?'-walk':''
 const token='/'+randomBytes(16).toString('hex')+'/'
 const timeout=quick?150000:600000
-const out=quick?'.work/fix':'artifacts'
+const out=quick?'.work/fix3/quick':stage==='before'&&!startup?'artifacts/before-fix3':'artifacts'
 fs.mkdirSync(out,{recursive:true})
 const save=(name,r)=>fs.writeFileSync(join(out,name+'.json'),JSON.stringify(r,null,2)+'\n')
 const notes={
   timing:'탐색 시작 기준 ms. ready는 첫 장면 제출과 입력 허용, firstFrame은 바로 뒤에 넣은 WebGL 동기화 신호를 다음 프레임부터 확인한 상한, interactive는 ArrowUp에 작은 지도가 처음 움직인 시점, splashGone은 초기 화면 전환 종료다. frameGap은 rAF 간격이다. longtask를 지원하는 엔진은 50ms 이상 작업도 기록한다.',
-  jumps:'지도의 실제 이동 단추를 누른다. handler는 클릭 동기 실행 시간, maxCallback은 각 rAF 콜백 시작부터 이어지는 마이크로태스크가 끝나고 같은 프레임의 다음 관측 콜백이 시작할 때까지의 최장 시간, maxBlocking은 둘 중 큰 값이다. progressCallbacksMs는 준비 진행률 글자를 갱신한 콜백의 시간이며 수정 전에는 별도 갱신이 없다. frameGap은 최장 rAF 간격이다. ready는 지도를 닫고 목적지 장면을 제출해 지명이 바뀌었을 때, gpuReady는 그 직후 넣은 WebGL 신호의 완료를 화면 갱신 때 확인한 상한이다.',
-  memory:'속도와 분리한 별도 로드. peakUsedJSHeapBytes는 준비 도중 큰 배열 생성·Canvas 픽셀 추출·GL 할당을 포함한 표본 최대값이다. 엔진이 값을 제공하지 않으면 null이다. arrays는 임시 배열 포함 4 KiB 이상 관측한 backing store의 누적량과 최종화 알림 전 상한이다. 힙에 합산하지 않는다.',
+  jumps:'지도의 실제 이동 단추를 누른다. handler는 클릭 동기 실행 시간, maxCallback은 각 rAF 콜백 시작부터 이어지는 마이크로태스크가 끝나고 같은 프레임의 다음 관측 콜백이 시작할 때까지의 최장 시간, maxBlocking은 둘 중 큰 값이다. progressCallbacksMs는 준비 진행률 글자를 갱신한 콜백의 시간이다. frameGap은 최장 rAF 간격이다. ready는 지도를 닫고 목적지 장면을 제출해 지명이 바뀌었을 때, gpuReady는 그 직후 넣은 WebGL 신호의 완료를 화면 갱신 때 확인한 상한이다.',
+  memory:'속도와 분리한 별도 로드. peakUsedJSHeapBytes는 준비 도중 큰 배열 생성·Canvas 픽셀 추출·GL 할당을 포함한 표본 최대값이다. 엔진이 값을 제공하지 않으면 null이다. arrays는 임시 배열 포함 4 KiB 이상 관측한 backing store의 누적량과 최종화 알림 전 상한이다. arrays에 페이지로 넘어온 워커의 배열을 포함한다. workers는 메모리 시험에서만 워커의 첫 의존성으로 측정기를 넣어 집계한 임시 배열과 전송량이다. allocatedIncludingWorkers는 4 KiB 이상 관측한 양쪽 할당량에서 전송분 중복을 뺀 값이다. 스레드별 최대 시점은 다르며 힙에 합산하지 않는다.',
   webgl:'버퍼·텍스처(배열·밉 포함)·렌더버퍼의 할당 및 삭제와 캔버스 RGBA8·깊이·MSAA·해상도에서 추정한 바이트다. 드라이버 내부 캐시, 컴포지터, 실제 GPU 상주량은 웹 API로 확인할 수 없다.'
 }
 const metadata={engine,entrySha256:sha,htmlSha256:createHash('sha256').update(base).digest('hex'),
@@ -67,6 +71,15 @@ function persist(skipped){
  }
  const path=join(out,'startup.json')
  const log=fs.existsSync(path)?JSON.parse(fs.readFileSync(path)):{notes,measurements:[]}
+ if(heapOnly){
+   if(skipped)return
+   // Start each process independently; do not replace the original
+   // allocation probe, timing trials, or their respective build ids.
+   log.heapControls??={}
+   log.heapControls[stage]={...metadata,samples:records.map(({memory,gpu,buffer,dpr})=>({gpu,buffer,dpr,...memory}))}
+   save('startup',log)
+   return
+ }
  const record={...metadata,skipped,trials:records.filter(r=>r.kind==='startup'),allocation:records.find(r=>r.kind==='memory')}
  log.measurements=log.measurements.filter(r=>r.engine!==engine||r.stage!==stage)
  log.measurements.push(record)
@@ -93,11 +106,9 @@ function receive(index,data){
      assert.equal(j.maxBlockingMs,Math.max(j.handlerMs,j.maxCallbackMs))
      assert(j.progressCallbacksMs.every(v=>v>=0&&v<=j.maxCallbackMs))
    }
-   if(stage==='after'){
-     const progress=data.progress.map(e=>e.value)
-     assert(progress.length>=3&&progress.at(-1)===100,'시작 진행 표시')
-     assert.deepEqual(progress,progress.toSorted((a,b)=>a-b))
-   }
+   const progress=data.progress.map(e=>e.value)
+   assert(progress.length>=3&&progress.at(-1)===100,'시작 진행 표시')
+   assert.deepEqual(progress,progress.toSorted((a,b)=>a-b))
  }
  if(engine==='chrome')assert(/Apple/.test(data.gpu)&&/Chrome\//.test(data.ua),'Mac Chrome Apple GPU 필요 '+data.gpu)
  if(engine==='webkit')assert(/Apple/.test(data.gpu)&&!data.ua.includes('Chrome/'),'Mac WebKit Apple GPU 필요')
@@ -105,10 +116,17 @@ function receive(index,data){
    assert.deepEqual(data.memory.unknownFormats,[])
    assert.equal(data.memory.canvasBuffer.width,data.buffer[0])
    assert(data.memory.peakWebGLBytesEstimate>0&&data.memory.arrays.largest>0)
+   const workers=data.memory.workers
+   assert.equal(workers.length,3)
+   assert(workers.every(w=>w&&w.allocated>=w.transferred&&w.transferred>0))
+   assert.equal(workers.reduce((n,w)=>n+w.jobs,0),542)
+   assert.equal(workers.reduce((n,w)=>n+w.transferredAll,0),data.memory.receivedBytes)
  }
  if(data.kind==='perf'){
    assert.equal(data.runs.length,quick?1:5)
-   for(const m of data.runs){
+   const poses=items=>items.map(({name,pose})=>({name,pose}))
+   assert.deepEqual(poses(data.details),poses(job.details))
+   for(const m of [...data.runs,...data.details]){
      assert(m.calls>0&&m.triangles>0&&m.frames>0)
      assert.equal(m.frames,m.trace.frameMs.length)
      assert.equal(m.unprepared,0,'보행 중 구역 생성')
@@ -121,7 +139,7 @@ function receive(index,data){
    assert(m.frames>0&&m.elapsedMs>0)
    for(const arr of Object.values(m.trace))assert.equal(arr.length,m.frames)
    assert.equal(m.checkpoints.length,quick?1:route.length)
-   if(!quick)assert(Math.abs(m.metres-1204.915)<.05,'종주 거리')
+   if(!quick)assert(Math.abs(m.metres-1208.459)<.05,'종주 거리')
    assert.equal(m.unprepared,0,'보행 중 구역 즉시 생성')
    fs.rmSync(join(out,'perf-'+engine+suffix+'-unavailable.json'),{force:true})
    save('perf-'+engine+suffix+'-'+job.name,{...metadata,...data})
@@ -200,6 +218,12 @@ const server=createServer(async(req,res)=>{
      return reply(200,base.replace('<head>',()=>'<head>'+init),'text/html; charset=utf-8')
    }
    if(!/^(assets|fonts)\/[a-zA-Z0-9._-]+$/.test(m[2])||!mime[extname(m[2])])return reply(404,'')
+   if(cases[m[1]].kind==='memory'){
+      if(m[2]==='assets/allocation-probe.js')return reply(200,'('+measureWorker.toString()+')()',mime['.js'])
+      if(/^assets\/stone\.worker-[\w-]+\.js$/.test(m[2])){
+         return reply(200,'import "./allocation-probe.js";\n'+fs.readFileSync(join(folder,m[2]),'utf8'),mime['.js'])
+      }
+   }
    reply(200,fs.readFileSync(join(folder,m[2])),mime[extname(m[2])])
  }catch(e){reply(400,e.message);if(framed)fail(e)}
 })

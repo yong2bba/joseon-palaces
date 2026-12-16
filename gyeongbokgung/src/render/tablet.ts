@@ -1,4 +1,5 @@
 import {clamp,type Building,type V3} from '../plan'
+import {tabletField,tabletTails} from './carvings/tablet-cut'
 import {reaches} from './dapo'
 import type {Brush} from './brush'
 import {Tex,plaque} from './paint'
@@ -25,7 +26,7 @@ export function tabletLayout(b:Building,xs:number[],crown:number,eave:number,c:n
  const dapo=b.bracket==='dapo'
  const standard=b.name==='건청궁'?3.103:b.id==='협길당'?crown+.295:min(crown+(dapo?(eave-crown)*.486:rich?.151:.057),high)
  const y=adapt?Math.max(standard,b.platform+2.0695+tabletHeight(b,nameWidth)*.5):standard
- const outset=plain?c+.112:dapo?b.tier==='A'?reaches(b)*1.498+.209:min(2.173,c*3.49+.113):rich?c*1.979+.138:c+.212
+ const outset=plain?c+.112:dapo?b.tier==='A'?reaches(b)*1.498+.209:min(2.173,c*3.49+.113):b.bracket==='ikgong'&&plate?c*(b.form==='banquet'?2.45:2.129)+.117:rich?c*1.979+.138:c+.212
  const open=b.survey?.daechong??b.survey?.openBays
  const horizontal=b.id==='만세문'?-dx*.25:b.id==='협길당'?(xs[2]+xs[3])*.5:open&&open[1]?((xs[open[0]]+xs[open[0]+open[1]])*.5):0
  return {nameWidth,plate,dapo,y,outset,horizontal}
@@ -39,7 +40,10 @@ export function royalTablet(g:Brush,b:Building,x:number,y:number,z:number,lod:Le
    const [w,h]=q.frame,[iw,ih]=q.field,[ow,oh]=q.outline
    const d=Math.min(.118,h*.124)
    const ivory=q.color==='ink'
-   const frame=ivory?0xdad7b0:0xffffff
+   const frame=b.id==='취규문'||b.id==='함광문'?0xf5ebd5:b.id==='청연루'||b.id==='협경당'?0xe4d4c3:0xffffff
+   const wicket=b.id==='취규문'||b.id==='함광문'
+   const textile=wicket?Tex.White:b.id==='장안당'?Tex.TabletThunder:b.id==='곤녕합'?Tex.TabletBud:b.form==='inset'||b.form==='loft'?Tex.TabletGreen:b.id==='향원정'?Tex.TabletGilt:
+      b.id==='근정전'||b.id==='광화문'?Tex.TabletJewel:Tex.TabletRed
    const point=(u:number,v:number,k:number):V3=>[x+u,y+v,z+k]
    g.pin(x,y,z-d*.3,w,h,d,ivory?0xa5694d:0x652f21,Tex.Wood)
    const rect=(a:number,k:number,f:number):V3[]=>[
@@ -47,40 +51,22 @@ export function royalTablet(g:Brush,b:Building,x:number,y:number,z:number,lod:Le
    const outer=rect(w,h,d*.224),inner=rect(iw,ih,d*.479)
    for(let j=0;j<4;j++){
       const k=(j+1)%4,height=j%2?(w-iw)*.5:(h-ih)*.5
-      const n=Math.max(1,Math.round((j%2?ih:iw)/(height*2.2)))
+      const n=wicket?1:Math.max(1,Math.round((j%2?ih:iw)/(height*(b.id==='곤녕합'?2.83:1.741))))
       g.quad(outer[j],outer[k],inner[k],inner[j],frame,
-          ivory&&b.form==='inset'?Tex.TabletGreen:Tex.TabletRed,n,1,.74,1)
+          textile,n,1,.822,1)
    }
-   g.quad(inner[0],inner[1],inner[2],inner[3],0xffffff,t.tex,t.u,t.v,1,1,t.u0,t.v0)
-   if(ow===w)return
-   if(lod===1){
+   // The outside corner bevel, narrow inner lip and four mitres are
+   // separate from the letter field. The outline dimensions include tails.
+   const z0=z+d*.479
+   g.part(lod===2?tabletField.near:tabletField.far,x,y,z0,iw,ih,1,0xffffff,t.tex,t.u0,t.v0)
+   if(lod===2&&h>.4){
+      const lip=Math.min(.022,d*.136)
+      const colour=b.form==='inset'?0xab7a47:0x842f28
       for(const s of [-1,1]){
-         g.pin(x+s*(ow+w)*.25,y+h*.43,z,(ow-w)*.5,h*.124,d,0x8e4534,Tex.CloudFace)
-         g.pin(x+s*w*.465,y-oh*.5,z,h*.122,oh-h,d,0x9b5c36,Tex.CloudFace)
+         g.pin(x,y+s*(ih+lip)/2,z0,iw+lip,lip,lip*1.41,colour)
+         g.pin(x+s*(iw+lip)/2,y,z0,lip,ih,lip*1.44,colour)
+         g.pin(x,y+s*(h-lip)*.5,z+d*.218,w,lip,lip,0xd48b42)
       }
-      return
    }
-   // A tapered carving in profile. Paint three concentric bands on its
-   // face and close the exposed edges with the colour of the end grain.
-   const shape=[[0,0,.42],[.176,-.069,.375],[.38,.067,.475],[.514,.099,.48],
-                [.64,.021,.357],[.73,-.216,.322],[.88,-.273,.42],[1,-.114,.21]]
-   for(const s of [-1,1])for(const down of [false,true]){
-      const length=down?oh-h:(ow-w)*.5
-      const width=Math.min(h*.172,.391*length)
-      const pos=(j:number,edge:number,f:number)=>{
-         const [v,c,extent]=shape[j],a=(c+edge*extent)*width
-         return down?point(s*((w-width)*.5+a),-h*.5-v*length,f):
-           point(s*(w*.5+v*length),h*.5-.538*width+a,f)
-      }
-      const face=d*.193
-      for(let j=1;j<shape.length;j++){
-         const i=j-1
-         for(const k of [-1,1])g.quad(pos(i,k,-d*.584),pos(j,k,-d*.584),pos(j,k,face),pos(i,k,face),0x83412c,Tex.Wood)
-         for(const [a,b,col] of [[-1,-.78,0x164a46],[-.78,-.5,0xd3bd79],[-.5,.5,down?0x579882:0x386794],[.5,.77,0xf6c479],[.77,1,0xb43022]]){
-            g.quad(pos(i,a,face),pos(j,a,face),pos(j,b,face),pos(i,b,face),col)
-         }
-      }
-      const k=shape.length-1
-      g.quad(pos(k,-1,-d*.584),pos(k,1,-d*.584),pos(k,1,face),pos(k,-1,face),0x933b27)
-   }
+   if(ow>w)tabletTails(g,b.id,x,y,z,w,h,ow,oh,d,lod)
 }

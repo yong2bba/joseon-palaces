@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {app,blob,launch,phone,server} from './browser.mjs'
+import {detailScreens} from './carving-views.mjs'
 
 const s=await server(process.argv.includes('--built'))
 const brief=process.argv.includes('--quick')
@@ -30,12 +31,20 @@ try{
     console.log(id,mib(sample.bytes),'MiB, 대기',mib(sample.sizes.standby||0),'MiB, 구역',sample.retained,'개')
   }
   const recoveries=[]
-  for(const id of ['경회루','근정전']){
+  // Lose the context in front of the newly uploaded reliefs too. These
+  // extra visits are outside the 25-stop memory comparison above.
+  const closeups=detailScreens.filter(view=>view.stop)
+  for(const {name:id,stop,pose=id} of [{name:'경회루'},{name:'근정전'},...closeups]){
+    if(stop)await page.evaluate(async({stop,pose})=>{
+       await palaceTest.jump(stop)
+       palaceTest.visit(pose)
+       await palaceTest.settle()
+    },{stop,pose})
     const picture=async()=>{
-       const uri=await page.evaluate(id=>{
-          palaceTest.visit(id)
+       const uri=await page.evaluate(target=>{
+          palaceTest.visit(target)
           return palaceTest.png()
-       },id)
+       },pose)
        return sharp(blob(uri)).removeAlpha().raw().toBuffer()
     }
     const before=await picture()
@@ -68,7 +77,7 @@ try{
   const standbyMiB=mib(Math.max(...log.map(s=>s.sizes.standby||0)))
   console.log({peakMiB,texturesMiB,standbyMiB})
   fs.writeFileSync(brief?'.work/resources.json':'artifacts/resources.json',JSON.stringify({
-    note:'Chromium 터치 화면 모의. 각 목적지를 사전 생성한 뒤 장면 및 대기 중인 건물·수목의 정점·색·색인·인스턴스·원본 픽셀 배열 바이트 합계. 공유 버퍼는 한 번만 셌다. 그래픽 메모리, JS 힙, 기타 자료, 생성 중 일시적인 배열은 포함하지 않는다.',
+    note:'Chromium 터치 화면 모의. 각 목적지를 사전 생성한 뒤 장면 및 대기 중인 건물·수목 및 공유 원형의 정점·색·색인·인스턴스·원본 픽셀 배열 바이트 합계. 공유 버퍼는 한 번만 셌다. 그래픽 메모리, JS 힙, 기타 자료, 생성 중 일시적인 배열은 포함하지 않는다.',
     device,peakMiB,texturesMiB,standbyMiB,recoveries,log
   },null,2)+'\n')
 }finally{

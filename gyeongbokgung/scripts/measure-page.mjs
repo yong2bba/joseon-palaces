@@ -1,6 +1,6 @@
 // Runs in the measured page before its module script. Injected by the
 // loopback runner only. No test or measurement code is copied into dist.
-export async function measurePage({kind,stage,width,height,dpr,framed,quick,precise,route}){
+export async function measurePage({kind,stage,width,height,dpr,framed,quick,precise,route,details}){
  const clock=()=>performance.now()
  const ms=v=>Math.round(v*100)/100
  const nativeDpr=devicePixelRatio
@@ -39,6 +39,22 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
      maxOutstanding=Math.max(maxOutstanding,unfinalized)
      largest=Math.max(largest,b.byteLength)
      if(clock()-last>.6||b.byteLength>=262144){sample();last=clock()}
+   }
+   // The structured clone algorithm creates transferred views without
+   // going through the main window's instrumented typed array constructors.
+   const workers=[]
+   let receivedBytes=0
+   if(typeof Worker!=='undefined')window.Worker=class extends Worker{
+      constructor(...args){
+        super(...args)
+        const worker=workers.push(null)-1
+        this.addEventListener('message',({data})=>{
+           if(data?.allocation)workers[worker]=data.allocation
+           const views=Object.values(data?.buffers||{}).filter(Boolean)
+           for(const view of views)track(view)
+           for(const buffer of new Set(views.map(v=>v.buffer)))receivedBytes+=buffer.byteLength
+        })
+      }
    }
    for(const name of ['Uint8Array','Uint8ClampedArray','Int8Array','Uint16Array','Int16Array','Int32Array','Uint32Array','Float32Array','Float64Array']){
      window[name]=new Proxy(window[name],{construct(t,a){
@@ -122,6 +138,7 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
      return {peakUsedJSHeapBytes:peak||null,heapSamples:readings,
        heapMethod:!mem?'performance.memory unavailable':precise?'performance.memory + --enable-precise-memory-info':'performance.memory (coarse)',
        arrays:{minBytes:4096,largest,allocated,maxBeforeFinalizers:maxOutstanding,finalizations:gcNotice},
+       workers,receivedBytes,allocatedIncludingWorkers:allocated+workers.reduce((n,w)=>n+(w?w.allocated-w.transferred:0),0),
        peakWebGLBytesEstimate:high,atPeak:byClass,canvasBuffer,unknownFormats:[...unknown]}
    }
  }
@@ -141,7 +158,7 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
    frames++
    largestGap=Math.max(largestGap,time-previous)
    previous=time
-   if(!memory&&stage==='after'){
+   if(!memory){
      const v=el('progress')?.value
      if(v!==undefined&&v!==stages.at(-1)?.value)stages.push({value:v,ms:ms(time)})
    }
@@ -280,6 +297,18 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
      const unprepared=after.palace+after.groves-before.palace-before.groves
      result.runs.push({moving,pan,unprepared,...run})
    }
+   // Stationary detail views are separate from the five-screen mean.
+   result.details=[]
+   for(const {name,pose,stop='흥례문'} of details){
+     await test.jump(stop)
+     const {pos,eye}=test.visit(pose)
+     await test.settle()
+     const before=test.state().synchronous
+     const run=await test.sample(name,7,12,false,false)
+     const after=test.state().synchronous
+     const unprepared=after.palace+after.groves-before.palace-before.groves
+     result.details.push({pose,pos,eye,unprepared,...run})
+   }
    return result
  }
  await until(()=>gl.getSyncParameter(fence,gl.SYNC_STATUS)===gl.SIGNALED)
@@ -347,4 +376,57 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
  }
  if(failure)throw Error(failure)
  return result
+}
+
+// Loaded as the worker entry's first dependency in the allocation pass
+// only. The timing trials and all files in dist remain byte-for-byte intact.
+export function measureWorker(){
+ const stats={jobs:0,allocated:0,transferred:0,transferredAll:0,maxBeforeFinalizers:0,largest:0,finalizations:0,
+   heapSamples:0,peakUsedJSHeapBytes:null}
+ let outstanding=0
+ const live=new WeakSet()
+ const finalizers=new FinalizationRegistry(bytes=>{outstanding-=bytes;stats.finalizations++})
+ function sample(){
+    if(performance.memory){
+       stats.heapSamples++
+       stats.peakUsedJSHeapBytes=Math.max(stats.peakUsedJSHeapBytes||0,performance.memory.usedJSHeapSize)
+    }
+ }
+ function track(buffer){
+    const bytes=buffer?.byteLength
+    if(!bytes||bytes<4096||live.has(buffer))return
+    live.add(buffer)
+    finalizers.register(buffer,bytes,buffer)
+    stats.allocated+=bytes
+    outstanding+=bytes
+    stats.largest=Math.max(stats.largest,bytes)
+    stats.maxBeforeFinalizers=Math.max(stats.maxBeforeFinalizers,outstanding)
+    if(bytes>=262144)sample()
+ }
+ for(const name of ['ArrayBuffer','Int8Array','Uint8Array','Uint8ClampedArray','Int16Array','Uint16Array','Int32Array','Uint32Array','Float32Array','Float64Array']){
+    self[name]=new Proxy(self[name],{construct(t,args){
+       const value=Reflect.construct(t,args)
+       track(value.buffer||value)
+       return value
+    }})
+ }
+ const post=self.postMessage.bind(self)
+ self.postMessage=function(data,transfer){
+    if(data?.buffers){
+       stats.jobs++
+       for(const buffer of transfer){
+          stats.transferredAll+=buffer.byteLength
+          track(buffer)
+          // ArrayBuffer becomes detached on transfer. Ownership and its
+          // finalizer are now accounted for by the receiving window.
+          if(live.delete(buffer)){
+             finalizers.unregister(buffer)
+             stats.transferred+=buffer.byteLength
+             outstanding-=buffer.byteLength
+          }
+       }
+       sample()
+       post({...data,allocation:stats},transfer)
+    }else post(data,transfer)
+ }
 }

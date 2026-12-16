@@ -1,0 +1,10 @@
+{
+  "engine": "webkit",
+  "entrySha256": "fba4ab09848a7e8728631414b4077763a2d48a0f7b8eb0e54cd319fea3256fa9",
+  "htmlSha256": "ce5d1bf2437223e2b492c6d813b9180313c47fde40ffd774cf9a73d8bc2956d2",
+  "stage": "after",
+  "measuredAt": "2026-12-16T15:08:31.305Z",
+  "headless": true,
+  "emulation": "macOS WebKit · 화면 모사 · iPhone 실기 아님",
+  "skipped": "Abort trap: 6"
+}

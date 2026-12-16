@@ -1,5 +1,6 @@
 // Copy the working contents of Git-tracked paths, including uncommitted
-// changes. Use two new directories, npm caches, font downloads and installs.
+// changes. Use two new directories, npm caches and installs. The subset
+// font is part of the input, so no upstream font server is required.
 import fs from 'node:fs'
 import {execFileSync,spawn} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -12,12 +13,59 @@ const run=(cwd,file,args)=>execFileSync(file,args,{cwd,encoding:'utf8',maxBuffer
   env:file==='npm'?{...process.env,npm_config_cache:join(cwd,'.npm-cache')}:process.env})
 const top=run(root,'git',['rev-parse','--show-toplevel']).trim()
 const prefix=relative(top,root).split(sep).join('/')
-const tracked=run(top,'git',['ls-files','-z','--',prefix?prefix+'/':'.']).split('\0').filter(Boolean)
+const indexed=run(top,'git',['ls-files','-z','--',prefix?prefix+'/':'.']).split('\0').filter(Boolean)
    .map(file=>prefix?file.slice(prefix.length+1):file).sort()
-const generate=['data/buildings.json','data/inscriptions.woff2','public/fonts/OFL.html']
+// Before the parent's review the new source files are not in the
+// index yet. Record the exact extra paths; never stage a change here.
+const candidate=process.argv.includes('--candidate')
+const added=candidate?run(root,'git',['ls-files','-z','--others','--exclude-standard','--','src','scripts','data','artifacts'])
+   .split('\0').filter(file=>/^(?:(?:src|scripts)\/.*\.(?:ts|mjs)|data\/carving(?:s|-sources)\.md|artifacts\/(?:before-(?:carvings|fix3)\/)?[a-z0-9-]+\.json)$/.test(file)).sort():[]
+const removed=candidate?indexed.filter(file=>!fs.existsSync(file)):[]
+const tracked=indexed.filter(file=>!removed.includes(file))
+const paths=[...tracked,...added].sort()
+// A file present in a developer's checkout can be absent from the public
+// mirror. Read its exclusion list without ever invoking the publish script.
+function publicLinks(){
+   const script=paths.includes('publish.sh')?fs.readFileSync('publish.sh','utf8'):null
+   const rule=script?.match(/grep -vE '([^']+)'/u)?.[1]
+   if(script)assert(rule,'공개 사본 제외 규칙 확인')
+   const exclude=rule?new RegExp(rule):null
+   const publicFiles=new Set(paths.filter(name=>!exclude?.test('gyeongbokgung-web/'+name)))
+   // The local anchors here use plain Korean titles. Include the heading
+   // in this check, since finding a different file with the same basename
+   // would not ensure a working link to a renamed section.
+   const headings=new Map()
+   function sections(file){
+      if(!headings.has(file)){
+         const matches=fs.readFileSync(file,'utf8').matchAll(/^#{1,6} (.+)$/gm)
+         headings.set(file,new Set([...matches].map(([,title])=>
+            title.toLowerCase().trim().replace(/[^\p{L}\p{N}_ -]/gu,'').replaceAll(' ','-'))))
+      }
+      return headings.get(file)
+   }
+   const counts={}
+   for(const doc of ['README.md','REPORT.md','data/carvings.md']){
+      counts[doc]=0
+      const text=fs.readFileSync(doc,'utf8')
+      for(const [,url] of text.matchAll(/\]\(([^ )]+)\)/gu)){
+         if(/^(?:https?:|mailto:)/u.test(url))continue
+         const ref=decodeURIComponent(url.split(/[?#]/u)[0])
+         const name=ref?relative(root,resolve(dirname(doc),ref)).split(sep).join('/'):doc
+         const found=ref.endsWith('/')?[...publicFiles].some(f=>f.startsWith(name+'/')):publicFiles.has(name)
+         assert(found,doc+' 공개 사본에 없는 링크 '+ref)
+         if(name.endsWith('.md')&&url.includes('#'))
+            assert(sections(name).has(decodeURIComponent(url.split('#')[1])),doc+' 문서 제목 확인 '+url)
+         counts[doc]++
+      }
+   }
+   return counts
+}
+const generate=['data/buildings.json','public/fonts/OFL.html']
+const subset='data/inscriptions.woff2'
 const license='public/fonts/OFL.txt'
-const fixtures=[...generate,license]
-const lifecycle=process.argv.includes('--lifecycle')
+const fixtures=[...generate,subset,license]
+const reports=process.argv.includes('--reports')
+const lifecycle=reports||process.argv.includes('--lifecycle')
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const bytes=(directory,key)=>fs.readFileSync(join(directory,key))
 function files(directory){
@@ -61,18 +109,19 @@ async function dev(directory){
    }
 }
 const reference=files(root)
-const data={method:'상위 저장소 루트에서 git ls-files -z -- 경로/로 얻은 파일의 현재 내용만 두 새 폴더에 복사. 각각 npm ci 뒤 npm run build. 경로 목록, 바이트 수, SHA-256을 작업 폴더와 대조.',
+const data={method:(candidate?'검토 전 상태라 삭제된 파일을 제외하고 아직 추가되지 않은 코드와 조각 대장·출처, 검증 JSON도 포함했다. added·removed 참조. ':'')+'상위 저장소 루트에서 git ls-files -z -- 경로/로 얻은 목록을 기준으로 대상 경로의 현재 내용을 두 새 폴더에 복사. 각각 npm ci 뒤 npm run build. 경로 목록, 바이트 수, SHA-256을 작업 폴더와 대조.',
    node:process.version,npm:run(root,'npm',['--version']).trim(),platform:process.platform+'-'+process.arch,
-   trackedCount:tracked.length,prefix:prefix?prefix+'/':'./',
+   candidate,added,removed,trackedCount:tracked.length,copiedCount:paths.length,prefix:prefix?prefix+'/':'./',
    generated:fixtures.filter(f=>!tracked.includes(f)),lockSha256:digest(bytes(root,'package-lock.json')),
-   reference,clean:[],lifecycle:{}}
+   publicLinks:publicLinks(),reference,clean:[],lifecycle:{}}
 assert(tracked.includes('package-lock.json')&&tracked.includes('vite.config.ts'))
 assert(generate.every(file=>!tracked.includes(file)))
+assert(tracked.includes(subset)&&tracked.includes('data/inscriptions.subset.json'))
 // Vite intentionally denies every .work/ URL, even in ancestor folders.
 for(const pass of [1,2]){
    const cwd=fs.mkdtempSync(resolve(root,'.check-build-'))
    try{
-      for(const key of tracked){
+      for(const key of paths){
          assert(!key.startsWith('/')&&!key.split('/').includes('..'))
          assert(fs.lstatSync(key).isFile(),key)
          const dest=join(cwd,key)
@@ -82,7 +131,7 @@ for(const pass of [1,2]){
       for(const name of [...data.generated,'node_modules','.work','dist']){
         assert(!fs.existsSync(join(cwd,name)),name)
       }
-      console.log(pass+'차 · 추적 파일 '+tracked.length+'개 · npm ci')
+      console.log(pass+'차 · 복사 파일 '+paths.length+'개 · npm ci')
       run(cwd,'npm',['ci'])
       assert(fs.existsSync(join(cwd,'node_modules/vite/package.json')))
       console.log(pass+'차 · npm run build')
@@ -105,6 +154,30 @@ for(const pass of [1,2]){
             for(const file of generate)assert.equal(digest(bytes(cwd,file)),reference.inputs[file].sha256)
             data.lifecycle[action]={regenerated:generate}
             console.log('자동 생성 확인',action)
+         }
+         // The second installation now has a matching test build too.
+         // Recreate both documents from the numeric evidence, with no
+         // local reference photos or archived executable builds.
+         if(reports){
+            const targets=['artifacts/size.json','README.md','REPORT.md']
+            const expected=targets.map(name=>digest(bytes(cwd,name)))
+            const {before}=JSON.parse(bytes(cwd,targets[0]))
+            fs.writeFileSync(join(cwd,targets[0]),JSON.stringify({before}))
+            for(const name of targets.slice(1)){
+               const md=bytes(cwd,name).toString('utf8')
+               const empty=md.replace(/<!-- (PERF|BROWSERS):START -->[\s\S]*?<!-- \1:END -->/g,
+                  '<!-- $1:START -->\n<!-- $1:END -->')
+               assert.notEqual(empty,md,name+' 표 구간 없음')
+               fs.writeFileSync(join(cwd,name),empty)
+            }
+            run(cwd,'npm',['run','check:size'])
+            run(cwd,'npm',['run','report:perf'])
+            data.lifecycle.reports=Object.fromEntries(targets.map((name,i)=>{
+               const sha=digest(bytes(cwd,name))
+               assert.equal(sha,expected[i],name+' 재집계 결과 불일치')
+               return [name,sha]
+            }))
+            console.log('크기와 두 문서의 성능 표 재집계 확인')
          }
       }
    }finally{

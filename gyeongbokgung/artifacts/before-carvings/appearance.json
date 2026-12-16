@@ -1,0 +1,161 @@
+{
+  "method": "Chromium SwiftShader 912×648, DPR 1. UI를 숨기고 같은 순서로 방문한 9곳의 RGB 원시 화소를 비교했다. SHA-256과 바이트별 평균 절대차(mae), 세 단계 건물 수, 주 화면 호출·삼각형 수를 대조했다.",
+  "control": "수정 전 동기 생성 코드에만 최종 WOFF2, 로드 대기, 동일한 글꼴 선택과 획 굵기를 적용한 대조군이다. 기존 Mac 글꼴과의 동일성 비교가 아니다.",
+  "after": "구역 및 수목 사전 생성을 마친 뒤 목적지로 이동. synchronous는 도착 시 미리 준비되지 않아 즉시 생성한 누적 개수다.",
+  "fontSha256": "268c3241991b20b0bb88cf4b7fd394a48b9c3366e40779052f86ff732fd8d475",
+  "results": [
+    {
+      "place": "광화문",
+      "hash": "86a7142c1e05a145c0b01f30739b10bb366062d3175d590760a5a56839bb643a",
+      "levels": [
+        2341,
+        8,
+        1
+      ],
+      "mainCalls": 275,
+      "mainTris": 523374,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "86a7142c1e05a145c0b01f30739b10bb366062d3175d590760a5a56839bb643a"
+    },
+    {
+      "place": "근정전",
+      "hash": "bf8274e90c63823490e6ee9bc26a354b46c717ec98b2e471c0d042e8929038be",
+      "levels": [
+        2248,
+        92,
+        10
+      ],
+      "mainCalls": 291,
+      "mainTris": 824079,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "bf8274e90c63823490e6ee9bc26a354b46c717ec98b2e471c0d042e8929038be"
+    },
+    {
+      "place": "경회루",
+      "hash": "297513c2efb09cd077cf707a4110a31c7b0b0700ab5ccdc3e346c428f436f574",
+      "levels": [
+        2154,
+        167,
+        29
+      ],
+      "mainCalls": 301,
+      "mainTris": 650478,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "297513c2efb09cd077cf707a4110a31c7b0b0700ab5ccdc3e346c428f436f574"
+    },
+    {
+      "place": "향원정",
+      "hash": "ff1cb44ee806ef26707a45d64350459d3229f6b305a077ca107419e480e70dd3",
+      "levels": [
+        2099,
+        174,
+        77
+      ],
+      "mainCalls": 165,
+      "mainTris": 407408,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "ff1cb44ee806ef26707a45d64350459d3229f6b305a077ca107419e480e70dd3"
+    },
+    {
+      "place": "내소주방",
+      "hash": "97480ad0a587a2af7bae9580b6e1ba0864ab8ee2285a95b6a9f4681864dc8b4b",
+      "levels": [
+        1971,
+        266,
+        113
+      ],
+      "mainCalls": 333,
+      "mainTris": 920989,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "97480ad0a587a2af7bae9580b6e1ba0864ab8ee2285a95b6a9f4681864dc8b4b"
+    },
+    {
+      "place": "신무문",
+      "hash": "ba73066612b889a30690095e0b97dfd8a28de40cda79d4c046b0d91deb7e2c38",
+      "levels": [
+        2186,
+        116,
+        48
+      ],
+      "mainCalls": 85,
+      "mainTris": 288427,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "ba73066612b889a30690095e0b97dfd8a28de40cda79d4c046b0d91deb7e2c38"
+    },
+    {
+      "place": "집옥재",
+      "hash": "cbcc616b319b3f56c6332b2f27f9b00e3ae9d7c0575520aa1bd5c8454fc72d03",
+      "levels": [
+        2181,
+        94,
+        75
+      ],
+      "mainCalls": 97,
+      "mainTris": 357881,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "cbcc616b319b3f56c6332b2f27f9b00e3ae9d7c0575520aa1bd5c8454fc72d03"
+    },
+    {
+      "place": "태원전",
+      "hash": "91e394271fe609320ce9fdc82bf7ce3aa87fdf41d40723a9e013ac21a715a682",
+      "levels": [
+        2217,
+        92,
+        41
+      ],
+      "mainCalls": 182,
+      "mainTris": 399084,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "91e394271fe609320ce9fdc82bf7ce3aa87fdf41d40723a9e013ac21a715a682"
+    },
+    {
+      "place": "교태전",
+      "hash": "9b2010ee2cddd2dd9ba3dcd141718d9032e1b2fcecc2508fba59143c9a021c5d",
+      "levels": [
+        1948,
+        298,
+        104
+      ],
+      "mainCalls": 330,
+      "mainTris": 809691,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "mae": 0,
+      "controlHash": "9b2010ee2cddd2dd9ba3dcd141718d9032e1b2fcecc2508fba59143c9a021c5d"
+    }
+  ]
+}

@@ -1,0 +1,2373 @@
+{
+  "note": "Chromium 터치 화면 모의. 각 목적지를 사전 생성한 뒤 장면 및 대기 중인 건물·수목 및 공유 원형의 정점·색·색인·인스턴스·원본 픽셀 배열 바이트 합계. 공유 버퍼는 한 번만 셌다. 그래픽 메모리, JS 힙, 기타 자료, 생성 중 일시적인 배열은 포함하지 않는다.",
+  "device": {
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 786,
+    "height": 1704,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+  },
+  "peakMiB": 117.14,
+  "texturesMiB": 0,
+  "standbyMiB": 15.21,
+  "recoveries": [
+    {
+      "id": "경회루",
+      "elapsedMs": 18829,
+      "mae": 0,
+      "identical": true
+    },
+    {
+      "id": "근정전",
+      "elapsedMs": 15811,
+      "mae": 0,
+      "identical": true
+    }
+  ],
+  "log": [
+    {
+      "id": "광화문",
+      "levels": [
+        2339,
+        8,
+        1
+      ],
+      "ms": 9.699999988079071,
+      "mainCalls": 370,
+      "mainTris": 929230,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 106236839,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2051646,
+        "grovesStandby": 422658,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level2": 8415508,
+        "level0": 9365662,
+        "level1": 476714,
+        "standby": 55764,
+        "templates": 31089663
+      },
+      "attribute": {
+        "index": 25407102,
+        "position": 35669196,
+        "normal": 10467585,
+        "ink": 11258040,
+        "uv": 22516080,
+        "iInk": 46752,
+        "iUv": 93504,
+        "instances": 748032,
+        "lift": 30548
+      },
+      "images": {},
+      "retained": 11,
+      "geometries": 386,
+      "textures": 15,
+      "records": 2348
+    },
+    {
+      "id": "흥례문",
+      "levels": [
+        2310,
+        36,
+        2
+      ],
+      "ms": 21.399999976158142,
+      "mainCalls": 336,
+      "mainTris": 1091150,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 111755602,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4178604,
+        "grovesStandby": 551052,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level2": 11999452,
+        "level1": 1252678,
+        "level0": 9157728,
+        "standby": 1066500,
+        "distant": 207334,
+        "templates": 28983030
+      },
+      "attribute": {
+        "index": 26158602,
+        "position": 37451808,
+        "normal": 10913238,
+        "ink": 11852244,
+        "uv": 23704488,
+        "iInk": 85352,
+        "iUv": 170704,
+        "instances": 1365632,
+        "lift": 53534
+      },
+      "images": {},
+      "retained": 27,
+      "geometries": 613,
+      "textures": 15,
+      "records": 2348
+    },
+    {
+      "id": "영제교",
+      "levels": [
+        2278,
+        61,
+        9
+      ],
+      "ms": 165.69999998807907,
+      "mainCalls": 139,
+      "mainTris": 412573,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 113667377,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4082904,
+        "grovesStandby": 384474,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 2175543,
+        "level0": 8982488,
+        "level2": 10470630,
+        "standby": 4997397,
+        "distant": 398342,
+        "templates": 27816375
+      },
+      "attribute": {
+        "index": 26391888,
+        "position": 37930332,
+        "normal": 11032869,
+        "ink": 12011752,
+        "uv": 24023504,
+        "iInk": 115824,
+        "iUv": 231648,
+        "instances": 1853184,
+        "lift": 76376
+      },
+      "images": {},
+      "retained": 41,
+      "geometries": 880,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "근정문",
+      "levels": [
+        2290,
+        44,
+        14
+      ],
+      "ms": 13.800000011920929,
+      "mainCalls": 356,
+      "mainTris": 1048513,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 113862400,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3736044,
+        "grovesStandby": 43254,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 2078654,
+        "level0": 8989242,
+        "level2": 10851560,
+        "standby": 5598295,
+        "distant": 391588,
+        "templates": 27814539
+      },
+      "attribute": {
+        "index": 26376318,
+        "position": 37898208,
+        "normal": 11024838,
+        "ink": 12001044,
+        "uv": 24002088,
+        "iInk": 130712,
+        "iUv": 261424,
+        "instances": 2091392,
+        "lift": 76376
+      },
+      "images": {},
+      "retained": 48,
+      "geometries": 1028,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "근정전",
+      "levels": [
+        2246,
+        92,
+        10
+      ],
+      "ms": 17.30000001192093,
+      "mainCalls": 468,
+      "mainTris": 1151152,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 116345493,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2673378,
+        "grovesStandby": 42960,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8787550,
+        "level1": 2889145,
+        "level2": 14832165,
+        "standby": 8476220,
+        "distant": 635062,
+        "templates": 23649789
+      },
+      "attribute": {
+        "index": 26685864,
+        "position": 38392092,
+        "normal": 11148309,
+        "ink": 12165672,
+        "uv": 24331344,
+        "iInk": 184804,
+        "iUv": 369608,
+        "instances": 2956864,
+        "lift": 110936
+      },
+      "images": {},
+      "retained": 60,
+      "geometries": 1398,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "사정전",
+      "levels": [
+        2177,
+        145,
+        26
+      ],
+      "ms": 28.19999998807907,
+      "mainCalls": 406,
+      "mainTris": 1038073,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 118779924,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 1885842,
+        "grovesStandby": 314022,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8227028,
+        "level1": 4199941,
+        "level2": 16702044,
+        "standby": 8121898,
+        "distant": 1146643,
+        "templates": 23823282
+      },
+      "attribute": {
+        "index": 26758050,
+        "position": 38800872,
+        "normal": 11250504,
+        "ink": 12301932,
+        "uv": 24603864,
+        "iInk": 261972,
+        "iUv": 523944,
+        "instances": 4191552,
+        "lift": 87234
+      },
+      "images": {},
+      "retained": 60,
+      "geometries": 1622,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "강녕전",
+      "levels": [
+        2127,
+        168,
+        53
+      ],
+      "ms": 26.80000001192093,
+      "mainCalls": 338,
+      "mainTris": 931230,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 119554159,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2119536,
+        "grovesStandby": 90570,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8010969,
+        "level1": 4485856,
+        "level2": 15929303,
+        "standby": 8057535,
+        "distant": 1346502,
+        "templates": 25154664
+      },
+      "attribute": {
+        "index": 26832912,
+        "position": 38798820,
+        "normal": 11249991,
+        "ink": 12301248,
+        "uv": 24602496,
+        "iInk": 298652,
+        "iUv": 597304,
+        "instances": 4778432,
+        "lift": 94304
+      },
+      "images": {},
+      "retained": 52,
+      "geometries": 1827,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "교태전",
+      "levels": [
+        1948,
+        306,
+        94
+      ],
+      "ms": 21.69999998807907,
+      "mainCalls": 343,
+      "mainTris": 1124474,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 122829202,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2940774,
+        "grovesStandby": 123768,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7346316,
+        "level1": 5456135,
+        "level2": 17603719,
+        "standby": 6243159,
+        "distant": 2011155,
+        "templates": 26744952
+      },
+      "attribute": {
+        "index": 26915754,
+        "position": 39598488,
+        "normal": 11449908,
+        "ink": 12567804,
+        "uv": 25135608,
+        "iInk": 373784,
+        "iUv": 747568,
+        "instances": 5980544,
+        "lift": 59744
+      },
+      "images": {},
+      "retained": 62,
+      "geometries": 2121,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "자경전",
+      "levels": [
+        1917,
+        265,
+        166
+      ],
+      "ms": 57.59999996423721,
+      "mainCalls": 308,
+      "mainTris": 844123,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 122585669,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2559594,
+        "grovesStandby": 318924,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7348611,
+        "level1": 5381044,
+        "level2": 12243244,
+        "distant": 2083377,
+        "standby": 6106526,
+        "templates": 32185125
+      },
+      "attribute": {
+        "index": 26814420,
+        "position": 39727764,
+        "normal": 11482227,
+        "ink": 12610896,
+        "uv": 25221792,
+        "iInk": 353380,
+        "iUv": 706760,
+        "instances": 5654080,
+        "lift": 14350
+      },
+      "images": {},
+      "retained": 53,
+      "geometries": 1698,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "자선당",
+      "levels": [
+        1975,
+        313,
+        60
+      ],
+      "ms": 37.200000047683716,
+      "mainCalls": 317,
+      "mainTris": 813209,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 15,
+      "bytes": 120731434,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2040378,
+        "grovesStandby": 31308,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7588288,
+        "level1": 6766513,
+        "level2": 5971603,
+        "distant": 1859900,
+        "standby": 15953608,
+        "templates": 26160612
+      },
+      "attribute": {
+        "index": 26864622,
+        "position": 39074688,
+        "normal": 11318958,
+        "ink": 12393204,
+        "uv": 24786408,
+        "iInk": 328756,
+        "iUv": 657512,
+        "instances": 5260096,
+        "lift": 47190
+      },
+      "images": {},
+      "retained": 49,
+      "geometries": 1208,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "내소주방",
+      "levels": [
+        1975,
+        260,
+        113
+      ],
+      "ms": 16.100000023841858,
+      "mainCalls": 293,
+      "mainTris": 832027,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 121619466,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2300274,
+        "grovesStandby": 106248,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7496243,
+        "level1": 5474869,
+        "level2": 11074314,
+        "distant": 1935745,
+        "standby": 8300227,
+        "templates": 30572322
+      },
+      "attribute": {
+        "index": 26942682,
+        "position": 39483504,
+        "normal": 11421162,
+        "ink": 12529476,
+        "uv": 25058952,
+        "iInk": 323132,
+        "iUv": 646264,
+        "instances": 5170112,
+        "lift": 44182
+      },
+      "images": {},
+      "retained": 52,
+      "geometries": 1484,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "약방",
+      "levels": [
+        2092,
+        129,
+        127
+      ],
+      "ms": 22.400000035762787,
+      "mainCalls": 183,
+      "mainTris": 581661,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 6,
+      "bytes": 119134320,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3330138,
+        "grovesStandby": 667026,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8124082,
+        "level1": 3630326,
+        "level2": 4113984,
+        "distant": 1300532,
+        "standby": 12677877,
+        "templates": 30931131
+      },
+      "attribute": {
+        "index": 26512098,
+        "position": 38787888,
+        "normal": 11247258,
+        "ink": 12297604,
+        "uv": 24595208,
+        "iInk": 298128,
+        "iUv": 596256,
+        "instances": 4770048,
+        "lift": 29832
+      },
+      "images": {},
+      "retained": 56,
+      "geometries": 1541,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "수정전",
+      "levels": [
+        2090,
+        203,
+        55
+      ],
+      "ms": 30.80000001192093,
+      "mainCalls": 277,
+      "mainTris": 842383,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 117529099,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2585184,
+        "grovesStandby": 37896,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7949032,
+        "level1": 5180703,
+        "level2": 7007857,
+        "distant": 1400945,
+        "standby": 11545355,
+        "templates": 27462903
+      },
+      "attribute": {
+        "index": 26385120,
+        "position": 38308116,
+        "normal": 11127315,
+        "ink": 12137680,
+        "uv": 24275360,
+        "iInk": 276892,
+        "iUv": 553784,
+        "instances": 4430272,
+        "lift": 34560
+      },
+      "images": {},
+      "retained": 56,
+      "geometries": 1449,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "경회루",
+      "levels": [
+        2138,
+        181,
+        29
+      ],
+      "ms": 13.899999976158142,
+      "mainCalls": 350,
+      "mainTris": 809309,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 119188874,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3747912,
+        "grovesStandby": 948282,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8170073,
+        "level1": 4632789,
+        "level2": 10531656,
+        "distant": 1180024,
+        "standby": 6789685,
+        "templates": 28829229
+      },
+      "attribute": {
+        "index": 26490594,
+        "position": 38929536,
+        "normal": 11282670,
+        "ink": 12344820,
+        "uv": 24689640,
+        "iInk": 286108,
+        "iUv": 572216,
+        "instances": 4577728,
+        "lift": 15562
+      },
+      "images": {},
+      "retained": 59,
+      "geometries": 1638,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "선원전",
+      "levels": [
+        2102,
+        189,
+        57
+      ],
+      "ms": 41,
+      "mainCalls": 150,
+      "mainTris": 493082,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 118687012,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4669116,
+        "grovesStandby": 778152,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8404791,
+        "level1": 3123130,
+        "level2": 6099126,
+        "standby": 10561223,
+        "distant": 942015,
+        "templates": 29750235
+      },
+      "attribute": {
+        "index": 26526528,
+        "position": 38948544,
+        "normal": 11287422,
+        "ink": 12351156,
+        "uv": 24702312,
+        "iInk": 255552,
+        "iUv": 511104,
+        "instances": 4088832,
+        "lift": 15562
+      },
+      "images": {},
+      "retained": 69,
+      "geometries": 1600,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "향원정",
+      "levels": [
+        2097,
+        174,
+        77
+      ],
+      "ms": 41.40000003576279,
+      "mainCalls": 157,
+      "mainTris": 546338,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 9,
+      "bytes": 119541832,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4405764,
+        "grovesStandby": 603810,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7941947,
+        "level1": 3277230,
+        "level2": 5853284,
+        "distant": 1179109,
+        "standby": 6025909,
+        "templates": 35895555
+      },
+      "attribute": {
+        "index": 26561064,
+        "position": 39228816,
+        "normal": 11357490,
+        "ink": 12444580,
+        "uv": 24889160,
+        "iInk": 266072,
+        "iUv": 532144,
+        "instances": 4257152,
+        "lift": 5354
+      },
+      "images": {},
+      "retained": 70,
+      "geometries": 1437,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "장안당",
+      "levels": [
+        2190,
+        97,
+        61
+      ],
+      "ms": 20.899999976158142,
+      "mainCalls": 150,
+      "mainTris": 602418,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 119014817,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4688400,
+        "grovesStandby": 1128918,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8404972,
+        "level1": 2181605,
+        "level2": 5957669,
+        "standby": 6062070,
+        "distant": 679550,
+        "templates": 35552409
+      },
+      "attribute": {
+        "index": 26707206,
+        "position": 39141444,
+        "normal": 11335647,
+        "ink": 12415456,
+        "uv": 24830912,
+        "iInk": 239088,
+        "iUv": 478176,
+        "instances": 3825408,
+        "lift": 41480
+      },
+      "images": {},
+      "retained": 67,
+      "geometries": 1465,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "집옥재",
+      "levels": [
+        2179,
+        94,
+        75
+      ],
+      "ms": 26.599999964237213,
+      "mainCalls": 104,
+      "mainTris": 745029,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 118194967,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3875736,
+        "grovesStandby": 706428,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8379280,
+        "level1": 1351002,
+        "level2": 17113590,
+        "standby": 7377279,
+        "distant": 646313,
+        "templates": 24386115
+      },
+      "attribute": {
+        "index": 26650284,
+        "position": 38768628,
+        "normal": 11242443,
+        "ink": 12291184,
+        "uv": 24582368,
+        "iInk": 242128,
+        "iUv": 484256,
+        "instances": 3874048,
+        "lift": 59628
+      },
+      "images": {},
+      "retained": 80,
+      "geometries": 1562,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "태원전",
+      "levels": [
+        2215,
+        92,
+        41
+      ],
+      "ms": 27.30000001192093,
+      "mainCalls": 203,
+      "mainTris": 611730,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 116542013,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3189456,
+        "grovesStandby": 2388426,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8780006,
+        "level1": 1717249,
+        "level2": 5800879,
+        "standby": 13403738,
+        "distant": 412624,
+        "templates": 26490411
+      },
+      "attribute": {
+        "index": 26369640,
+        "position": 38455308,
+        "normal": 11164113,
+        "ink": 12186744,
+        "uv": 24373488,
+        "iInk": 209188,
+        "iUv": 418376,
+        "instances": 3347008,
+        "lift": 18148
+      },
+      "images": {},
+      "retained": 66,
+      "geometries": 1495,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "신무문",
+      "levels": [
+        2184,
+        116,
+        48
+      ],
+      "ms": 8.600000023841858,
+      "mainCalls": 99,
+      "mainTris": 292247,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 117092251,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3846828,
+        "grovesStandby": 1151268,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8334087,
+        "level1": 2237675,
+        "level2": 14476507,
+        "standby": 5585739,
+        "distant": 691506,
+        "templates": 26409417
+      },
+      "attribute": {
+        "index": 26370060,
+        "position": 38453364,
+        "normal": 11163627,
+        "ink": 12186096,
+        "uv": 24372192,
+        "iInk": 238356,
+        "iUv": 476712,
+        "instances": 3813696,
+        "lift": 18148
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1563,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "건춘문",
+      "levels": [
+        2241,
+        96,
+        11
+      ],
+      "ms": 27.69999998807907,
+      "mainCalls": 290,
+      "mainTris": 756082,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 112860536,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2227782,
+        "grovesStandby": 319284,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 9068478,
+        "level1": 1611071,
+        "level2": 4938978,
+        "standby": 13578065,
+        "distant": 386928,
+        "templates": 26370726
+      },
+      "attribute": {
+        "index": 25954794,
+        "position": 37344864,
+        "normal": 10886502,
+        "ink": 11816596,
+        "uv": 23633192,
+        "iInk": 169300,
+        "iUv": 338600,
+        "instances": 2708800,
+        "lift": 7888
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1365,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "영추문",
+      "levels": [
+        2239,
+        103,
+        6
+      ],
+      "ms": 18.100000023841858,
+      "mainCalls": 288,
+      "mainTris": 688553,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 114477912,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2985210,
+        "grovesStandby": 1217658,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 9029068,
+        "level1": 1245774,
+        "level2": 5377749,
+        "standby": 6507941,
+        "distant": 402116,
+        "templates": 33353172
+      },
+      "attribute": {
+        "index": 26134290,
+        "position": 38078256,
+        "normal": 11069850,
+        "ink": 12061060,
+        "uv": 24122120,
+        "iInk": 158544,
+        "iUv": 317088,
+        "instances": 2536704
+      },
+      "images": {},
+      "retained": 77,
+      "geometries": 1299,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "내사복",
+      "levels": [
+        2290,
+        41,
+        17
+      ],
+      "ms": 14.199999988079071,
+      "mainCalls": 226,
+      "mainTris": 636128,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 115316966,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3623964,
+        "grovesStandby": 872868,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 1834662,
+        "level0": 9020892,
+        "level2": 1655114,
+        "distant": 367347,
+        "standby": 10931441,
+        "templates": 32651454
+      },
+      "attribute": {
+        "index": 26194098,
+        "position": 38226312,
+        "normal": 11106864,
+        "ink": 12110412,
+        "uv": 24220824,
+        "iInk": 182024,
+        "iUv": 364048,
+        "instances": 2912384
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1320,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "서장고",
+      "levels": [
+        2177,
+        117,
+        54
+      ],
+      "ms": 21.19999998807907,
+      "mainCalls": 138,
+      "mainTris": 430555,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 118591506,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4692120,
+        "grovesStandby": 493812,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8189661,
+        "level1": 3166887,
+        "level2": 2997294,
+        "standby": 11083718,
+        "distant": 910263,
+        "templates": 32698527
+      },
+      "attribute": {
+        "index": 26510346,
+        "position": 39201000,
+        "normal": 11350536,
+        "ink": 12435308,
+        "uv": 24870616,
+        "iInk": 222300,
+        "iUv": 444600,
+        "instances": 3556800
+      },
+      "images": {},
+      "retained": 81,
+      "geometries": 1471,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "흥복전",
+      "levels": [
+        1983,
+        251,
+        114
+      ],
+      "ms": 28.399999976158142,
+      "mainCalls": 300,
+      "mainTris": 781047,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 8,
+      "bytes": 121041829,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3321354,
+        "grovesStandby": 604146,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7695392,
+        "level1": 5030255,
+        "level2": 10116601,
+        "distant": 1643890,
+        "standby": 5967159,
+        "templates": 32303808
+      },
+      "attribute": {
+        "index": 26579448,
+        "position": 39203940,
+        "normal": 11351271,
+        "ink": 12436288,
+        "uv": 24872576,
+        "iInk": 346524,
+        "iUv": 693048,
+        "instances": 5544384,
+        "lift": 14350
+      },
+      "images": {},
+      "retained": 67,
+      "geometries": 1820,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "광화문",
+      "levels": [
+        2339,
+        8,
+        1
+      ],
+      "ms": 55.10000002384186,
+      "mainCalls": 370,
+      "mainTris": 929230,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 112831684,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2051646,
+        "grovesStandby": 735294,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level2": 8415508,
+        "level0": 9365662,
+        "level1": 476714,
+        "distant": 88856,
+        "standby": 7818864,
+        "templates": 29519916
+      },
+      "attribute": {
+        "index": 26066454,
+        "position": 37229688,
+        "normal": 10857708,
+        "ink": 11778204,
+        "uv": 23556408,
+        "iInk": 173596,
+        "iUv": 347192,
+        "instances": 2777536,
+        "lift": 44898
+      },
+      "images": {},
+      "retained": 39,
+      "geometries": 1503,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "흥례문",
+      "levels": [
+        2310,
+        36,
+        2
+      ],
+      "ms": 10.5,
+      "mainCalls": 336,
+      "mainTris": 1091150,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 116578044,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4178604,
+        "grovesStandby": 551052,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level2": 11999452,
+        "level1": 1252678,
+        "level0": 9157728,
+        "distant": 296190,
+        "standby": 7080243,
+        "templates": 27702873
+      },
+      "attribute": {
+        "index": 26543814,
+        "position": 38465472,
+        "normal": 11166654,
+        "ink": 12190132,
+        "uv": 24380264,
+        "iInk": 198096,
+        "iUv": 396192,
+        "instances": 3169536,
+        "lift": 67884
+      },
+      "images": {},
+      "retained": 48,
+      "geometries": 1629,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "영제교",
+      "levels": [
+        2278,
+        61,
+        9
+      ],
+      "ms": 21,
+      "mainCalls": 139,
+      "mainTris": 412573,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 116986901,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4082904,
+        "grovesStandby": 384474,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 2175543,
+        "level0": 8982488,
+        "level2": 10470630,
+        "distant": 471070,
+        "standby": 8970007,
+        "templates": 27090561
+      },
+      "attribute": {
+        "index": 26703948,
+        "position": 38735124,
+        "normal": 11234067,
+        "ink": 12280016,
+        "uv": 24560032,
+        "iInk": 178052,
+        "iUv": 356104,
+        "instances": 2848832,
+        "lift": 90726
+      },
+      "images": {},
+      "retained": 59,
+      "geometries": 1678,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "근정문",
+      "levels": [
+        2290,
+        44,
+        14
+      ],
+      "ms": 8,
+      "mainCalls": 356,
+      "mainTris": 1048513,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 116749777,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3736044,
+        "grovesStandby": 43254,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 2078654,
+        "level0": 8989242,
+        "level2": 10851560,
+        "distant": 464316,
+        "standby": 9136922,
+        "templates": 27090561
+      },
+      "attribute": {
+        "index": 26647512,
+        "position": 38571252,
+        "normal": 11193099,
+        "ink": 12225392,
+        "uv": 24450784,
+        "iInk": 187948,
+        "iUv": 375896,
+        "instances": 3007168,
+        "lift": 90726
+      },
+      "images": {},
+      "retained": 64,
+      "geometries": 1775,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "근정전",
+      "levels": [
+        2246,
+        92,
+        10
+      ],
+      "ms": 23.899999976158142,
+      "mainCalls": 468,
+      "mainTris": 1151152,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 117123554,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2673378,
+        "grovesStandby": 42960,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8787550,
+        "level1": 2889145,
+        "level2": 14832165,
+        "standby": 9234147,
+        "distant": 660518,
+        "templates": 23644467
+      },
+      "attribute": {
+        "index": 26752842,
+        "position": 38619192,
+        "normal": 11205084,
+        "ink": 12241372,
+        "uv": 24482744,
+        "iInk": 195336,
+        "iUv": 390672,
+        "instances": 3125376,
+        "lift": 110936
+      },
+      "images": {},
+      "retained": 69,
+      "geometries": 1831,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "사정전",
+      "levels": [
+        2177,
+        145,
+        26
+      ],
+      "ms": 39.700000047683716,
+      "mainCalls": 406,
+      "mainTris": 1038073,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 118779924,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 1885842,
+        "grovesStandby": 314022,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8227028,
+        "level1": 4199941,
+        "level2": 16702044,
+        "standby": 8121898,
+        "distant": 1146643,
+        "templates": 23823282
+      },
+      "attribute": {
+        "index": 26758050,
+        "position": 38800872,
+        "normal": 11250504,
+        "ink": 12301932,
+        "uv": 24603864,
+        "iInk": 261972,
+        "iUv": 523944,
+        "instances": 4191552,
+        "lift": 87234
+      },
+      "images": {},
+      "retained": 60,
+      "geometries": 1957,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "강녕전",
+      "levels": [
+        2127,
+        168,
+        53
+      ],
+      "ms": 43.69999998807907,
+      "mainCalls": 338,
+      "mainTris": 931230,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 119554159,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2119536,
+        "grovesStandby": 90570,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8010969,
+        "level1": 4485856,
+        "level2": 15929303,
+        "standby": 8057535,
+        "distant": 1346502,
+        "templates": 25154664
+      },
+      "attribute": {
+        "index": 26832912,
+        "position": 38798820,
+        "normal": 11249991,
+        "ink": 12301248,
+        "uv": 24602496,
+        "iInk": 298652,
+        "iUv": 597304,
+        "instances": 4778432,
+        "lift": 94304
+      },
+      "images": {},
+      "retained": 52,
+      "geometries": 2126,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "교태전",
+      "levels": [
+        1948,
+        306,
+        94
+      ],
+      "ms": 21,
+      "mainCalls": 343,
+      "mainTris": 1124474,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 122829202,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2940774,
+        "grovesStandby": 123768,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7346316,
+        "level1": 5456135,
+        "level2": 17603719,
+        "standby": 6243159,
+        "distant": 2011155,
+        "templates": 26744952
+      },
+      "attribute": {
+        "index": 26915754,
+        "position": 39598488,
+        "normal": 11449908,
+        "ink": 12567804,
+        "uv": 25135608,
+        "iInk": 373784,
+        "iUv": 747568,
+        "instances": 5980544,
+        "lift": 59744
+      },
+      "images": {},
+      "retained": 62,
+      "geometries": 2357,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "자경전",
+      "levels": [
+        1917,
+        265,
+        166
+      ],
+      "ms": 106.5,
+      "mainCalls": 308,
+      "mainTris": 844123,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 122585669,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2559594,
+        "grovesStandby": 318924,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7348611,
+        "level1": 5381044,
+        "level2": 12243244,
+        "distant": 2083377,
+        "standby": 6106526,
+        "templates": 32185125
+      },
+      "attribute": {
+        "index": 26814420,
+        "position": 39727764,
+        "normal": 11482227,
+        "ink": 12610896,
+        "uv": 25221792,
+        "iInk": 353380,
+        "iUv": 706760,
+        "instances": 5654080,
+        "lift": 14350
+      },
+      "images": {},
+      "retained": 53,
+      "geometries": 1896,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "자선당",
+      "levels": [
+        1975,
+        313,
+        60
+      ],
+      "ms": 53.30000001192093,
+      "mainCalls": 317,
+      "mainTris": 813209,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 15,
+      "bytes": 120731434,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2040378,
+        "grovesStandby": 31308,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7588288,
+        "level1": 6766513,
+        "level2": 5971603,
+        "distant": 1859900,
+        "standby": 15953608,
+        "templates": 26160612
+      },
+      "attribute": {
+        "index": 26864622,
+        "position": 39074688,
+        "normal": 11318958,
+        "ink": 12393204,
+        "uv": 24786408,
+        "iInk": 328756,
+        "iUv": 657512,
+        "instances": 5260096,
+        "lift": 47190
+      },
+      "images": {},
+      "retained": 49,
+      "geometries": 1396,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "내소주방",
+      "levels": [
+        1975,
+        260,
+        113
+      ],
+      "ms": 27.599999964237213,
+      "mainCalls": 293,
+      "mainTris": 832027,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 121619466,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2300274,
+        "grovesStandby": 106248,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7496243,
+        "level1": 5474869,
+        "level2": 11074314,
+        "distant": 1935745,
+        "standby": 8300227,
+        "templates": 30572322
+      },
+      "attribute": {
+        "index": 26942682,
+        "position": 39483504,
+        "normal": 11421162,
+        "ink": 12529476,
+        "uv": 25058952,
+        "iInk": 323132,
+        "iUv": 646264,
+        "instances": 5170112,
+        "lift": 44182
+      },
+      "images": {},
+      "retained": 52,
+      "geometries": 1665,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "약방",
+      "levels": [
+        2092,
+        129,
+        127
+      ],
+      "ms": 42,
+      "mainCalls": 183,
+      "mainTris": 581661,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 6,
+      "bytes": 119134320,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3330138,
+        "grovesStandby": 667026,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8124082,
+        "level1": 3630326,
+        "level2": 4113984,
+        "distant": 1300532,
+        "standby": 12677877,
+        "templates": 30931131
+      },
+      "attribute": {
+        "index": 26512098,
+        "position": 38787888,
+        "normal": 11247258,
+        "ink": 12297604,
+        "uv": 24595208,
+        "iInk": 298128,
+        "iUv": 596256,
+        "instances": 4770048,
+        "lift": 29832
+      },
+      "images": {},
+      "retained": 56,
+      "geometries": 1678,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "수정전",
+      "levels": [
+        2090,
+        203,
+        55
+      ],
+      "ms": 52.89999997615814,
+      "mainCalls": 277,
+      "mainTris": 842383,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 117529099,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2585184,
+        "grovesStandby": 37896,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7949032,
+        "level1": 5180703,
+        "level2": 7007857,
+        "distant": 1400945,
+        "standby": 11545355,
+        "templates": 27462903
+      },
+      "attribute": {
+        "index": 26385120,
+        "position": 38308116,
+        "normal": 11127315,
+        "ink": 12137680,
+        "uv": 24275360,
+        "iInk": 276892,
+        "iUv": 553784,
+        "instances": 4430272,
+        "lift": 34560
+      },
+      "images": {},
+      "retained": 56,
+      "geometries": 1572,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "경회루",
+      "levels": [
+        2138,
+        181,
+        29
+      ],
+      "ms": 12.600000023841858,
+      "mainCalls": 350,
+      "mainTris": 809309,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 119188874,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3747912,
+        "grovesStandby": 948282,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8170073,
+        "level1": 4632789,
+        "level2": 10531656,
+        "distant": 1180024,
+        "standby": 6789685,
+        "templates": 28829229
+      },
+      "attribute": {
+        "index": 26490594,
+        "position": 38929536,
+        "normal": 11282670,
+        "ink": 12344820,
+        "uv": 24689640,
+        "iInk": 286108,
+        "iUv": 572216,
+        "instances": 4577728,
+        "lift": 15562
+      },
+      "images": {},
+      "retained": 59,
+      "geometries": 1761,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "선원전",
+      "levels": [
+        2102,
+        189,
+        57
+      ],
+      "ms": 54.89999997615814,
+      "mainCalls": 150,
+      "mainTris": 493082,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 118687012,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4669116,
+        "grovesStandby": 778152,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8404791,
+        "level1": 3123130,
+        "level2": 6099126,
+        "standby": 10561223,
+        "distant": 942015,
+        "templates": 29750235
+      },
+      "attribute": {
+        "index": 26526528,
+        "position": 38948544,
+        "normal": 11287422,
+        "ink": 12351156,
+        "uv": 24702312,
+        "iInk": 255552,
+        "iUv": 511104,
+        "instances": 4088832,
+        "lift": 15562
+      },
+      "images": {},
+      "retained": 69,
+      "geometries": 1721,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "향원정",
+      "levels": [
+        2097,
+        174,
+        77
+      ],
+      "ms": 51.60000002384186,
+      "mainCalls": 157,
+      "mainTris": 546338,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 8,
+      "bytes": 119541832,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4405764,
+        "grovesStandby": 603810,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7941947,
+        "level1": 3277230,
+        "level2": 5853284,
+        "distant": 1179109,
+        "standby": 6025909,
+        "templates": 35895555
+      },
+      "attribute": {
+        "index": 26561064,
+        "position": 39228816,
+        "normal": 11357490,
+        "ink": 12444580,
+        "uv": 24889160,
+        "iInk": 266072,
+        "iUv": 532144,
+        "instances": 4257152,
+        "lift": 5354
+      },
+      "images": {},
+      "retained": 70,
+      "geometries": 1544,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "장안당",
+      "levels": [
+        2190,
+        97,
+        61
+      ],
+      "ms": 26.19999998807907,
+      "mainCalls": 150,
+      "mainTris": 602418,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 5,
+      "bytes": 119014817,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4688400,
+        "grovesStandby": 1128918,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8404972,
+        "level1": 2181605,
+        "level2": 5957669,
+        "standby": 6062070,
+        "distant": 679550,
+        "templates": 35552409
+      },
+      "attribute": {
+        "index": 26707206,
+        "position": 39141444,
+        "normal": 11335647,
+        "ink": 12415456,
+        "uv": 24830912,
+        "iInk": 239088,
+        "iUv": 478176,
+        "instances": 3825408,
+        "lift": 41480
+      },
+      "images": {},
+      "retained": 67,
+      "geometries": 1569,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "집옥재",
+      "levels": [
+        2179,
+        94,
+        75
+      ],
+      "ms": 29.399999976158142,
+      "mainCalls": 104,
+      "mainTris": 745029,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 118194967,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3875736,
+        "grovesStandby": 706428,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8379280,
+        "level1": 1351002,
+        "level2": 17113590,
+        "standby": 7377279,
+        "distant": 646313,
+        "templates": 24386115
+      },
+      "attribute": {
+        "index": 26650284,
+        "position": 38768628,
+        "normal": 11242443,
+        "ink": 12291184,
+        "uv": 24582368,
+        "iInk": 242128,
+        "iUv": 484256,
+        "instances": 3874048,
+        "lift": 59628
+      },
+      "images": {},
+      "retained": 80,
+      "geometries": 1661,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "태원전",
+      "levels": [
+        2215,
+        92,
+        41
+      ],
+      "ms": 43.30000001192093,
+      "mainCalls": 203,
+      "mainTris": 611730,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 116542013,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3189456,
+        "grovesStandby": 2388426,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8780006,
+        "level1": 1717249,
+        "level2": 5800879,
+        "standby": 13403738,
+        "distant": 412624,
+        "templates": 26490411
+      },
+      "attribute": {
+        "index": 26369640,
+        "position": 38455308,
+        "normal": 11164113,
+        "ink": 12186744,
+        "uv": 24373488,
+        "iInk": 209188,
+        "iUv": 418376,
+        "instances": 3347008,
+        "lift": 18148
+      },
+      "images": {},
+      "retained": 66,
+      "geometries": 1582,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "신무문",
+      "levels": [
+        2184,
+        116,
+        48
+      ],
+      "ms": 8.199999988079071,
+      "mainCalls": 99,
+      "mainTris": 292247,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 117092251,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3846828,
+        "grovesStandby": 1151268,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8334087,
+        "level1": 2237675,
+        "level2": 14476507,
+        "standby": 5585739,
+        "distant": 691506,
+        "templates": 26409417
+      },
+      "attribute": {
+        "index": 26370060,
+        "position": 38453364,
+        "normal": 11163627,
+        "ink": 12186096,
+        "uv": 24372192,
+        "iInk": 238356,
+        "iUv": 476712,
+        "instances": 3813696,
+        "lift": 18148
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1645,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "건춘문",
+      "levels": [
+        2241,
+        96,
+        11
+      ],
+      "ms": 36.60000002384186,
+      "mainCalls": 290,
+      "mainTris": 756082,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 4,
+      "bytes": 112860536,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2227782,
+        "grovesStandby": 319284,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 9068478,
+        "level1": 1611071,
+        "level2": 4938978,
+        "standby": 13578065,
+        "distant": 386928,
+        "templates": 26370726
+      },
+      "attribute": {
+        "index": 25954794,
+        "position": 37344864,
+        "normal": 10886502,
+        "ink": 11816596,
+        "uv": 23633192,
+        "iInk": 169300,
+        "iUv": 338600,
+        "instances": 2708800,
+        "lift": 7888
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1429,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "영추문",
+      "levels": [
+        2239,
+        103,
+        6
+      ],
+      "ms": 29.100000023841858,
+      "mainCalls": 288,
+      "mainTris": 688553,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 3,
+      "bytes": 114477912,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 2985210,
+        "grovesStandby": 1217658,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 9029068,
+        "level1": 1245774,
+        "level2": 5377749,
+        "standby": 6507941,
+        "distant": 402116,
+        "templates": 33353172
+      },
+      "attribute": {
+        "index": 26134290,
+        "position": 38078256,
+        "normal": 11069850,
+        "ink": 12061060,
+        "uv": 24122120,
+        "iInk": 158544,
+        "iUv": 317088,
+        "instances": 2536704
+      },
+      "images": {},
+      "retained": 77,
+      "geometries": 1333,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "내사복",
+      "levels": [
+        2290,
+        41,
+        17
+      ],
+      "ms": 12.599999964237213,
+      "mainCalls": 226,
+      "mainTris": 636128,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 1,
+      "bytes": 115316966,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3623964,
+        "grovesStandby": 872868,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level1": 1834662,
+        "level0": 9020892,
+        "level2": 1655114,
+        "distant": 367347,
+        "standby": 10931441,
+        "templates": 32651454
+      },
+      "attribute": {
+        "index": 26194098,
+        "position": 38226312,
+        "normal": 11106864,
+        "ink": 12110412,
+        "uv": 24220824,
+        "iInk": 182024,
+        "iUv": 364048,
+        "instances": 2912384
+      },
+      "images": {},
+      "retained": 79,
+      "geometries": 1353,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "서장고",
+      "levels": [
+        2177,
+        117,
+        54
+      ],
+      "ms": 22.200000047683716,
+      "mainCalls": 138,
+      "mainTris": 430555,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 2,
+      "bytes": 118591506,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 4692120,
+        "grovesStandby": 493812,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 8189661,
+        "level1": 3166887,
+        "level2": 2997294,
+        "standby": 11083718,
+        "distant": 910263,
+        "templates": 32698527
+      },
+      "attribute": {
+        "index": 26510346,
+        "position": 39201000,
+        "normal": 11350536,
+        "ink": 12435308,
+        "uv": 24870616,
+        "iInk": 222300,
+        "iUv": 444600,
+        "instances": 3556800
+      },
+      "images": {},
+      "retained": 81,
+      "geometries": 1471,
+      "textures": 16,
+      "records": 2348
+    },
+    {
+      "id": "흥복전",
+      "levels": [
+        1983,
+        251,
+        114
+      ],
+      "ms": 31.80000001192093,
+      "mainCalls": 300,
+      "mainTris": 781047,
+      "synchronous": {
+        "palace": 0,
+        "groves": 0
+      },
+      "slices": 7,
+      "bytes": 121041829,
+      "sizes": {
+        "actor": 2002059,
+        "groves": 3321354,
+        "grovesStandby": 604146,
+        "sky": 5553780,
+        "water": 6318,
+        "site": 46797067,
+        "level0": 7695392,
+        "level1": 5030255,
+        "level2": 10116601,
+        "distant": 1643890,
+        "standby": 5967159,
+        "templates": 32303808
+      },
+      "attribute": {
+        "index": 26579448,
+        "position": 39203940,
+        "normal": 11351271,
+        "ink": 12436288,
+        "uv": 24872576,
+        "iInk": 346524,
+        "iUv": 693048,
+        "instances": 5544384,
+        "lift": 14350
+      },
+      "images": {},
+      "retained": 67,
+      "geometries": 1820,
+      "textures": 16,
+      "records": 2348
+    }
+  ]
+}

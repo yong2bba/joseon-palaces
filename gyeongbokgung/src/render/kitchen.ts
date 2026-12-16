@@ -1,4 +1,5 @@
 import {hash,random,type Building} from '../plan'
+import {onggi} from './carvings/onggi'
 import type {Brush} from './brush'
 import {Tex,paint as p,tint} from './paint'
 import type {Level} from './roofs'
@@ -52,7 +53,7 @@ function hearth(g:Brush,x:number,y:number,w:number,seed:number,lod:Level){
   g.pin(x,y+1.574,-1.801,w-.291,.079,.324,earth,Tex.Wood)
   if(lod===2){
     bowls(g,x-.37,y+1.616,-1.789,3,seed,lod)
-    g.part('smallJar',x+.427,y+1.614,-1.778,.253,.338,.253,0x74422c)
+    onggi(g,x+.427,y+1.614,-1.778,.253,.338,0x74422c,true)
     for(const k of [-1,1])g.pin(x+k*.321*w,y+1.464,-1.807,.089,.143,.213,p.darkwood)
   }
 }
@@ -83,7 +84,7 @@ function furnished(g:Brush,b:Building,x:number,y:number,w:number,j:number,seed:n
   }else{
      for(let k=0;k<3;k++){
        const size=.344+dice()*.272
-       g.part('smallJar',x-.57+k*.538,y+.034,-1.276+dice()*.593,size*.76,size,size*.76,tint(0x85503c,.63+dice()*.647))
+       onggi(g,x-.57+k*.538,y+.034,-1.276+dice()*.593,size*.76,size,tint(0x85503c,.63+dice()*.647),lod===2)
      }
      if(lod===2){
        g.lathe(x+.513,y+.035,-.453,[[0,0],[.12,0],[.239,.129],[.229,.146],[.103,.024],[0,.021]],14,0xf7d785,Tex.Straw)

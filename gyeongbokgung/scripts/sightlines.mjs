@@ -22,7 +22,7 @@ try{
  const {destinations}=await use('destinations')
  const {buildings,rad,at,span,random,hash}=await use('plan')
  const {makeSite}=await use('render/site')
- const {arches,shutGate,platforms,guardians,rails,wells,rankStones}=await use('sections')
+ const {lintelDip,arches,shutGate,platforms,guardians,rails,wells,rankStones}=await use('sections')
  const {Brush,disposeGroup}=await use('render/brush')
  const {build}=await use('render/architecture')
  const {Tex}=await use('render/paint')
@@ -62,14 +62,14 @@ try{
      openings++
      // Test the centre of each open bay at the crown, brim, sleeves
      // and shins. The crown and the brim include 5 cm for gait motion.
-     const n=Math.ceil(2*d/.902)
+     const n=Math.ceil(2*d/(b.form==='wicket'?.08:.902))
      for(const [width,h] of [[0,1.872],[.247,1.715],[.299,.936],[.216,.405]]){
        for(const delta of width?[-width,width]:[0]){
           const point=v=>{
              const [x,z]=at(b,u+delta,v)
              const y=walk.estate.walkY(...at(b,u,v))
              assert.ok(Number.isFinite(y))
-             return new Vector3(x,y+h,z)
+             return new Vector3(x,y+h-(h>1.6?lintelDip(x,z):0),z)
           }
           let last=point(-d)
           for(let j=1;j<=n;j++){
@@ -187,6 +187,6 @@ try{
  mkdirSync('artifacts',{recursive:true})
  writeFileSync('artifacts/sightlines.json',JSON.stringify(data,null,2)+'\n')
  console.log({...data,failures:failures.length})
- assert.equal(openings,453)
+ assert.equal(openings,454)
  assert.equal(failures.length,0,'인물과 카메라 사이 건축물 간섭')
 }finally{mat.dispose();await server.close()}

@@ -264,7 +264,9 @@ async function directory(page){
    assert.ok(!await indication.isVisible())
    await page.locator('#jump-mode').click()
    await find.fill('자경전 꽃담')
-   assert.equal(await page.locator('#visits button').count(),5)
+   // One uninterrupted west wall and five segments on the north.
+   const walls=await page.locator('#visits button').evaluateAll(buttons=>buttons.map(b=>b.dataset.id).sort())
+   assert.deepEqual(walls,['자경전꽃담','자경전꽃담-2','자경전꽃담-3','자경전꽃담-4','자경전꽃담-5','자경전꽃담-6'])
    await page.locator('#visits button').first().click()
    await atlas.waitFor({state:'hidden'})
    assert.equal((await mini(page)).name,'자경전꽃담')

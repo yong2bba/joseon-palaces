@@ -11,10 +11,11 @@ const proof=process.argv.includes('--proof')
 const base='.work/reel'
 const shots=[
  // Location, time, initial position, seconds at rest on each side.
- ['광화문 월대',8,{x:-3.14,z:49.82,yaw:.061,tilt:-.033,zoom:5.2},1,.37],
+ ['광화문 월대',6,{x:-3.14,z:49.82,yaw:.061,tilt:-.033,zoom:5.2},1,.37],
  ['광화문 홍예',12,{x:.37,z:10.47,yaw:-.019,tilt:-.068,zoom:4.68},0,.08,[3.65,10,0,88,true]],
+ ['흥례문 답도',7,{x:-2.73,z:-101.64,yaw:.002,tilt:.11,zoom:3.25},.18,2.5,[3.89,6.49,-116,-94]],
  ['영제교',7,{x:5.583,z:-140.87,yaw:-.016,tilt:.089,zoom:4.48},.12,.4,[2.16,6.29,-35,15]],
- ['근정전 마당',8,{x:4.82,z:-223.4,yaw:-.083,tilt:-.03,zoom:5.16},.27,.52],
+ ['근정전 마당',6,{x:4.82,z:-223.4,yaw:-.083,tilt:-.03,zoom:5.16},.27,.52],
  ['근정전 월대',10,{x:2.25,z:-248.2,yaw:0,tilt:-.159,zoom:4.96},0,.46],
  ['강녕전',8,{x:5.87,z:-391.52,yaw:-2.1,tilt:.026,zoom:3.63},.16,4.031,[4.08,7.31,-457,38]],
  ['경회지',9,{x:-148.21,z:-363.41,yaw:1.487,tilt:.036,zoom:3.951},.16,5.09,[4.02,7.09,173,6]],
@@ -57,7 +58,7 @@ async function play(url){
       if(!proof)movie=encoder()
       let offset=0
       for(const [i,[name,time,start,lead,tail,drag]] of shots.entries()){
-         if(proof&&process.env.SHOTS&&!process.env.SHOTS.includes(String(i)))continue
+         if(proof&&process.env.SHOTS&&!process.env.SHOTS.split(',').includes(String(i)))continue
          const a=await at(page,start,true),n=time*fps
          let atEnd=a,lowest=Infinity,cut=0,paused=0,visible=0,holding=false
          const labels=new Set()

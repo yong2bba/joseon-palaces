@@ -1,0 +1,11 @@
+{
+  "note": "3차 수정 직전 보관한 배포본과 시험용 빌드의 주 스크립트와 HTML SHA-256. test.json은 2026-12-17 부모 환경에서 실행한 두 엔진 기능 시험이다.",
+  "dist": {
+    "entrySha256": "a8af844acd5bd9b4be97dbb43710a9a731d140e1a433658b2a171f52e8bea5b1",
+    "htmlSha256": "94872f1cf33d4d07d2f7ee3e8448d26c4de9bdd779f8690e64ccf5e2e9877841"
+  },
+  "test": {
+    "entrySha256": "fba4ab09848a7e8728631414b4077763a2d48a0f7b8eb0e54cd319fea3256fa9",
+    "htmlSha256": "ce5d1bf2437223e2b492c6d813b9180313c47fde40ffd774cf9a73d8bc2956d2"
+  }
+}

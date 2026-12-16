@@ -2,9 +2,9 @@
   "frameCheck": [
     {
       "fov": 54,
-      "targets": 547,
-      "rays": 15316,
-      "hits": 123,
+      "targets": 551,
+      "rays": 15428,
+      "hits": 126,
       "mostBlocked": 5,
       "top": [
         "창고"
@@ -12,9 +12,9 @@
     },
     {
       "fov": 70,
-      "targets": 547,
-      "rays": 15316,
-      "hits": 140,
+      "targets": 551,
+      "rays": 15428,
+      "hits": 146,
       "mostBlocked": 6,
       "top": [
         "창고",
@@ -26,34 +26,34 @@
     "옥호루",
     "사시향루"
   ],
-  "records": 568,
+  "records": 572,
   "stops": 25,
-  "search": 572,
-  "hanja": 515,
+  "search": 576,
+  "hanja": 517,
   "tests": [
     {
       "base": "광화문 앞",
-      "count": 572,
-      "km": 363.139,
+      "count": 576,
+      "km": 365.623,
       "longest": "계무문",
-      "meters": 1052.35,
-      "segmentsBothWays": 26656
+      "meters": 1052.97,
+      "segmentsBothWays": 27886
     },
     {
       "base": "광화문 안",
-      "count": 572,
-      "km": 331.453,
+      "count": 576,
+      "km": 333.373,
       "longest": "계무문",
-      "meters": 995.24,
-      "segmentsBothWays": 25712
+      "meters": 995.48,
+      "segmentsBothWays": 26008
     },
     {
       "base": "신무문 안",
-      "count": 572,
-      "km": 287.571,
-      "longest": "동십자각",
-      "meters": 1037.1,
-      "segmentsBothWays": 29608
+      "count": 576,
+      "km": 287.518,
+      "longest": "수문-6",
+      "meters": 1026.51,
+      "segmentsBothWays": 30720
     }
   ],
   "failures": []

@@ -700,6 +700,17 @@
     ]
   },
   {
+    "file": "artifacts/jibokjae-dragons.png",
+    "title": "집옥재 답도의 쌍룡과 여의주",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
     "file": "artifacts/geoncheonggung-front.png",
     "title": "건청궁 남행각과 솟을문",
     "mode": "기록용 시점",
@@ -736,6 +747,17 @@
     "file": "artifacts/geoncheonggung-court.png",
     "title": "건청궁 일곽",
     "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/yangban-wonji.png",
+    "title": "원지문 문틀 아래에서 몸을 낮춘 선비",
+    "mode": "기록용 인물 시점",
     "width": 1920,
     "height": 1200,
     "viewport": [
@@ -805,6 +827,74 @@
     ]
   },
   {
+    "file": "artifacts/iphone-heung-portrait.png",
+    "title": "흥례문 답도와 소맷돌 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "흥례문",
+    "pos": [
+      -2.65,
+      0.052,
+      -109.24
+    ]
+  },
+  {
+    "file": "artifacts/iphone-heung-landscape.png",
+    "title": "흥례문 답도와 소맷돌 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "흥례문",
+    "pos": [
+      -2.65,
+      0.052,
+      -109.24
+    ]
+  },
+  {
+    "file": "artifacts/iphone-heung-slab.png",
+    "title": "흥례문 어도 위 봉황 두 마리",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "흥례문",
+    "pos": [
+      -1.005,
+      0.104,
+      -109.25
+    ]
+  },
+  {
+    "file": "artifacts/iphone-jibokjae-landscape.png",
+    "title": "집옥재 쌍룡판 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "집옥재",
+    "pos": [
+      -86.73,
+      0.62,
+      -832.86
+    ]
+  },
+  {
     "file": "artifacts/iphone-landscape.png",
     "title": "가로 화면",
     "mode": "터치 모사 · Chromium",
@@ -819,6 +909,23 @@
       -141.77,
       0,
       -363.95
+    ]
+  },
+  {
+    "file": "artifacts/iphone-jibokjae-portrait.png",
+    "title": "집옥재 쌍룡판 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "집옥재",
+    "pos": [
+      -86.73,
+      0.62,
+      -832.86
     ]
   }
 ]

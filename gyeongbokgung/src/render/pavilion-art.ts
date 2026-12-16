@@ -1,3 +1,4 @@
+import {windowBars} from './carvings/pavilion-screen'
 import type {Building} from '../plan'
 
 // Hyangwonjeong 077–080. One of the four shutter leaves and its lower
@@ -7,74 +8,55 @@ export function pavilionArt(g:CanvasRenderingContext2D,verses:NonNullable<Buildi
    const rect=(c:string,t:number,x:number,y:number,w:number,h:number)=>{
      g.strokeStyle=c;g.lineWidth=t;g.strokeRect(x,y,w,h)
    }
-   const bright='#89c8a2',jade='#40957f',pine='#185349',shadow='#173b39'
+   const jade='#8fb374',pine='#526545'
    const paper=g.createLinearGradient(0,0,0,256)
-   paper.addColorStop(0,'#a09d90');paper.addColorStop(.479,'#fffbe4');paper.addColorStop(1,'#d2ceb7')
+   paper.addColorStop(0,'#a1987d');paper.addColorStop(.479,'#fffbe4');paper.addColorStop(1,'#dfd7c2')
    g.fillStyle=paper;g.fillRect(0,0,256,256)
+   for(const i of [0,1]){
+      g.save();g.translate(128,128+(i?0:1))
+      g.strokeStyle=i?'#90ac72':'#4e5839';g.lineWidth=i?4.3:6
+      g.beginPath()
+      windowBars((x,y,u,v)=>{g.moveTo(x*1.589,y*.851);g.lineTo(u*1.589,v*.851)})
+      g.stroke()
+      g.restore()
+   }
+   rect(pine,26,11,1,234,254);rect(jade,22,11,0,234,256)
+   save()
+
+   // Paint on the inset wooden board. A pointed pink bloom rests
+   // between two blue scrolls on a forked green stem.
+   fill('#9cb976')
+   rect(pine,24,15,18,226,220);rect(jade,24,11,14,234,228)
    g.save()
-   g.scale(1,.5)
-   for(const [color,t,k] of [[shadow,10,4.4],[jade,8.6,0],[bright,2.86,-2.83]] as const){
-      g.save();g.translate(k,k)
-      for(let j=0;j<2;j++){
-         g.save();g.translate(0,256*j)
-         rect(color,t,34,20,188,216)
-         rect(color,t,67,67,122,122)
-         for(const s of [1,-1]){
-            g.save()
-            if(s<0){g.translate(256,256);g.scale(-1,-1)}
-            rect(color,t,34,46,57,63)
-            rect(color,t,67,89,36,38)
-            rect(color,t,106,21,44,46)
-            rect(color,t,166,47,54,62)
-            rect(color,t,155,89,36,38)
-            rect(color,t,34,127,33,29)
-            g.restore()
-         }
-         g.restore()
-      }
+   g.translate(128,128);g.scale(.772,1.13)
+   function paint(path:string,a:string,b:string,w=2){
+      const shape=new Path2D(path)
+      g.fillStyle=a;g.fill(shape)
+      g.strokeStyle=b;g.lineWidth=w;g.stroke(shape)
+   }
+   const milk='#fff3bf'
+   paint('M0 -70 Q15 -55 38 -56 Q55 -59 65 -43 Q113 -42 112 -7 Q121 36 93 41 Q68 44 51 55 Q29 69 0 63 Q-26 69 -51 55 Q-68 44 -93 41 Q-121 36 -112 -7 Q-113 -42 -65 -43 Q-55 -59 -38 -56 Q-15 -55 0 -70 Z','#783428',milk,3)
+   for(const s of [-1,1]){
+      g.save();g.scale(s,1)
+      paint('M44 -20 Q79 -25 90 -35 Q116 -31 112 0 Q106 -27 87 -15 Q84 -4 67 0 Z','#63b997',milk)
+      paint('M41 21 Q80 42 84 8 Q78 -5 90 -10 Q109 -7 111 19 Q108 49 77 36 Q68 34 50 47 Z','#7799cf',milk)
+      paint('M49 22 C86 38 94 22 81 17 Q63 25 74 5 Q87 -6 94 8 Q110 38 77 34 Q66 32 64 42Z','#db963a',milk)
+      paint('M0 18 Q21 -8 36 -23 Q53 -21 68 3 L62 6 L69 15 Q46 30 0 18Z','#ea8d7a',milk)
+      paint('M0 17 Q19 -23 5 -41 C23 -64 44 -41 32 -33 Q17 -23 23 -8 L14 24Z','#ffcd97',milk)
       g.restore()
    }
+   paint('M0 -55 Q8 -44 24 -40 Q38 -17 18 -7 Q0 21 -18 -7 Q-38 -17 -24 -40 Q-8 -44 0 -55 Z','#f0ad9e','#f8e2ad')
+   for(const d of [-1,1]){
+      g.save();g.scale(d,1)
+      paint('M0 -45 L13 -26 Q15 -16 3 2 L0 15 Z','#df6d67','#ffd2ae',1)
+      paint('M0 13 Q30 -2 32 -31 Q29 -66 48 -50 Q57 -37 46 -30 Q42 -1 8 18 Z','#647cc3','#e7dfc9',2)
+      paint('M0 12 Q17 -3 38 11 Q56 30 72 28 Q53 48 38 45 Q24 65 17 54 Q4 55 6 22 L0 34 Z','#59a89f',milk)
+      paint('M0 16 C19 -4 57 40 37 47 Q20 60 17 41 Q15 28 28 28 Q34 21 0 16Z','#306c6d','#8ed3ae',2)
+      g.restore()
+   }
+   paint('M0 -20 L8 4 Q-1 12 0 22 Q1 12 -8 4 Z','#55ba89',milk)
+   paint('M0 13 Q12 23 0 56 Q-12 23 0 13 Z','#7685d4',milk)
    g.restore()
-   rect(shadow,25,12,6,232,244)
-   rect(jade,17,12,6,232,244)
-   rect(pine,4,1,1,254,254)
-   rect(bright,2,19,10,218,236)
-   save()
-
-   // Raised rails and coloured floral relief in a recessed field.
-   fill('#80a485')
-   rect(pine,26,13,13,230,230);rect(bright,8,21,24,211,206)
-   for(let i=0;i<2;i++){
-     g.save()
-     if(i){g.translate(256,0);g.scale(-1,1)}
-     const leaf=new Path2D('M129 148 Q94 208 47 148 C10 97 57 62 77 97 C95 133 41 146 65 113 M59 87 Q89 41 107 89')
-     for(const [w,col] of [[26,shadow],[20,'#bad4bb'],[13,'#59949c'],[6,pine]] as const){
-       g.lineWidth=w;g.strokeStyle=col;g.stroke(leaf)
-     }
-     g.restore()
-   }
-   for(let i=0;i<9;i++){
-     g.save();g.translate(128,121);g.rotate(Math.PI*2*i/9)
-     for(const [r,c] of [[24,pine],[20,'#f8e9b2'],[14,'#d77873']] as const){
-        g.fillStyle=c;g.beginPath();g.ellipse(0,-30,r*.65,r,0,0,2*Math.PI);g.fill()
-     }
-     g.restore()
-   }
-   g.fillStyle='#e9b153';g.beginPath();g.arc(128,121,17,0,2*Math.PI);g.fill()
-   save()
-
-   // Re-use the window panel decoration for a small openwork railing.
-   fill('#5b261e');rect('#ae5a40',15,8,10,240,236)
-   fill('#a7cdad',0,35,256,186);rect('#24453a',5,2,42,252,172)
-   for(let i=0;i<2;i++){
-      g.save()
-      if(i){g.translate(256,0);g.scale(-1,1)}
-      const d=new Path2D('M139 105 C96 157 87 55 43 104 Q24 119 44 146 Q81 182 87 131 C47 109 56 152 74 147 M99 101 Q128 194 96 177')
-      for(const [c,w] of [[pine,41],['#efdfad',27],['#54867f',18],['#6e3c38',8]] as const){
-         g.lineWidth=w;g.strokeStyle=c;g.stroke(d)
-      }
-      g.restore()
-   }
    save()
    fill('#f5ebdd')
    g.textAlign='center';g.textBaseline='alphabetic'

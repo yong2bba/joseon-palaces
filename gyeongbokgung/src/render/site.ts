@@ -1,22 +1,26 @@
 import * as THREE from 'three'
 import {finish} from './pixels'
 import polygon, {type Polygon} from 'polygon-clipping'
-import {bounds,findGround,grounds,known,len,mix,ring,smoothstep,type V2} from '../plan'
-import {approach,banquetIsland,gardenStones,gardenLevels,guardians,isles,plantedStep,platforms,rails,waterShapes,wells} from '../sections'
-import {Brush} from './brush'
+import {random,bounds,findGround,grounds,known,len,mix,ring,smoothstep,type V2,type V3} from '../plan'
+import {gateYards,approach,banquetIsland,banquetPond,inlets,lakeLevel,northBeds,pondStones,windStand,gardenStones,gardenSteps,guardians,isles,platforms,rails,waterShapes,wells} from '../sections'
+import {unit,Brush,carvingDistance,repeatGroup} from './brush'
 import {carveGuardian} from './guardians'
-import {distantGroves} from './groves'
+import {fan,distantGroves} from './groves'
 import {casts,type Daylight} from './light'
-import {paint as p,Tex,tint,plaque} from './paint'
+import {paint as p,Tex,tint} from './paint'
 import {terraceRail,terraceFigures} from './terrace'
 import {lotusGarden,hyangwonIsland} from './lotus'
 import {lakeside} from './lakeside'
+import {lakeWater} from './carvings/lake-water'
 import {stores} from '../jars'
 import {jarTerraces} from './jangdok'
 import {well} from './wells'
 import {courtTablets,courtVessels} from './court'
 import {stoneGuardians} from './yeongje'
 import {stair} from './masonry'
+import {spring} from './carvings/spring'
+import {windStone} from './carvings/wind'
+import {gardenStone} from './carvings/garden-stone'
 import {gateRail} from './woldae'
 
 export const waterHeight=-.462
@@ -58,6 +62,7 @@ export const shore=(()=>{
 // two big ponds, their islands, smaller reservoirs and the separate spring.
 const outflow=findGround('stream').find(q=>q.name==='금천')!.points.at(-1)!
 export const geumcheon=shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-outflow[0],z-outflow[1])<4))!
+export const banquetShore=shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-banquetPond.g.points[0][0],z-banquetPond.t)<.001))!
 export const streamLevel=(z:number)=>mix(waterHeight,-1.818,smoothstep(-338,-198,z))
 function triangles(outer:V2[],holes:V2[][]){
  const vector=([x,z]:V2)=>new THREE.Vector2(x,z)
@@ -83,6 +88,47 @@ function kerb(g:Brush,rim:V2[],top:number){
     const tinting=.951+.063*cos(x*17.1+z*21.5+j*2.386)
     g.floor(x,top+.005,(a+c)*.5,w,c-a-.013,tint(0xd9c9af,tinting),Tex.Granite,.19,.717)
     a=c
+ }
+}
+function innerCourt(g:Brush,a:typeof gateYards[number]){
+ const {x,half,mid,span,shoulder,z,north,length,height,paving}=a
+ // Keep the paving joints in world coordinates across the grade change.
+ function strip(l:number,r:number,y:number,col:number,tex:Tex,size:number){
+    g.quad([l,y+height,z],[r,y+height,z],[r,y,north],[l,y,north],col,tex,(r-l)/size,length/size,1,1,l/size,-z/size)
+ }
+ strip(x-mid,x+mid,.104,0xe6decb,Tex.Avenue,3.08)
+ function curb(u:number,width:number,top:number){
+    const l=u-width/2,r=u+width/2
+    strip(l,r,top,0xb6a68f,Tex.Granite,1.46)
+    g.quad([l,0,z],[l,0,north],[l,top,north],[l,top+height,z],0xc3b298,Tex.Granite,length*.713,.37)
+    g.quad([r,0,north],[r,0,z],[r,top+height,z],[r,top,north],0xc3b298,Tex.Granite,length*.713,.37)
+    const n=Math.round(length/1.124)
+    for(let j=0;j<n;j++){
+       const b=z-j*length/n,t=b-length/n+.013
+       const hi=top+.005+height*(b-north)/length,lo=top+.005+height*(t-north)/length
+       g.quad([l,hi,b],[r,hi,b],[r,lo,t],[l,lo,t],tint(0xd9c9af,.951+.063*cos(17.1*u+2.386*j)),Tex.Granite,.19,.717)
+    }
+ }
+ for(const side of [-1,1]){
+    const m=x+side*mid,f=x+side*half,e=x+side*span
+    strip(Math.min(m,f),Math.max(m,f),.052,0xddd7c9,Tex.Avenue,3.74)
+    curb(m,.175,.116)
+    curb(f-side*.05,.164,.061)
+    // Two planes meet on the diagonal where the cross-fall takes over.
+    const edge=x+side*shoulder
+    strip(Math.min(f,edge),Math.max(f,edge),paving+.003,paving?0xd7cfbc:0xf0e5cf,paving?Tex.Flags:Tex.Earth,paving?6.08:4.183)
+    const A:V3=[edge,paving+height,z],B:V3=[e,paving,z],C:V3=[e,paving,north],D:V3=[edge,paving,north]
+    const tri=(p:V3,q:V3,r:V3,n:V3)=>{
+       const i=g.count
+       for(const [x,y,z] of side>0?[p,q,r]:[p,r,q]){
+          const pt:V3=[x,y+.003,z]
+          if(paving)g.vertex(pt,n,0xd7cfbc,Tex.Flags,x/6.08,-z/6.78)
+          else g.vertex(pt,n,0xf0e5cf,Tex.Earth,x/4.183,-z/4.183)
+       }
+       g.face(i,i+1,i+2)
+    }
+    tri(A,B,C,unit([side*height/(span-shoulder),1,0]))
+    tri(A,C,D,unit([0,1,-height/length]))
  }
 }
 function* ground(g:Brush,exterior:boolean){
@@ -112,7 +158,11 @@ function* ground(g:Brush,exterior:boolean){
     if(a.kind==='court'||a.kind==='paving')g.floor(x,.015,z,w,d,0xd7cfbc,a.kind==='court'?Tex.Flags:Tex.Paving,w/(a.kind==='court'?6.08:3.96),d/(a.kind==='court'?6.78:4.42))
     if(a.kind==='avenue'){
        const k=w>d,mid=w*(a.midRatio??.32)
-       const q=polygon.difference([close(a.points)],shore)
+       const yard=gateYards.find(s=>s.road===a)
+       if(yard)innerCourt(g,yard)
+       const t=z-d*.5
+       const outline=yard?corners(x,(t+yard.north)*.5,w,yard.north-t):a.points
+       const q=polygon.difference([close(outline)],shore)
        for(const f of q)surface(g,f,.052,0xddd7c9,Tex.Avenue,3.74)
        if(k)continue
        for(const side of [-1,1])for(const f of q){
@@ -127,86 +177,76 @@ function* ground(g:Brush,exterior:boolean){
     }
  }
 }
-function retaining(g:Brush,rim:V2[],top:number,bottom:number,col:number,dressed=false){
+function retaining(g:Brush,rim:V2[],top:number,bottom:number,col:number,dressed=false,lake=false){
  for(let j=0;j<rim.length;j++){
     const a=rim[j],b=rim[(j+1)%rim.length],w=len(a,b)
     if(w<.01)continue
     const [x,z]=a,[u,v]=b
+    if(lake){
+       // Two exposed courses of granite with a damp band at the water.
+       g.quad([x,bottom,z],[u,bottom,v],[u,top,v],[x,top,z],0xbfb8ab,Tex.Blocks,w/3.091,(top-bottom)/2.632,.423,.981,0,1-(top-bottom)/2.632)
+       g.pin((x+u)/2,top-.236,(z+v)/2,w+.01,.473,.102,0xc9bfb0,Tex.Blocks,w/2.841,.2,Math.atan2(z-v,u-x))
+       continue
+    }
     g.quad([x,bottom,z],[u,bottom,v],[u,top,v],[x,top,z],col,Tex.Blocks,w/2.64,(top-bottom)/1.546,.57,1)
     const cx=(x+u)*.5,cz=(z+v)*.5,y=top-.079
     g.pin(cx,y,cz,w+.044,.163,dressed?.527:.344,dressed?0xd9d0be:0xbfb29a,Tex.Blocks,w/3.31,.312,Math.atan2(z-v,u-x))
  }
 }
 function banks(g:Brush){
- for(const q of shore)for(const p of q)retaining(g,p,.091,q===geumcheon?-2.025:waterHeight-.177,0xc6b499)
+ for(const q of shore)for(const p of q)retaining(g,p,.091,q===geumcheon?-2.025:(q===banquetShore?lakeLevel:waterHeight)-.177,0xc6b499,false,q===banquetShore)
  for(const q of isles){
     const island=close(q.circle?corners(q.x,q.z,q.w,q.d,Math.min(q.w,q.d)*.494,12):corners(q.x,q.z,q.w,q.d))
     const y=q.circle?.24:.18
     surface(g,[island],y,q.stone?0xb0bf77:0x96ac60,Tex.Moss,3.66)
-    if(q!==hyangwonIsland)retaining(g,island,y+.03,waterHeight-.18,0xe1d2b4,true)
+    if(q!==hyangwonIsland)retaining(g,island,y+.03,(q.circle?waterHeight:lakeLevel)-.18,0xe1d2b4,true)
     if(q.circle&&q.w>11.74){
       g.floor(q.x,y+.018,q.z,11.74,11.15,0xccc1a4,Tex.Paving,3,3)
     }
  }
 }
-type Court='광화문'|'근정전'|'영제교'|'기타'
-function spring(g:Brush,x:number,z:number){
- g.set(x,0,z)
- g.box(0,.202,.039,2.355,.405,1.656,0xc5b69e,Tex.Blocks,1.12,.62)
- g.box(0,.536,-.208,2.226,.268,1.14,p.stone,Tex.Granite)
- const {tex,u,v,u0,v0}=plaque('洌上眞源')!
- for(const s of [-1,1]){
-   g.box(.316*s,.798,-.17,.626,.267,.868,0xc6b89e,Tex.Granite)
-   g.quad([0,.928,.315],[.673*s,.928,.315],[.673*s,1.002,.315],[0,1.099,.315],p.slab,Tex.Granite)
-   g.quad([.673*s,1.002,.315],[.673*s,1.002,-.69],[0,1.099,-.69],[0,1.099,.315],p.stone,Tex.Granite)
-   g.box(.664*s,.966,-.197,.026,.077,.996,p.slab,Tex.Granite)
-   g.box(.321*s,.951,-.639,.64,.059,.108,p.slab,Tex.Granite)
-   g.box(.396*s,.162,.886,.517,.292,.1,p.slab,Tex.Granite)
-   g.box(s*.461,-.097,1.419,.362,.386,1.211,p.granite,Tex.Granite)
- }
- g.quad([-.612,.679,.269],[.612,.679,.269],[.612,.919,.269],[-.612,.919,.269],0xffffff,tex,u,v,1,1,u0,v0)
- g.box(0,.116,.872,.244,.232,.042,0x212b28)
- g.ball(0,.231,.87,.241,.154,.063,0x272d2c)
- g.floor(0,.044,1.172,.248,.587,0x698581,Tex.Moss)
- g.lathe(0,0,1.512,[[.419,-.396],[.419,.074],[.311,.096],[.311,-.034],[.03,-.034]],24,0x9e9981,Tex.Granite)
- g.lathe(0,0,1.512,[[.306,.016],[.001,.016]],24,0x597975,Tex.Moss)
-}
+type Court='아미산'|'광화문'|'근정전'|'영제교'|'기타'
 function platformsAndWays(g:Brush,where:Court,lod:1|2){
   for(const s of platforms){
-   const here=s.kind==='woldae'?'광화문':s.kind==='terrace'?'근정전':'기타'
+   const here=s.kind==='woldae'?'광화문':s.kind==='terrace'?'근정전':s.kind==='garden'?'아미산':'기타'
    if(here!==where||s.kind==='libraryCourt')continue
    const {l,r,x,z,y,w,d,t,b,base}=s
    g.set()
    if(s.kind==='garden'){
-     const stages=gardenLevels(t,b)
-     for(let j=1;j<stages.length;j++){
-       const end=stages[j-1],start=stages[j],z=(start+end)*.5
-       const h=plantedStep(z,t,b)
-       g.box(x,h/2,z,w,h,end-start,0xc2b294,Tex.Blocks,w/3.722,h/1.27,.77,1,3)
-       g.floor(x,h,z,w,end-start,0x93a661,Tex.Moss,w/2.46,(end-start)/3.12)
-       g.box(x,h-.042,end,w,.095,.188,p.slab,Tex.Granite,w/1.6)
-       for(const a of s.ramps)if(a.z===end){
+     const rand=random(1781)
+     for(const {x,w,end,start,h} of gardenSteps(t,b,l,r)){
+       const z=(start+end)*.5
+       g.box(x,h/2,z,w,h,end-start,0x887a6d,Tex.Blocks,w/3.722,h/1.27,.77,1,3)
+       g.floor(x,h,z,w,end-start,0x8a945a,Tex.Moss,w/2.46,(end-start)/3.12)
+       const rows=h===.824?3:h===1.791?6:h===2.745?9:11,dy=h/rows
+       for(let j=0;j<rows;j++){
+          let a=x-w/2
+          while(a<x+w/2-.004){
+             let block=1.235+rand()*1.061
+             if(a===x-w/2)block*=j%2?.437:.912
+             if(x+w/2-a-block<.74)block=x+w/2-a
+             const d=j===rows-1?.24:.178+rand()*.048
+             if(lod===2||j>=rows-3)g.box(a+block*.5,dy*(j+.5),end-.064,block-.006,dy-.006,d,
+                tint(0xd4c6af,.933+.101*rand()),Tex.Granite,block*.551,.247,.849,.989,1)
+             a+=block
+          }
+       }
+       if(lod===2)for(let j=0;j<w*(end-start)*3.17;j++){
+          const u=x+(rand()-.5)*(w-.62),v=start+.142+rand()*(end-start-.358)
+          if(s.ramps.some(a=>abs(u-a.x)<a.w*.586))continue
+          const spot=gardenStones.find(q=>abs(q.z-v)<q.d*.5+.272&&abs(q.x-u)<q.w*.5+.248)
+          const thicket=sin(u*2+v)+cos(v*3)+rand()>.75
+          const high=Math.min(.44,(spot?.16:thicket?.376:.135)*(.635+rand()*.806))
+          for(let i=0;i<(thicket?4:2);i++)fan(g,u,high*.386+h,v,.352+rand()*.51,high,i*1.574+u,.113+rand()*.306,
+             tint(thicket?0x9da84d:0xb2a65a,.731+rand()*.371),Tex.Grass)
+       }
+       for(const a of s.ramps)if(a.z===end&&abs(x-a.x)<w*.5){
           g.floor(a.x,h+.007,z,a.w*.82,end-start,0xcaad84,Tex.Earth,.54,1.2)
        }
      }
      for(const a of s.ramps)stair(g,a,lod)
-     for(const q of gardenStones){
-        const {x,y,z,h,w,d}=q
-        g.set(x,y,z)
-        const basin=q.kind==='basin',rise=basin?h:.516
-        g.pin(0,.087,0,w,.164,d,p.slab,Tex.Granite)
-        g.pin(0,.061+rise*.46,0,w-.156,rise-.219,d-.161,0xc6b8a2,Tex.Granite)
-        g.pin(0,rise-.088,0,w,.182,d,p.stone,Tex.Granite)
-        g.floor(0,rise+.006,0,w-.211,d-.214,basin?0x5f766b:0x60523b,Tex.Moss)
-        for(const s of [-1,1]){
-          g.pin(0,rise+.027,s*(d-.105)*.5,w,.054,.105,p.slab,Tex.Granite)
-          g.pin(s*(w-.104)*.5,rise+.025,0,.104,.05,d-.21,p.slab,Tex.Granite)
-        }
-        if(!basin)for(let k=0;k<7;k++){
-          const a=k*5.147+x*41.532
-          g.ball(.163*cos(a),rise+.083*k,.072*sin(a),.42+.25*sin(a*2),.45+.22*cos(a),.37+.16*sin(a+1),tint(0x756c62,1+sin(a)*.14),Tex.Granite)
-        }
-     }
+     windStone(g,windStand.x,windStand.z,lod===2)
+     for(const q of gardenStones)gardenStone(g,q,lod===2)
      continue
    }
    g.box(x,(y+base)*.5,z,w,y-base,d,0xd8ccb3,Tex.Blocks,w/3.194,(y-base)/1.79,.782,1,3)
@@ -222,7 +262,11 @@ function platformsAndWays(g:Brush,where:Court,lod:1|2){
      }
    }
    if(s.kind==='terrace')for(const a of [-1,1]){
-     g.pin(x,y-.151,z+a*d/2,w+.294,.094,.267,p.slab,Tex.Granite,w/3)
+     if(a<0)g.pin(x,y-.151,z+a*d/2,w+.294,.094,.267,p.slab,Tex.Granite,w/3)
+     else{
+       const len=(w+.294-s.ramps[0].w)/2
+       for(const dir of [-1,1])g.pin(x+dir*(s.ramps[0].w+len)*.5,y-.151,z+d/2,len,.094,.267,p.slab,Tex.Granite,len/3)
+     }
      g.pin(x+a*w/2,y-.151,z,.267,.094,d+.32,p.slab,Tex.Granite)
      g.pin(x,base+.107,z+a*d/2,w+.59,.216,.558,0xb7ad99,Tex.Granite,w/3)
      g.pin(x+a*w/2,base+.107,z,.558,.216,d+.59,0xb7ad99,Tex.Granite)
@@ -241,10 +285,10 @@ function platformsAndWays(g:Brush,where:Court,lod:1|2){
  }
 function* guardiansAndMinisters(g:Brush,where:Court,lod:1|2){
   if(where==='근정전'){
-     courtTablets(g)
+     courtTablets(g,lod)
      courtVessels(g,lod)
   }
-  if(where==='영제교')yield* stoneGuardians(g,lod)
+  if(where==='영제교')stoneGuardians(g,lod)
 }
 class Site extends THREE.Group{
   zones:{x?:number;z:number;detail:THREE.Group;far:THREE.Group;range?:number}[]=[]
@@ -253,6 +297,7 @@ class Site extends THREE.Group{
       const d=Math.hypot(x-(area.x??0),z-area.z)
       area.detail.visible=!overview&&d<(area.range??118)
       area.far.visible=!area.detail.visible&&(overview||d<345)
+      if(area.detail.visible)carvingDistance(area.detail,x,z)
     }
   }
 }
@@ -292,6 +337,9 @@ export function* siteSections(light:Daylight){
  root.zones.push({x:banquetIsland.x,z:banquetIsland.z,range:63,
    detail:add(g=>lakeside(g,2),'경회루 섬 난간과 돌계단'),
    far:add(g=>lakeside(g,1),'경회루 섬 난간 원경')})
+ root.zones.push({x:-101,z:-463,range:71,
+   detail:add(g=>lakeWater(g,northBeds,pondStones,inlets,true),'경회지 용두와 석물'),
+   far:add(g=>lakeWater(g,northBeds,pondStones,inlets,false),'경회지 용두와 석물 원경')})
  // Share one carving between the east and west pedestals. Culling
  // the two independently matters when looking along the central avenue.
  yield .33
@@ -300,7 +348,7 @@ export function* siteSections(light:Daylight){
  yield .43
  for(const [x,z,angle] of guardians){
     const place=(west:THREE.Group)=>{
-       const statue=x<0?west:west.clone()
+       const statue=x<0?west:repeatGroup(west)
        if(x>0)root.add(statue)
        statue.position.set(x,0,z)
        statue.rotation.y=angle
@@ -316,6 +364,9 @@ export function* siteSections(light:Daylight){
  }
  yield .51
  add(g=>platformsAndWays(g,'기타',2),'기단과 월대')
+ root.zones.push({x:-14,z:-472,range:49,
+   detail:add(g=>platformsAndWays(g,'아미산',2),'아미산'),
+   far:add(g=>platformsAndWays(g,'아미산',1),'아미산 원경')})
  yield .62
  for(const court of stores)root.zones.push({x:court.x,z:court.z,range:32,
    detail:add(g=>jarTerraces(g,court,true),court.name),
@@ -346,8 +397,10 @@ export function* siteSections(light:Daylight){
     const build=(detail:boolean)=>add(g=>well(g,q,detail),name,detail)
     root.zones.push({x,z,range:28,detail:build(true),far:build(false)})
  }
- add(g=>{
-   for(const q of grounds.filter(g=>g.kind==='spring'))spring(g,...q.points[0])
- },'열상진원')
+ for(const q of grounds.filter(g=>g.kind==='spring')){
+   const [x,z]=q.points[0]
+   const build=(fine:boolean)=>add(g=>spring(g,x,z,fine),q.name!,fine)
+   root.zones.push({x,z,range:28,detail:build(true),far:build(false)})
+ }
  return root
 }

@@ -4,7 +4,7 @@
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-import {MeshBasicMaterial} from 'three'
+import {MeshBasicMaterial,Matrix4,Vector3} from 'three'
 
 const v=await createServer({appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,preTransformRequests:false}})
 const material=new MeshBasicMaterial()
@@ -59,11 +59,31 @@ try{
      const piles=[]
      class Inspect extends Brush{
         stamp(shape,pos,ax,ay,az,...rest){
+          if(/^현판 알판( 원경)?$/.test(shape.name??shape)){
+             const [ink,tex,u,v]=rest
+             const t=[plaque(b.hanja),b.survey?.eastName&&plaque(b.survey.eastName[1])].find(q=>q&&q.tex===tex&&q.u0===u&&q.v0===v)
+             check(!!t,b,'현판 글씨와 알판 주소')
+             check(t?.u===.984&&t?.v===.489,b,'현판 면 비율')
+             for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+                const placed=this.place(pos.map((a,k)=>a+.5*(ax[k]*i+ay[k]*j)))
+                if(b.area==='건청궁')home.push([placed,tex,u+.492*(i+1),v+.2445*(j+1)])
+                if(b.survey?.tablet)tableau.push(placed)
+             }
+             board++
+          }
+          if(rest[1]===Tex.ChamberVerse||rest[1]===Tex.LoftVerse){
+             for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]])lines.push(this.place(pos.map((a,k)=>a+.5*(ax[k]*i+ay[k]*j))))
+          }
+          if(/^(일반|부속) 현판 글씨/.test(shape.name??shape)){
+             const t=plaque(b.signboard??b.hanja)
+             check(t&&rest[1]===t.tex&&rest[2]===t.u0&&rest[3]===t.v0&&t.v===((shape.name??shape).startsWith('일반')?.489:.239),b,'현판 글씨 배열')
+             board++
+          }
           if(shape==='doubleRafter')rafters++
           if(b.survey?.pierSpan&&shape==='wood'&&pos[1]+ay[1]*.5< -1.5&&pos[1]-ay[1]*.5>0){
              piles.push(pos.map((v,i)=>v+ay[i]*.5))
           }
-          if(/^dapo[123]$/.test(shape)){
+          if(/^(dapo[123]|향원정 주간포)( 원경)?$/.test(shape.name??shape)){
             const storey=b.survey?.upperGanpo&&this.place(pos)[1]>b.survey.upperBase?1:0
             arms[storey]++
           }
@@ -267,8 +287,10 @@ try{
  assert.equal(drives.length,1)
  const stonework=[]
  for(const near of [false,true]){
-   const height=(g,target,slack)=>{
-      const mesh=g.geometry()
+   const height=(g,target,slack,prototype)=>{
+      const source=prototype?g.finish(material,'검사').children.find(m=>m.name==='검사 · '+prototype):null
+      if(prototype)assert.equal(source?.count,2,prototype)
+      const mesh=source?.geometry??g.geometry()
       const {position:p,normal:n}=mesh.attributes
       for(let i=0;i<p.count;i++){
          assert.ok(Number.isFinite(p.getX(i)+p.getY(i)+p.getZ(i)))
@@ -276,7 +298,15 @@ try{
       }
       for(const id of mesh.index.array)assert.ok(id<p.count)
       mesh.computeBoundingBox()
-      const top=mesh.boundingBox.max.y
+      let top=mesh.boundingBox.max.y
+      if(source){
+         const m=new Matrix4(),pt=new Vector3()
+         for(let i=0;i<source.count;i++){
+            source.getMatrixAt(i,m)
+            top=pt.set(0,mesh.boundingBox.max.y,0).applyMatrix4(m).y
+            assert.ok(Math.abs(target-top)<slack,prototype+' '+i+' 높이 '+top)
+         }
+      }
       assert.ok(Math.abs(target-top)<slack)
       mesh.dispose()
       return cap(top)
@@ -284,7 +314,7 @@ try{
    const haetae=new Brush(),slope=new Brush()
    guardian(haetae,near)
    drive(slope,drives[0],near?2:1)
-   stonework.push({near,haetaeHeight:height(haetae,3.6,.05),carvedCurbHeight:height(slope,.85,.05)})
+   stonework.push({near,haetaeHeight:height(haetae,3.6,.05),carvedCurbHeight:height(slope,.85,.05,'광화문 어도 서수'+(near?'':' 원경'))})
  }
  const report={railings,stonework,buildings:buildings.length,checked,totals,joinedRows:joints.size,throughGates:buildings.filter(b=>b.form==='inset'||(b.structure==='gate'&&b.survey?.sharedRoof)).length,sharedRoofs:shares.size,coveredCorners,seams,turns,checks,maxSeamErrorMM:cap(1000*worst),failures:Array.from(bad),notes,brackets,tablets,footings,residence}
  console.log(JSON.stringify({...report,brackets:brackets.length,tablets:tablets.length},null,2))

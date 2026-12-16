@@ -1,3 +1,5 @@
+import {windowPull} from './carvings/fittings'
+import {doorRing} from './carvings/hardware'
 import {hash,random,type Building} from '../plan'
 import type {Brush} from './brush'
 import {paint as p,Tex,tint} from './paint'
@@ -37,9 +39,7 @@ function plankDoors(g:Brush,l:number,r:number,y:number,top:number,lod:Level,seed
      if(lod===2){
         const v=y+.415*h,k=mid+s*.161
         g.pin(k,v,.058,.114,.193,.049,iron)
-        g.ball(k,v,.159,.1,.096,.102,0x705b36)
-        for(const a of [-1,1])g.pin(k+a*.074,v-.05,.121,.016,.16,.024,iron)
-        g.pin(k,v-.129,.121,.156,.021,.028,iron)
+        windowPull(g,k,v,.086,1.175,true)
      }
   }
 }
@@ -96,7 +96,7 @@ export function stalls(g:Brush,b:Building,xs:number[],y:number,top:number,lod:Le
      g.pin(x,y+.653,-d*.836,.115,1.31,d*.327,walnut,Tex.Wood)
      if(lod===2){
         g.pin(x,y+1.185,-.042,.323,.085,.348,iron)
-        g.ball(x,y+1.193,.157,.095,.093,.076,0xa98a4a)
+        doorRing(g,x,y+1.193,.138,.875)
         g.beam([x,y+1.344,-.224],[x,y+.289,-d*.523],.074,.098,walnut)
      }
    }
@@ -201,7 +201,7 @@ export function officeFace(g:Brush,b:Building,xs:number[],side:number,y:number,t
            if(lod===2&&width>1.23)for(const s of [-1,1]){
               const yy=(sill+high)*.45+sill*.1
               g.pin(x+s*.056,yy,z+.078,.055,.108,.047,iron)
-              g.ball(x+s*.056,yy,z+.109,.048,.051,.033,0x978158)
+              windowPull(g,x+s*.056,yy,z+.105,.515,true)
            }
         }
      }

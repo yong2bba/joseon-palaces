@@ -1,0 +1,87 @@
+[
+  {
+    "name": "건청궁-담장-009",
+    "id": "담장 수키와 마구리",
+    "side": -1,
+    "oldTilt": -0.2514,
+    "correctTilt": 14.71944,
+    "oldError": 14.97084,
+    "lightingError": 14.97084,
+    "offsetDifferenceMM": 0
+  },
+  {
+    "name": "건청궁-담장-009",
+    "id": "담장 수키와 마구리",
+    "side": 1,
+    "oldTilt": -0.2514,
+    "correctTilt": 14.71944,
+    "oldError": 14.97084,
+    "lightingError": 14.97084,
+    "offsetDifferenceMM": 0
+  },
+  {
+    "name": "자경전꽃담",
+    "id": "수막새 드림새",
+    "side": 1,
+    "oldTilt": 22.17289,
+    "correctTilt": 28.5875,
+    "oldError": 6.41461,
+    "lightingError": 6.41462,
+    "offsetDifferenceMM": 0.09486,
+    "oldShadowError": 9.831,
+    "shadowError": 9.831,
+    "offsetMM": 1.5912
+  },
+  {
+    "name": "자경전꽃담",
+    "id": "수막새 드림새",
+    "side": -1,
+    "oldTilt": 22.17289,
+    "correctTilt": 28.5875,
+    "oldError": 6.41461,
+    "lightingError": 6.41462,
+    "offsetDifferenceMM": 0.09486,
+    "oldShadowError": 9.831,
+    "shadowError": 9.831,
+    "offsetMM": 1.5912
+  },
+  {
+    "name": "자경전꽃담",
+    "id": "암막새 드림새",
+    "side": 1,
+    "oldTilt": 21.32697,
+    "correctTilt": 28.11669,
+    "oldError": 6.78972,
+    "lightingError": 6.78972,
+    "offsetDifferenceMM": 0.09361,
+    "oldShadowError": 10.16108,
+    "shadowError": 10.16109,
+    "offsetMM": 1.5912
+  },
+  {
+    "name": "자경전꽃담",
+    "id": "암막새 드림새",
+    "side": -1,
+    "oldTilt": 21.32697,
+    "correctTilt": 28.11669,
+    "oldError": 6.78972,
+    "lightingError": 6.78972,
+    "offsetDifferenceMM": 0.09361,
+    "oldShadowError": 10.16108,
+    "shadowError": 10.16109,
+    "offsetMM": 1.5912
+  },
+  {
+    "name": "좌우 반전 대조",
+    "id": "수막새 드림새",
+    "side": 1,
+    "oldTilt": 22.17289,
+    "correctTilt": 28.5875,
+    "oldError": 6.41461,
+    "lightingError": 6.41462,
+    "offsetDifferenceMM": 0.09486,
+    "oldShadowError": 9.831,
+    "shadowError": 9.831,
+    "offsetMM": 1.5912
+  }
+]

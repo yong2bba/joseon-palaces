@@ -1,7 +1,7 @@
 import {tau} from '../plan'
 
 // Painted ends of the changbang and pyeongbang, diamond lattice, a pair
-// of openwork friezes above the side leaves and the gate parapet.
+// of openwork friezes above the side leaves.
 export function gateArt(g:CanvasRenderingContext2D,finish:()=>void){
  const fill=(c:string,x=0,y=0,w=256,h=256)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
  function rule(c:string,w:number,...path:number[]){
@@ -85,23 +85,5 @@ export function gateArt(g:CanvasRenderingContext2D,finish:()=>void){
     flower(x,128,56,71)
     disk(cream,x,128,14);disk(ink,x,128,9)
  }
- finish()
- // Pale square stones with carved medallions alternating with small bricks.
- fill('#665b4e')
- for(let i=0;i<5;i++)for(let j=0;j<4;j++){
-   const v=(i*13+j*3)%7
-   const grey=94+v*4
-   fill('rgb('+grey+','+(grey-7)+','+(grey-9)+')',j*32+1,i*51+2,31,48)
-   rule('#555048',2,j*32+1,i*51+5,j*32+1,i*51+49,j*32+33,i*51+49)
- }
- fill('#dfcbb5',128,0,128,256)
- box('#bda78f',4,132,4,119,248)
- g.save();g.translate(192,128);g.scale(.57,1)
- disk('#af9078',0,0,73);disk('#e5d3bd',-1,-2,69)
- for(let i=0;i<10;i++){
-   g.rotate(tau/10)
-   disk('#aa8f76',0,37,17);disk('#efdfc7',-2,35,14);disk('#c8af91',-1,35,8)
- }
- disk('#c2a17e',0,0,28);disk('#f5e4cd',-1,-2,22);g.restore()
  finish()
 }

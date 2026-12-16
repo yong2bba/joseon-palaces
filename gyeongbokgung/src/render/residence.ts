@@ -1,3 +1,8 @@
+import {sashes,hung,transoms} from './carvings/domestic'
+import {windowPull} from './carvings/fittings'
+import {royalTablet} from './tablet'
+import {mainField,loftField,tabletField} from './carvings/tablet-cut'
+import {plainDouble} from './carvings/wings'
 import type {Building} from '../plan'
 import type {Brush} from './brush'
 import {paint as p,plaque,Tex} from './paint'
@@ -21,9 +26,15 @@ export function foldingDoors(g:Brush,b:Building,xs:number[],side:number,y:number
     const head=high-(band?.468:0)
     const p0=interior?0x705335:blind?0x796142:light?0xfff9f2:king?0x956744:0xf6efe7
     const screen=light||king&&!interior?Tex.LiftingDoor:Tex.WarmScreen
-    g.quad([l,floor,z],[u,floor,z],[u,head,z],[l,head,z],p0,screen,screen===Tex.LiftingDoor?4:n,1,1,interior?.433:.846)
+    if(lod===2){
+       const tex=interior||king&&!light?Tex.WarmScreen:Tex.LiftingDoor
+       const back=z-.031
+       g.quad([l,floor,back],[u,floor,back],[u,high,back],[l,high,back],p.darkwood,Tex.Wood,a*.68,1,.66,.84)
+       sashes(g,l+.093,u-.093,floor+(interior?.092:.551),head,z,n*2,tex,interior?0x9f8f7d:0xffffff)
+    }else g.quad([l,floor,z],[u,floor,z],[u,head,z],[l,head,z],p0,screen,screen===Tex.LiftingDoor?4:n,1,1,interior?.433:.846)
     if(band){
-       g.quad([l,head,z],[u,head,z],[u,high,z],[l,high,z],0xd4a17e,Tex.Transom,2,1,.956,.847)
+       if(lod===2)transoms(g,l+.122,u-.122,head+.044,high-.055,z,2,true)
+       else g.quad([l,head,z],[u,head,z],[u,high,z],[l,high,z],0xd4a17e,Tex.Transom,2,1,.956,.847)
        for(const v of [head,high])g.pin(m,v,z+.042,a,.114,.153,p.cedar,Tex.Wood)
        g.pin(m,(high+head)*.5,z+.045,.073,high-head,.108,p.darkwood,Tex.Wood)
     }
@@ -42,12 +53,13 @@ export function foldingDoors(g:Brush,b:Building,xs:number[],side:number,y:number
           const x=m+k*(a*.5-.182-leaf*.573),v=high-.135
           g.box(x,v,.226,leaf+.092,.085,1.554,0xba7c45,Tex.Wood)
           g.box(x,v+.061,.149,leaf+.087,.057,1.54,p.darkwood,Tex.Wood)
-          g.box(x,v-.048,.218,leaf-.044,.021,1.39,0xd6ae85,Tex.LiftingDoor)
+          if(lod===2)hung(g,x,v-.073,.218,leaf-.044,1.522,true)
+          else g.box(x,v-.048,.218,leaf-.044,.021,1.39,0xd6ae85,Tex.LiftingDoor)
           if(lod===2){
             g.pin(x,v+.244,.853,.024,.597,.027,0x362825)
             g.beam([x,v+.559,.412],[x,v+.523,.852],.032,.03,0x382822,'wood')
             g.pin(x,v-.062,.876,leaf*.852,.026,.038,p.cedar)
-            g.ball(x,v-.071,.908,.064,.079,.061,0x50412d)
+            g.pin(x,v-.061,1.004,.022,.041,.095,p.ink)
           }
        }
        if(king&&i===start+1){
@@ -68,10 +80,6 @@ export function foldingDoors(g:Brush,b:Building,xs:number[],side:number,y:number
           g.pin(x,floor+.288,z+.081,a/(2*n)-.101,.429,.024,p.darkwood)
           g.pin(x,floor+.288,z+.097,a/(2*n)-.126,.387,.025,0x955632,Tex.Wood)
           g.pin(x+a/(4*n),head-(head-floor)*.5,z+.028,.05,head-floor,.08,p.darkwood)
-          if(j%2===0&&lod===2){
-            g.ball(x+a/(4*n),floor+.986,z+.102,.076,.099,.038,0xb78444)
-            g.pin(x+a/(4*n),floor+.921,z+.113,.025,.079,.021,p.ink)
-          }
        }
        for(const x of [l,u])g.pin(x,(y+t)*.5,z*.5,.153,h,.031-z,p.darkwood,Tex.Wood)
        g.pin(m,floor+.53,z+.056,a,.079,.097,p.darkwood)
@@ -88,7 +96,7 @@ export function foldingDoors(g:Brush,b:Building,xs:number[],side:number,y:number
  }
  g.box(0,t-.118,.003,w,.278,.159,p.cedar,Tex.Wood,w*.612)
  g.pin(0,floor-.036,.135,w,.08,.143,p.darkwood,Tex.Wood)
- if(lod&&b.survey?.verses)inscriptions(g,b,xs,side,y,h)
+ if(lod&&b.survey?.verses)inscriptions(g,b,xs,side,y,h,lod)
 }
 
 // Stone piers under the projecting floors of Chusubuyongnu and Okhoru.
@@ -151,7 +159,7 @@ export function outerWall(g:Brush,xs:number[],y:number,h:number,lod:Level){
 
 // South-facing lines are numbered from the left of the open hall. On
 // the adjoining pavilion the inscription turns the corner to the east.
-function inscriptions(g:Brush,b:Building,xs:number[],side:number,y:number,h:number){
+function inscriptions(g:Brush,b:Building,xs:number[],side:number,y:number,h:number,lod:Level){
  const verses=b.survey!.verses!,main=b.id==='곤녕합'
  const d=(b.survey!.postWidth??.274)*.5+.071
  for(const [i,[index,,width,height]] of verses.entries()){
@@ -160,8 +168,9 @@ function inscriptions(g:Brush,b:Building,xs:number[],side:number,y:number,h:numb
     const t=y+h-.359,v=t-height
     g.pin(x,(v+t)*.5,d-.033,width+.026,height+.021,.051,p.umber)
     const u=1/verses.length
-    g.quad([x-width/2,v,d],[x+width/2,v,d],[x+width/2,t,d],[x-width/2,t,d],0xffffff,
-       main?Tex.ChamberVerse:Tex.LoftVerse,u-.009,1,1,.86,i*u+.0045)
+    const field=main?mainField:loftField
+    g.part(lod===2?field.near:field.far,x,(v+t)*.5,d,width,height,1,0xffffff,
+       main?Tex.ChamberVerse:Tex.LoftVerse,i*u+.0045,0)
  }
 }
 export function homeTablet(g:Brush,b:Building,xs:number[],side:number,crown:number,lod:Level){
@@ -171,14 +180,21 @@ export function homeTablet(g:Brush,b:Building,xs:number[],side:number,crown:numb
  if(!t)return
  const [first,count]=b.survey?.openBays??[0,xs.length-1]
  const x=(xs[first]+xs[first+count])*.5
- const ink=b.id!=='추수부용루',king=b.id==='장안당'
- const w=king?1.365:!ink?1.71:side===1?1.453:b.id==='곤녕합'?1.356:1.116,h=w*(!ink?.213:side===1?.273:.311)
- const y=crown+.057,z=king||b.id==='곤녕합'?1.072:!ink?.811:side===1?.686:.366
+ const wide=b.id==='추수부용루'
+ const w=wide?1.71:side===1?1.453:1.116,h=w*(wide?.213:side===1?.273:.311)
+ const y=crown+.057,z=b.survey?.tablet?1.072:wide?.811:side===1?.686:.366
+ if(b.survey?.tablet){
+   for(const s of [-1,1])g.pin(x+s*.351,y+.017,z*.464,.047,.078,z*.933,p.darkwood)
+   return royalTablet(g,b,x,y,z,lod)
+ }
  g.pin(x,y,z-.029,w+.048,h+.043,.096,p.umber,Tex.Wood)
- g.quad([x-w/2,y-h/2,z+.024],[x+w/2,y-h/2,z+.024],[x+w/2,y+h/2,z+.024],[x-w/2,y+h/2,z+.024],0xffffff,t.tex,t.u,t.v,1,1,t.u0,t.v0)
+ g.part(lod===2?tabletField.near:tabletField.far,x,y,z+.024,w,h,1,0xffffff,t.tex,t.u0,t.v0)
  for(const s of [-1,1]){
    g.pin(x+s*w*.407,y+.027,z*.455,.054,.085,z*.907,p.darkwood)
-   if(lod===2)g.pin(x,y+s*(h*.5+.016),z,w+.052,.031,.065,0x704323,Tex.Wood)
+   if(lod===2){
+      g.pin(x,y+s*(h*.5+.013),z,w+.052,.026,.065,0xebc8a4,Tex.TabletJewel,6,1)
+      g.pin(x+(w*.5+.013)*s,y,z,.026,h,.064,0xdbb48c,Tex.TabletJewel,1,3)
+   }
  }
 }
 export function homeSupports(g:Brush,b:Building,xs:number[],w:number,y:number,e:number,lod:Level,side:boolean){
@@ -203,20 +219,7 @@ export function homeSupports(g:Brush,b:Building,xs:number[],w:number,y:number,e:
        }
        continue
     }
-    // Two projecting timbers. The ends curve upwards at different depths.
-    for(let j=0;j<2;j++){
-       const head=y+h*(.046+j*.26),reach=.574+j*.209
-       g.pin(x,head+.034,reach*.42,.203,.186,reach,p.darkwood,Tex.Wood)
-       g.beam([x,head-.043,reach*.518],[x,head+.062,reach-.048],.196,.167,amber,'cube',Tex.Wood)
-       g.beam([x,head+.061,reach-.067],[x,head+.182,reach+.104],.189,.143,honey,'cube',Tex.Wood)
-       if(lod===1)continue
-       g.beam([x,head+.143,reach+.061],[x,head+.246,reach+.106],.151,.092,amber,'cube',Tex.Wood)
-       g.pin(x,head+.217,reach*.519,.581,.095,.269,honey,Tex.Wood)
-       for(const s of [-1,1]){
-          g.pin(x+s*.232,head+.144,reach*.515,.139,.076,.201,deep,Tex.Wood)
-          g.pin(x+s*.232,head+.188,reach*.515,.181,.061,.235,amber,Tex.Wood)
-       }
-    }
+    g.part(lod===2?plainDouble.near:plainDouble.far,x,y+h*.317,.335,.797,h*.772,.965,0xffffff)
     if(lod===2){
        g.pin(x,y+h*.585,.994,.252,.277,.062,honey,Tex.Wood)
        g.pin(x,y+h*.584,1.024,.207,.225,.034,0x754320,Tex.Wood)
@@ -241,7 +244,7 @@ export function westPassage(g:Brush,b:Building,xs:number[],base:number,high:numb
    for(const x of [m-w/2,m,m+w/2])g.pin(x,(q+v)*.5,-.027,.083,q-v,.088,wood,Tex.Wood)
    for(const y of [v-.023,q+.038])g.pin(m,y,-.008,w+.141,.106,.145,wood,Tex.Wood)
    if(kitchen&&lod===2)for(const s of [-1,1]){
-      g.ball(m+s*.092,v+.813,.036,.074,.096,.04,0x302219)
+      windowPull(g,m+s*.092,v+.813,.033,.451,true)
    }
    if(!kitchen){
       g.pin(m,base+.232,-.031,d-.153,.313,.123,0x673d27,Tex.Wood)

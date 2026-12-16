@@ -1,4 +1,10 @@
+import {eaveTiles,mangwa,tilePattern} from './carvings/eaves'
+import {towerPot} from './carvings/finial-pot'
 import {clamp,known,local,mix,tau,rad,type Building,type V2,type V3} from '../plan'
+import {chwidu} from './carvings/chwidu'
+import {tosu} from './carvings/tosu'
+import {yongdu} from './carvings/yongdu'
+import {japsang,ridgeFigures} from './carvings/japsang'
 import {Brush,cross,sub,unit} from './brush'
 import {paint as p,Tex,tint} from './paint'
 
@@ -21,6 +27,7 @@ function mix3(a:V3,b:V3,t:number):V3{return [mix(a[0],b[0],t),mix(a[1],b[1],t),m
 // The eaves of a large state hall have a wider pitch than a service
 // court. Estimates and the source drawing sections are in measurements.md.
 export function tilePitch(b:Building){
+   if(b.name==='향원정')return .25
    if(b.name==='근정전')return .355
    if(b.name==='경회루')return .366
    if(b.name==='집옥재'||b.name==='강녕전')return .35
@@ -52,7 +59,7 @@ function strip(g:Brush,f:Curve,m:number,n:number,maxT:number,across:number|V2,al
        // sheet. Keep the hip vertices, the upturn and the valley cuts exact.
        const add=(p:V3,N:V3,k:number,gain:number)=>{
          const edge=Math.abs(k-Math.round(k-.5)-.5)
-         const relief=clamp(1-edge/.234)*pitch*.213*gain
+         const relief=clamp(1-edge/.234)*pitch*(j===0?.125:.213)*gain
          const i=g.vertex(p,N,mat,Tex.Roof,k*.25,along*t,1-.045*t)
          g.tileRise(i,relief)
          row.push(k)
@@ -94,8 +101,13 @@ function strip(g:Brush,f:Curve,m:number,n:number,maxT:number,across:number|V2,al
  }
 }
 function offset(a:V3,y:number):V3{return [a[0],a[1]+y,a[2]]}
-function crest(g:Brush,a:V3,b:V3,size:number,level:Level,col:number){
- if(level>0){
+function crest(g:Brush,a:V3,b:V3,size:number,level:Level,col:number,lime=false){
+ if(level>0&&lime){
+   const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],length=Math.hypot(x,z)||1
+   g.stamp('cube',[(a[0]+b[0])/2,(a[1]+b[1])/2+size*.644,(a[2]+b[2])/2],
+      [z*size*1.04/length,0,-x*size*1.04/length],[0,size*1.682,0],[x,y,z],col,Tex.Granite,size,length*.4)
+   g.beam(offset(a,size*1.413),offset(b,size*1.413),size*.797,size*.543,0x898681,'wood',Tex.Granite)
+ }else if(level>0){
    g.beam(offset(a,size*.41),offset(b,size*.41),size*1.13,size*1.42,col,'cube',Tex.Granite)
    g.beam(offset(a,size*1.18),offset(b,size*1.18),size*.98,size*.98,tint(col,1.08),'wood')
  }else{
@@ -104,24 +116,64 @@ function crest(g:Brush,a:V3,b:V3,size:number,level:Level,col:number){
    g.quad([a[0]+l[0],a[1]+l[1],a[2]+l[2]],[b[0]+l[0],b[1]+l[1],b[2]+l[2]],[b[0]+r[0],b[1]+r[1],b[2]+r[2]],[a[0]+r[0],a[1]+r[1],a[2]+r[2]],col)
  }
 }
-function procession(g:Brush,f:Curve,s:number,cut:number,count:number,size:number){
- if(!count)return
- const length=Math.hypot(...sub(f(s,0),f(s,cut)))
- const step=min(.61,length*.683/count)
- const scale=min(size*1.638,step*.83)
+// A single lime fillet with a flat top and slightly rounded shoulders.
+// Work in true horizontal arc length, so the seven feet of an upswept
+// first roof never sit on the step between two ridge segments.
+function procession(g:Brush,b:Building,f:Curve,s:number,sign:number,cut:number,count:number,size:number,lod:Level){
+ const n=lod===2?19:7
+ const path=[f(s,0)],dist=[0]
+ const h=clamp(size*1.972,.347,.551),r=clamp(size*.655,.124,.187)
+ const p=0xe5dcc5
+ const cross=(a:V3,dx:number,dz:number)=>{
+    const at=(u:number,v:number):V3=>[a[0]+dz*u,a[1]+v,a[2]-dx*u]
+    const edge=r-.021
+    return [at(r,-.064),at(r,h-.024),at(edge,h),at(-edge,h),at(-r,h-.024),at(-r,-.064)]
+ }
+ for(let j=1;j<=n;j++){
+    const a=path[j-1],b=f(s,cut*j/n)
+    path.push(b)
+    dist.push(dist[j-1]+Math.hypot(a[0]-b[0],a[2]-b[2]))
+ }
+ const tangent=(j:number)=>{
+    const a=path[max(0,j-1)],b=path[min(n,j+1)]
+    const d=Math.hypot(a[0]-b[0],a[2]-b[2])||1
+    return [(a[0]-b[0])/d,(a[2]-b[2])/d]
+ }
+ let prior:V3[]=[]
+ for(let j=0;j<=n;j++){
+    const [dx,dz]=tangent(j),row=cross(path[j],dx,dz)
+    if(j){
+       for(let i=0;i<5;i++)g.quad(prior[i],row[i],row[i+1],prior[i+1],p,Tex.Granite,
+          (dist[j]-dist[j-1])*.491,(i%2?.021:.357),i===0?.815:.976,i===4?.834:1,dist[j-1]*.491)
+    }
+    if(!j||j===n){
+       for(let q=1;q<5;q++)g.tri(row[0],row[q],row[q+1],p,Tex.Granite)
+    }
+    prior=row
+ }
+ if(lod!==2)return
+ const length=dist[n],step=min(count===11?.656:.604,length/(count+1.67))
+ const scale=min(1.035,step/.407,size/.202)
+ const line=ridgeFigures(b,s,sign)
  for(let i=0;i<=count;i++){
    const dragon=i===count
-   const t=(.068+(i+(dragon?.1:0))*step/length)*cut
-   const a=f(s,t),b=f(s,t+.008)
-   const angle=Math.atan2(a[0]-b[0],a[2]-b[2])
-   const h=scale*(dragon?1.32:i===0?1.057:.91+.116*Math.sin(i*1.74))
-   const which=dragon?'dragon':i===0?'pilgrim':i===1||i%3===2?'crouching':'prancing'
-   const width=dragon?h:which==='prancing'?h*.936:h*1.01
-   const y=a[1]+size*(t*9<cut?1.943:1.573)
-   g.part(which,a[0],y,a[2],width,h,width,i%3?0x575956:0x646461,Tex.White,1,1,angle)
+   const pos=(.464+i+(dragon?.237:0))*step
+   let j=1
+   while(j<n&&dist[j]<pos)j++
+   const a=path[j-1],u=path[j],l=dist[j]-dist[j-1]||1,t=(pos-dist[j-1])/l
+   const angle=Math.atan2(a[0]-u[0],a[2]-u[2])
+   const origin:V3=[mix(a[0],u[0],t),mix(a[1],u[1],t)+h,mix(a[2],u[2],t)]
+   if(dragon){
+      // The underside sits partly in the lime and follows the rising seat.
+      origin[1]-=.017
+      yongdu(g,b,origin,angle,step*1.761,'hip',true,(u[1]-a[1])/l)
+   }else{
+      const model=b.id==='근정전'||b.id==='경회루'?min(scale,1):scale
+      japsang(g,line[i],origin,model,angle,(u[1]-a[1])/l,i)
+   }
  }
 }
-function fascia(g:Brush,f:Curve,side:boolean,sign:number,segments:number,width:number,thickness:number,depth:number,level:Level,natural:boolean,hero:boolean,pitch:number,sweep=0,gable=false,phase=0){
+function fascia(g:Brush,f:Curve,side:boolean,sign:number,segments:number,width:number,thickness:number,depth:number,level:Level,natural:boolean,hero:boolean,pitch:number,hall:Building,sweep=0,gable=false,phase=0){
  const t=thickness,under=natural?p.cedar:p.green,center=f(0,0)[1]
  const inner=(s:number):V3=>{
   const a=f(s,0)
@@ -129,15 +181,16 @@ function fascia(g:Brush,f:Curve,side:boolean,sign:number,segments:number,width:n
   const extent=depth+sweep*s**4
   return [a[0]-dx*extent,center-t*1.13+depth*.079+(a[1]-center)*.135,a[2]-dz*extent]
  }
- const rolls=level===2&&hero
+ const rolls=level===2&&(hero||hall.rank>=2&&hall.tier!=='C'||hall.id==='만세문')
+ const pattern=tilePattern(hall)
  if(rolls){
    // Match the pitch and phase of the channels in the curved roof sheet.
    // Interpolate along the *tessellated* edge so the roll never floats
    // above a bend in the eave, even at a sharply upturned corner.
    const axis=side?2:0,direction=side?-sign:sign
    let step=0,a=f(-1,0),b=f(-1+2/segments,0)
-   const outer=f(1,0)[axis]
-   for(let q=(-Math.floor(-a[axis]/pitch)+.5)*pitch;q<outer-.052;q+=pitch){
+   const first=a[axis]+pitch*.166,outer=f(1,0)[axis]-pitch*.166
+   for(let q=(Math.ceil((first+phase)/pitch-.5)+.5)*pitch-phase;q<outer;q+=pitch){
      while(q>b[axis]&&step<segments-1){
        step++;a=b;b=f((step+1)*2/segments-1,0)
      }
@@ -147,14 +200,17 @@ function fascia(g:Brush,f:Curve,side:boolean,sign:number,segments:number,width:n
      const inwards=f((step+k)*2/segments-1,.05)
      const dy=inwards[1]-f((step+k)*2/segments-1,0)[1]
      const tilt=clamp(dy*.344/Math.max(.118,Math.abs(inwards[side?0:2]-pos[side?0:2])),-.06,.27)
-     g.stamp('antefix',pos,tangent,[0,pitch,0],side?[sign*.343,-tilt,0]:[0,-tilt,sign*.343],0xffffff)
+     eaveTiles(g,pos,tangent,pitch,side?[sign*pitch,-tilt*pitch/.343,0]:[0,-tilt*pitch/.343,sign*pitch],
+       pattern,direction>0?q+pitch>=outer:q-pitch<first-.0001)
    }
  }
  for(let i=0;i<segments;i++){
    const u=i*2/segments-1,v=(i+1)*2/segments-1
    const a=f(u,0),b=f(v,0),e=offset(a,-t),h=offset(b,-t)
    const span=width/segments
-   g.quad(e,h,b,a,level?0xe9e5d6:p.cap,level>0?Tex.TileEnd:Tex.White,(b[side?2:0]-a[side?2:0])/(pitch*2),1,1,1,(a[side?2:0]+phase)/(pitch*2))
+   const brow=rolls?-.168*pitch:0
+   if(rolls)g.quad(offset(a,brow),offset(b,brow),b,a,0x313437)
+   g.quad(e,h,offset(b,brow),offset(a,brow),rolls?(natural?p.cedar:p.red2):level?0xe9e5d6:p.cap,rolls?Tex.Wood:level>0?hero?Tex.TileEnd:Tex.Wadang:Tex.White,(b[side?2:0]-a[side?2:0])/(pitch*2),1,1,1,(a[side?2:0]+phase)/(pitch*2))
    if(level===0)continue
    const d=inner(u),c=inner(v)
    g.quad(e,h,c,d,natural?0xc19168:hero?0xd4b487:0x86a488,Tex.Wood,span/1.3,depth/1.3,1,.673)
@@ -222,12 +278,18 @@ export function roof(g:Brush,b:Building,spec:Roof,lod:Level){
  const up=spec.up??b.survey?.up??clamp(Math.min(a,h)*(matbae?.042:skirt?.185:.115),matbae?.067:.15,Math.min(height*.55,1.85))
  const thick=clamp(.087+.041*e,.115,.291)
  const tile=hero?0x606976:b.structure==='wall'?p.tile:natural?0x676963:0x565e69
- const hipColor=b.form==='library'?0x696f6c:major&&!natural?0xdddbc9:0x84847b
+ const count=b.survey?.figurines??((hero||b.rank===3)&&!natural&&b.form!=='library'?(b.form==='stacked'||b.form==='arch'?7:5):0)
+ const dragonEnds=b.id==='만춘전'||b.id==='천추전'||b.id==='비현각'
+ const shore=b.area==='경회루'&&b.form==='wicket'
+ const hipColor=shore?0x585757:b.form==='library'||dragonEnds?0x696f6c:count||major&&!natural?0xdddbc9:0x84847b
  const ridgeSize=joints||turns?(major?.18:.138):clamp(.088+.116*scale,.095,.255)*(hero?1.31:1)
  const ws=skirt?Math.max(.1,skirt[1]*.5):0
  const aAt=(t:number)=>a-inset*(skirt?Math.min(t,1):cut?Math.min(1,t/cut):0)
  const zAt=(t:number)=>mix(h,ws,t)
- const hAt=(u:number,t:number)=>y+height*riseAt(t,spec.spring)+up*(.13*u*u+.87*u**4)*(1-(style==='samo'?1:.79)*t)
+ // On 009/010 the hip climbs about 1.2 m from a lifted corner to
+ // the gable foot. Most of the eave upturn dies out before the gable.
+ const camberAt=(t:number)=>b.id==='경회루'?max(0,1-t/cut)**2+.392*t**3:1-(style==='samo'?1:.79)*t
+ const hAt=(u:number,t:number)=>y+height*riseAt(t,spec.spring)+up*(.13*u*u+.87*u**4)*camberAt(t)
  const panel=(side:boolean,sign:number):Curve=>(u,t)=>{
    if(turns){
      const l=-a-bend(-1,sign,t),r=a+bend(1,sign,t)
@@ -246,11 +308,11 @@ export function roof(g:Brush,b:Building,spec:Roof,lod:Level){
  for(const sign of [-1,1]){
    const f=panel(false,sign)
    strip(g,f,m,n,1,0,Math.hypot(h-ws,height)/(4.13*pitch),tile,pitch,relief,paljak?cut:0,lower,phase)
-   fascia(g,f,false,sign,m,a*2,thick,e+.42,lod,!!natural,paired,pitch,sweep,matbae,phase)
+   fascia(g,f,false,sign,m,a*2,thick,e+.42,lod,!!natural,paired,pitch,b,sweep,matbae,phase)
    if(!matbae){
      const q=panel(true,sign)
      strip(g,q,m,lower,cut,1,Math.hypot(h,height)/(4.13*pitch),tile,pitch,relief)
-     fascia(g,q,true,sign,m,h*2,thick,e+.42,lod,!!natural,paired,pitch,sweep)
+     fascia(g,q,true,sign,m,h*2,thick,e+.42,lod,!!natural,paired,pitch,b,sweep)
    }
    for(const s of [-1,1]){
      if(turns?.[s===-1?0:1]&&sign===-1&&b.orientation%180===0){
@@ -258,27 +320,40 @@ export function roof(g:Brush,b:Building,spec:Roof,lod:Level){
        if(lod>0)g.beam(offset(f(s,0),-.089),offset(f(s,.37),-.506),.172,.193,p.deep)
      }
      if(!matbae){
-       const steps=lod===0?2:lod===1?4:9
-       for(let i=0;i<steps;i++){
-         const x=f(s,i*cut/steps),y1=f(s,(i+1)*cut/steps)
-         crest(g,x,y1,ridgeSize*(i===0?1.23:1),lod,hipColor)
-       }
-       if(lod===2&&(hero||b.rank===3||b.survey?.figurines)&&!natural&&b.name!=='집옥재'){
-         const count=b.survey?.figurines??(b.form==='stacked'||b.form==='arch'?7:5)
-         procession(g,f,s,cut,count,ridgeSize)
+       if(lod&&count)procession(g,b,f,s,sign,cut,count,ridgeSize,lod)
+       else{
+         const steps=lod===0?2:lod===1?4:9
+         for(let i=0;i<steps;i++){
+           const x=f(s,i*cut/steps),y1=f(s,(i+1)*cut/steps)
+           crest(g,x,y1,ridgeSize*(i===0?1.23:1),lod,hipColor)
+         }
        }
        if(lod>0){
-         const a=f(s,0),end:V3=[a[0]+s*.215*scale,a[1]+.121*scale,a[2]+sign*.215*scale]
-         g.beam(offset(a,-.053),end,ridgeSize*1.16,ridgeSize*1.06,major?0x83817a:p.cap,'wood')
-         if(lod===2&&major&&!natural)g.part('dragon',end[0]-.092*s,end[1]-.179*scale,end[2]-.092*sign,.284*scale,.318*scale,.442*scale,0x88877d,Tex.White,1,1,Math.atan2(s,sign))
-         g.beam(offset(a,-thick*1.11),[a[0]-s*(e+.2+sweep),y-thick*1.76,a[2]-sign*(e+.2+sweep)],thick*1.36,thick*1.54,natural?p.darkwood:p.deep)
+         const a=f(s,0)
+         if(count||dragonEnds)tosu(g,b,a,s,sign,thick,scale,lod===2)
+         else{
+            const end:V3=[a[0]+s*.094*scale,a[1]+.091*scale,a[2]+sign*.094*scale]
+            g.beam(offset(a,-.053),end,ridgeSize*1.16,ridgeSize*1.06,major?0x83817a:p.cap,'wood')
+         }
+         const head=count||dragonEnds
+         const start=offset(a,-thick*(head?1.43:1.11))
+         g.beam(start,[a[0]-s*(e+.2+sweep),y-thick*1.76,a[2]-sign*(e+.2+sweep)],
+            head?.196:thick*1.36,head?.242:thick*1.54,natural?p.darkwood:p.deep)
        }
      }
      if((matbae||paljak)&&!skirt&&!joint(s)){
+        if(lod&&paljak&&(count||dragonEnds)){
+           const [x,y,z]=f(s,cut)
+           const thick=count?clamp(1.97*ridgeSize,.347,.551):ridgeSize*1.39
+           const base=y+thick+(count?.129:0)
+           const pz=z-sign*.221
+           if(count)g.pin(x,y+thick*.5,pz,.287,thick+.26,.521,hipColor,Tex.Granite)
+           yongdu(g,b,[x,base-.021,pz],sign>0?0:Math.PI,.579,'slope',lod===2)
+        }
         const steps=lod===0?1:lod===1?3:6
         if(lod>0)for(let i=0;i<steps;i++){
           const q=f(s,mix(cut,1,i/steps)),r=f(s,mix(cut,1,(i+1)/steps))
-          crest(g,q,r,ridgeSize*.79,lod,major?0xa7a594:p.tile)
+          crest(g,q,r,ridgeSize*.95,lod,count?hipColor:major?0x807e75:p.tile,!!count)
           g.beam(offset(q,-thick*.8),offset(r,-thick*.8),thick*.97,thick*1.14,natural?p.cedar:p.red2)
         }
      }
@@ -307,15 +382,39 @@ export function roof(g:Brush,b:Building,spec:Roof,lod:Level){
      if(turns)return [mix(-w2-bend(-1,1,1),w2+bend(1,1,1),i/s),top,0]
      return [u*(w2+(joints?0:.07)),hAt(u,1)+up*.118*Math.pow(u,8),0]
    }
-   for(let i=0;i<s;i++)crest(g,point(i),point(i+1),ridgeSize*1.31,lod,hipColor)
+   // The end of the lime ridge fits inside the mortise. Extending
+   // a uniform strip to the gable would bury the relief on both faces.
+   const full=b.id==='근정전'||b.id==='경회루'
+   const stop=count&&lod?s*.5*(full?.762:.393)/w2:0
+   const tip=(i:number)=>point(clamp(i,joint(-1)?0:stop,joint(1)?s:s-stop))
+   for(let i=0;i<s;i++){
+      const a=tip(i),c=tip(i+1)
+      if(b.form==='library'&&lod){
+         // Four courses of overlapping grey tile with a narrow roll.
+         for(let j=0;j<4;j++){
+            const y=.039+j*.071
+            const half=.169+.005*(j%2)
+            g.stamp('cube',[(a[0]+c[0])*.5,(a[1]+c[1])*.5+y,0],
+               [c[0]-a[0],c[1]-a[1],0],[0,.067,0],[0,0,half*2],j%2?0x525456:0x666768,Tex.Granite)
+         }
+         g.beam(offset(a,.293),offset(c,.293),.186,.151,0x636468,'wood')
+      }else if(Math.abs(c[0]-a[0])>.003)crest(g,a,c,ridgeSize*(count?full?1.209:1.019:1.31),lod,hipColor,!!count)
+   }
    if(lod>0&&b.form!=='library')for(const side of [-1,1]){
      if(joint(side))continue
      const q=point(side===1?s:0)
-     const x=q[0],z=q[2],ht=major?.83*scale:.39*scale
-     g.beam([x-side*.25*scale,q[1]+.14,z],[x+side*.19*scale,q[1]+ht,z],ridgeSize*1.6,ridgeSize*1.75,major?p.cap:0x777771)
-     if(major&&lod===2){
-       g.part('dragon',x+side*.082*scale,q[1]+ht*.47,z,.53*scale,.61*scale,.682*scale,0x555a5d,Tex.White,1,1,side*Math.PI/2)
+     const x=q[0],z=q[2],ht=.39*scale
+     if(shore){
+        yongdu(g,b,[x-side*.077,q[1]+ridgeSize*1.911,z],side*Math.PI/2,.317,'top',lod===2)
+        continue
      }
+     if(dragonEnds){
+        yongdu(g,b,[x-side*.154,q[1]+ridgeSize*2.016,z],side*Math.PI/2,.486,'top',lod===2)
+        continue
+     }
+     if(count)chwidu(g,b,q,side,ridgeSize,lod===2)
+     else g.beam([x-side*.25*scale,q[1]+.109,z],[x+side*.182*scale,q[1]+ht,z],
+        ridgeSize*1.267,ridgeSize*1.314,major?p.cap:0x777771)
    }
  }
  if(lod>0)g.floor(0,y-thick*.315,0,matbae?2*a:w+.242,d+.242,natural?0x70432c:0x2b453d,Tex.Wood,w*.35,d*.38)
@@ -340,17 +439,20 @@ export function radialRoof(g:Brush,b:Building,y:number,apex:number,r:number,n:nu
    const width=2*r*Math.sin(Math.PI/n),count=Math.max(3,Math.round(width/tilePitch(b)))
    const pitch=width/count,offsetU=width*.5
    strip(g,f,steps,steps,1,[-sz,cx],Math.hypot(r,apex-y)/(pitch*4.13),0x59646c,pitch,lod===2&&b.tier==='A',0,0,offsetU)
-   if(lod===2&&b.tier==='A'){
+   const withEnds=lod===2&&b.id!=='육우정'
+   if(withEnds){
       for(let i=0;i<count;i++){
          const q=(i+.5)/count*steps,j=Math.floor(q)
          const a=f(j*2/steps-1,0),d=f((j+1)*2/steps-1,0),base=mix3(a,d,q-j)
          const tilt=clamp((f(q*2/steps-1,.063)[1]-base[1])*.284/(r*.063),-.05,.21)
-         g.stamp('antefix',base,[sz*pitch,(a[1]-d[1])*steps/count,-cx*pitch],[0,pitch,0],[cx*.285,-tilt,sz*.285],0xffffff)
+         eaveTiles(g,base,[sz*pitch,(a[1]-d[1])*steps/count,-cx*pitch],pitch,[cx*pitch,-tilt*pitch/.285,sz*pitch],tilePattern(b),i===0)
       }
    }
    for(let j=0;j<steps;j++){
      const a=f(j*2/steps-1,0),c=f((j+1)*2/steps-1,0)
-     g.quad(offset(a,-.17),offset(c,-.17),c,a,0xd7d6cf,Tex.TileEnd,count/(2*steps),1,1,1,j*count/(2*steps))
+     const brow=withEnds?-.167*pitch:0
+     if(withEnds)g.quad(offset(a,brow),offset(c,brow),c,a,0x313437)
+     g.quad(offset(a,-.17),offset(c,-.17),offset(c,brow),offset(a,brow),withEnds?0x56332a:0xd7d6cf,withEnds?Tex.Wood:Tex.TileEnd,count/(2*steps),1,1,1,j*count/(2*steps))
      if(lod&&rafters){
        const pa=j*2/steps-1,pb=(j+1)*2/steps-1
        const start=(p:number,q:V3)=>offset(q,-.252+(rafters.up-spring)*camber(p))
@@ -380,6 +482,7 @@ export function radialRoof(g:Brush,b:Building,y:number,apex:number,r:number,n:nu
          else g.beam(a,end,d,d,0x358064,'wood')
       }
       const q=f(1,0),dx=Math.cos(p1),dz=Math.sin(p1)
+      mangwa(g,q[0]+dx*.058,q[1]-.033,q[2]+dz*.058,Math.PI/2-p1,lod===2)
       const end:V3=[dx*2.791,y-.469,dz*2.791]
       g.beam(offset(q,-.38),end,.221,.255,0xd0fff1,'cube',Tex.Meoricho)
       g.beam(offset(q,-.267),[dx*3.424,y-.172,dz*3.424],.185,.286,0x367c5a)
@@ -395,6 +498,6 @@ export function radialRoof(g:Brush,b:Building,y:number,apex:number,r:number,n:nu
    }else g.tri([0,y-.77,0],offset(f(-1,0),-.17),offset(f(1,0),-.17),p.green,Tex.Beam,2,2)
  }
  if(lod>0&&!b.survey?.finialBase){
-  g.lathe(0,apex,0,[[.36,0],[.24,.18],[.26,.25],[.1,.39],[.16,.5],[.03,.88]],12,0x434644)
+  g.part(lod===2?towerPot.near:towerPot.far,0,apex-.154,0,.817,.918,.817,0xffffff)
  }
 }

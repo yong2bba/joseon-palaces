@@ -1,3 +1,4 @@
+import {guardianSeat} from './carvings/stone-bands'
 import {smoothstep,tau,type V2,type V3} from '../plan'
 import {Brush} from './brush'
 import {paint as p,Tex,tint} from './paint'
@@ -171,38 +172,13 @@ function* haetae(near:boolean){
  }:undefined,near)
  return {stone,curls}
 }
-function pedestal(g:Brush,lod:boolean){
- // Laid blocks, chamfered cap and the much narrower floral neck of the plinth.
- const profile=[
-   [2.24,3.21,0],[2.24,3.21,.167],[2.12,3.08,.233],
-   [1.746,2.742,.238],[1.746,2.742,1.084],[1.858,2.866,1.098],
-   [1.892,2.897,1.216],[1.71,2.706,1.466],[1.594,2.591,1.487],
-   [1.594,2.591,1.836],[1.77,2.766,1.861],[1.979,2.966,1.957],
-   [2.015,3.021,2.121],[1.921,2.932,slab]]
- const block=(q:number[])=>{
-   const [w,d,y]=q,a=w/2,b=d/2,c=.041
-   return [[-a+c,y,b],[a-c,y,b],[a,y,b-c],[a,y,-b+c],[a-c,y,-b],[-a+c,y,-b],[-a,y,-b+c],[-a,y,b-c]] as V3[]
- }
- let bottom=block(profile[0])
- for(let j=1;j<profile.length;j++){
-    const top=block(profile[j]),stone=j===4,orn=j===9
-    for(let i=0;i<8;i++){
-       const k=(i+1)%8,l=i%2!==0?.061:profile[j][i%4?1:0]
-       g.quad(bottom[i],bottom[k],top[k],top[i],orn?0xc4b39a:sand,stone?Tex.Blocks:orn?Tex.Carving:Tex.Granite,
-           l/(stone?2.36:orn?.652:1.65),stone?.639:1,j===1?.713:orn?.84:.927,j===8?.63:1)
-    }
-    bottom=top
- }
- for(let i=0;i<8;i++)g.tri([0,slab,0],bottom[i],bottom[(i+1)%8],sand,Tex.Granite)
- if(lod)for(const y of [1.483,1.536,1.788,1.832])g.pin(0,y,0,1.663,.049,2.645,p.slab,Tex.Granite)
-}
 export function guardian(g:Brush,detail:boolean){
  finish(carveGuardian(g,detail))
 }
 export function* carveGuardian(g:Brush,detail:boolean){
  const {stone,curls}=yield* haetae(detail)
  yield
- pedestal(g,detail)
+ guardianSeat(g,detail,slab,sand)
  stampStone(g,stone,1,sand,slab)
  if(!detail)return
  g.set(0,slab,0)

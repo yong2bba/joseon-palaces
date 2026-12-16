@@ -63,14 +63,14 @@
       "method": "WEBGL_lose_context",
       "success": true,
       "brightness": [
-        120.6,
-        120.6
+        122.5,
+        122.5
       ],
       "contrast": [
-        45.1,
-        45.1
+        45.7,
+        45.7
       ],
-      "mae": 1.13,
+      "mae": 1.09,
       "shape": {
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
         "debug": false,

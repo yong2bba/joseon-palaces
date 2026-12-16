@@ -11,7 +11,7 @@ try{
  const {Estate}=await server.ssrLoadModule('/src/navigation.ts')
  const {clear}=await server.ssrLoadModule('/src/routes.ts')
  const {buildings,at,span}=await server.ssrLoadModule('/src/plan.ts')
- const {rails,arches,bridge,interiorStairs,towerStair,banquetStairs,banquetIsland,jetty,banquetRect,raisedSpan,platforms,guardians,cheonrok,burners,waterPots,rankStones,libraryStair,stepsById,wells,waterShapes,isles}=await server.ssrLoadModule('/src/sections.ts')
+ const {gateYards,rails,arches,bridge,interiorStairs,towerStair,banquetStairs,banquetIsland,jetty,banquetRect,raisedSpan,platforms,guardians,cheonrok,burners,waterPots,rankStones,libraryStair,stepsById,wells,waterShapes,isles}=await server.ssrLoadModule('/src/sections.ts')
  const {visits}=await server.ssrLoadModule('/src/stops.ts')
  const estate=new Estate()
  const radius=.319,step=.35,ox=-341,oz=-889,cols=1970,rows=2860,size=cols*rows
@@ -155,7 +155,10 @@ try{
    const b=buildings.find(k=>k.id===id),xs=span(b.grid[0])
    for(let i=1;i<xs.length;i++){
      const u=(xs[i]+xs[i-1])*.5
-     verify(id+' '+i,at(b,u,8.61),at(b,u,-8.61),b.platform+(i===2?.044:0),i===2?.004:.121)
+     const {north,z}=gateYards.find(g=>g.id===id)
+     const lip=b.platform-estate.walkY(b.center[0]+u,z-.001)
+     assert(lip>.125&&lip<.244,id+' 안마당 문턱 '+lip)
+     verify(id+' '+i,at(b,u,8.61),at(b,u,north-b.center[1]-.52),b.platform+(i===2?.044:0),i===2?.004:.121)
    }
  }
  for(const u of [-3,0,3])verify('집옥재 '+u,[libraryStair.x+u,libraryStair.z+4],[libraryStair.x+u,libraryStair.z-2.5],libraryStair.top)
@@ -246,9 +249,14 @@ try{
  const crest=banquet.platform+banquetRect.lift
  const [gx,gz]=banquet.center
  const z=middle.center[1]
+ for(const [id,bridge] of [['이견문','북석교'],['함홍문','중석교'],['자시문','남석교']]){
+   const gate=buildings.find(b=>b.id===id),span=bridges.find(b=>b.id===bridge)
+   assert.equal(gate.center[1],span.center[1])
+   verify(id+'에서 '+bridge,[-59.2,gate.center[1]],[-77.11,gate.center[1]],bridge==='중석교'?banquet.platform:.31+(raisedSpan(span)?.052:0))
+ }
  verify('경회루 동서',[-63.1,z],[jetty.r-.213,z],crest)
  verify('경회루 남북',[gx,banquetIsland.b-1],[gx,banquetIsland.t+1],crest)
- for(const d of [-1,1])verify('남석교 '+d,[-63.1,-400.188+d*1.84],[-77.63,-400.188+d*1.84],.31)
+ for(const d of [-1,1])verify('남석교 '+d,[-64.165,-400.188+d*1.84],[-77.63,-400.188+d*1.84],.31)
  for(const {x,near,far} of banquetStairs)assert.equal(estate.blockedBy(gx+x,gz+(near+far)/2),'경회루 누상계단')
  const sideFlights=[]
  for(const b of buildings.filter(b=>b.form==='arch')){

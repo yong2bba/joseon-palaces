@@ -1,3 +1,6 @@
+import {clamp,mix,rad,tau,smoothstep} from './measure'
+export {clamp,mix,rad,tau,smoothstep} from './measure'
+import {readRecords} from './records'
 import records from '../data/buildings.json?raw'
 import estate from '../data/grounds.json?raw'
 export type V2 = [number,number]
@@ -23,7 +26,7 @@ export interface Building {
   height:number
   platform:number
   columnHeight:number
-  survey?:{roofJoints?:[string|null,string|null];roofTurns?:[string|null,string|null];rooms?:string;alcove?:{name:string;hanja:string;bay:number};cookhouse?:string;sharedRoof?:string;roofAcross?:string;spire?:number;roofExtension?:string;upper?:V2;porch?:V2;eave?:number;upperBase?:number;upperCrown?:number;upperEave?:number;overhang?:number;
+  survey?:{roofSize?:V2;roofJoints?:[string|null,string|null];roofTurns?:[string|null,string|null];rooms?:string;alcove?:{name:string;hanja:string;bay:number};cookhouse?:string;sharedRoof?:string;roofAcross?:string;spire?:number;roofExtension?:string;upper?:V2;porch?:V2;eave?:number;upperBase?:number;upperCrown?:number;upperEave?:number;overhang?:number;
     // Intercolumnar bracket clusters per bay, along the front and then the ends.
     verses?:[number,string,number,number][];stairGoing?:number[];eastName?:[string,string]
     pierSpan?:number;panels?:number
@@ -42,7 +45,7 @@ export interface Building {
   source?:{cad:V2;sheetSize:V2;notes:string;height:string;column:string;gunggwolji?:number}
 }
 export type Ground = {kind:string;points:V2[];balustrade?:{posts:number;postHeight:number;foot:number;socket:V2;animal:number};name?:string;width?:number;radius?:number;level?:number;height?:number;shape?:string;style?:string;rim?:number;bucket?:boolean;midRatio?:number;tiers?:number;lanes?:number;facing?:number;count?:number}
-export const buildings:Building[]=JSON.parse(records)
+export const buildings:Building[]=readRecords(records)
 export const {ring,grounds}:{ring:V2[];grounds:Ground[]}=JSON.parse(estate)
 export const byId=new Map(buildings.map(b=>[b.id,b]))
 export function known(id:string) {
@@ -50,10 +53,6 @@ export function known(id:string) {
   if(!b)throw new Error('도면에 없는 건물 '+id)
   return b
 }
-export const rad=Math.PI/180, tau=Math.PI*2
-export function clamp(x:number,a=0,b=1){return Math.min(Math.max(x,a),b)}
-export function smoothstep(a:number,b:number,x:number){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
-export function mix(a:number,b:number,t:number){return a+(b-a)*t}
 export function turn(a:number){return Math.atan2(Math.sin(a),Math.cos(a))}
 export function len(a:V2,b:V2){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 export function hash(text:string){let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return h>>>0}

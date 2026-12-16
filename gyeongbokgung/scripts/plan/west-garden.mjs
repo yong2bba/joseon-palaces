@@ -8,7 +8,7 @@ opening(295,367,296,386,4,10,'보강문|保康門','원도 동세답방 남행�
 wall('372,195 367,96')
 H('숙문당|肅聞堂',156.5,228.5,174.7,237,3,1.5,{angle:1,roof:'matbae',height:5.83})
 H('태원전|泰元殿',194.6,262.4,228.8,288.6,5,4,{angle:4.28,height:9.86,platform:.964,rank:3,
-  survey:{daechong:[1,3],porch:[1.753,1.694],postWidth:.378,eave:5.697,overhang:2.447,figurines:0},
+  survey:{daechong:[1,3],porch:[1.753,1.694],postWidth:.378,eave:5.697,overhang:2.447,figurines:5},
   note:'궁궐지 224쪽 어간 12자. 한국민족문화대백과사전 12.5자와 차이. 가운데 세 칸 대청, 복도와 가운데 계단으로 연결. 궁능유적본부 5802~5803 입면'})
 axial('영사재|永思齋','hall',228,259,267,256,12,7,2,{roof:'matbae',height:6.11,platform:.964,rank:1,survey:{daechong:[2,3],porch:[.971,.744],postWidth:.297,eave:4.226},note:'궁능유적본부 5805. 태원전 동북 모서리에서 만나는 기단 높이에 맞춤. 뒤 협문과 기단 사이 통로를 고려해 양통 방향 여유 0.744m 추정'})
 // 영사재 부엌 아래 庫 두 칸, 門, 남쪽으로 6칸을 내려가다 만나는 복도.
@@ -176,7 +176,10 @@ P('파수각|把守閣',193,1091,199.3,1102,2,1,{roof:'matbae',height:4.36})
 areaOf('경회루')
 P('경회루|慶會樓',479,980.3,547,1038.5,7,5,{...hero,form:'banquet',stories:2,...survey.경회루})
 plot('pond','319,887 570,887 568,1124 317,1130',{name:'경회지'})
-plane('island',469,948,557.5,1069.5,{name:'경회루 섬',shape:'stone'})
+// 실측 112와 원도에서 섬 동난간과 서수의 법수가 한 선을 이룬다.
+// 세 다리의 서단을 덮던 2.375m 중첩을 빼고 돌판 받침만 걸친다.
+plane('island',469,948,552.5,1069.5,{name:'경회루 섬',shape:'stone',
+   source:'북궐도형·실측 002·112. 세 다리의 서쪽 법수와 섬 동쪽 난간이 같은 선에 놓이도록 석교 서단에서 겹침 0.38m'})
 plane('island',389.5,978,408.5,1008,{name:'북섬',shape:'earth'})
 plane('island',389,1019,408,1046.5,{name:'남섬',shape:'earth'})
 // CAD의 세 석교는 폭이 다르다. 상판이 동쪽 호안 위까지 걸치도록 했다.
@@ -201,8 +204,24 @@ wall('455,875 570,873')
 G('민유문|民猶門',582,1124,589,1130,1,1,{vertical:false})
 wall('305,1137 579,1134 579,1127 582,1127')
 wall('588,1127 593,1127 593,1124 600,1124')
-wall('591,905 591,963')
-
-
-G(null,587,1048,594,1057,1,1,{angle:90,tag:'남석교문',roof:'ujingak'})
-wall('589,1025 589,1036');wall('589,1043 589,1048');wall('589,1057 589,1123 600,1123')
+// This is the wall between the embankment and the western range of
+// Hamwonjeon, not the outside face of that range (about 5 metres apart).
+// The southern opening is marked 門 in a square, the other two are returns.
+const shoreWall={form:'lakeWall',height:2.416,thick:.604,note:'원도와 CAD 연지 동쪽 사잇담. 담 높이와 전돌 띠는 복원 사진 비례 추정'}
+let end=875
+for(const [title,y,w,d,post,height,eave] of [
+   ['이견문|利見門',967.7,2.182,1.433,2.159,4.099,[3.778,2.671]],
+   ['함홍문|含弘門',1007.7,2.227,1.461,2.205,4.145,[3.828,2.718]],
+   ['자시문|資始門',1052.5,2.79,2.264,2.478,4.466,[4.492,3.614]]
+]){
+   const x=578.4,half=w/.95,side=d/.95
+   wall('578.4,'+end+' 578.4,'+(y-half),shoreWall)
+   G(title,x-side,y-half,x+side,y+half,1,1,{form:'wicket',angle:90,roof:'paljak',existence:'restored',rank:2,
+      height,platform:.147,post,survey:{roofSize:eave,postWidth:.248,overhang:.51,eave:height-.754},
+      note:'원도·궁궐지 228쪽 석교 앞 사잇담, 2010년 문화재청 궁궐의 현판과 주련 8-h. 자시문 사각문, 함홍문·이견문 일각문. 폭·높이·현판 글씨는 사진과 도형 비례로 추정'})
+   end=y+half
+}
+wall('578.4,'+end+' 578.4,1127',shoreWall)
+wall('578.4,1048 583.6,1048 589,1044 589,1043',{note:'자시문 북편부터 서행각 남단으로 이어진 짧은 사잇담'})
+opening(589,1044,589,1123,26,32,null,'원도 자시문 동편의 출입구 꺾임')
+wall('589,1123 600,1123')

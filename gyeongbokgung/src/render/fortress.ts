@@ -1,4 +1,8 @@
+import {brickPortal} from './carvings/brick-arch'
+import {parapetBeast} from './carvings/haechi'
+import {waterSpout} from './carvings/spout'
 import {at,rad,type Building,type V3} from '../plan'
+import {lintelRelief,rampart} from './carvings/arch'
 import {interiorStairs} from '../sections'
 import type {Brush} from './brush'
 import {paint as p,Tex,tint} from './paint'
@@ -9,10 +13,11 @@ const {PI,sin,cos}=Math
 
 // The little arched side doors are perpendicular to the vaulted gate below.
 function sideDoor(g:Brush,b:Building,q:Stairs,lod:Level){
- const grand=b.id==='광화문',r=grand?.638:.533,h=grand?1.453:1.337,top=h+r+.442
+ const grand=b.id==='광화문',r=grand?.638:.533,h=grand?1.453:1.337,top=grand?h+.945:h+r+.442
  const w=grand?2.34:2.091
  const [x,z]=at(b,q.s*(q.start-.09),q.z0)
  g.set(x,b.platform,z,b.orientation*rad+q.s*PI/2)
+ if(b.id==='영추문'||b.id==='신무문')return brickPortal(g,b.id,q.s,lod)
  if(!lod)return g.box(0,top/2,0,w,top,.71,p.stone,Tex.Blocks)
  for(const s of [-1,1]){
    g.box(s*(w/2+r)*.5,top/2,0,w/2-r,top,.68,0xdccfbc,Tex.Blocks,.21,1.14)
@@ -26,10 +31,12 @@ function sideDoor(g:Brush,b:Building,q:Stairs,lod:Level){
    for(const s of [-1,1]){
       const A=arc(i,s*.34),B=arc(i+1,s*.34)
       g.quad(A,B,[B[0],top,B[2]],[A[0],top,A[2]],p.stone,Tex.Granite)
+      if(grand&&s===1)continue
       const k=s*.352
       g.quad(arc(i+.014,k),arc(i+.986,k),arc(i+.986,k,.21),arc(i+.014,k,.21),c,Tex.Granite)
    }
  }
+ if(grand||b.name==='건춘문')lintelRelief(g,grand,h,lod===2)
  g.pin(0,(top-.053)/2,0,2*r+.013,top-.053,.179,0xebdbd0,Tex.Door,1,1)
  g.pin(0,top+.048,0,w+.158,.128,.787,p.slab,Tex.Granite)
  if(lod===2){
@@ -88,7 +95,8 @@ export function gateCrown(g:Brush,b:Building,lod:Level){
  const w=b.width,d=b.depth,h=b.platform,wide=b.name==='광화문'
  const parapet=(x:number,z:number,w:number)=>{
    if(w<.02)return
-   g.box(x,h+.447,z,w,.863,.378,wide?0xffffff:0xb9ac98,lod?wide?Tex.Parapet:Tex.Brick:Tex.Course,wide?Math.round(w/2.291):w/1.447,wide?1:.758,.95,1,3)
+   g.box(x,h+.447,z,w,.863,.378,wide?0x8b8a8a:0xb9ac98,lod?Tex.Brick:Tex.Course,w/1.447,.758,.95,1,3)
+   if(wide&&x===0&&lod)rampart(g,z,h,w,lod===2)
    g.pin(x,h+.893,z,w+.011,.099,.465,0xbcb6a2,Tex.Granite)
  }
  parapet(0,d*.5-.148,w-.124)
@@ -112,14 +120,24 @@ export function gateCrown(g:Brush,b:Building,lod:Level){
         g.pin(s*(start-.17),h+.888,v,.458,.105,span+.079,0xbcb6a2)
       }
     }
+    if(q.shoulder){
+       const {x,z,w,d,top}=q.shoulder
+       g.box(x,(top-.169)/2,z,w,top-.169,d,0xe3d6bf,Tex.Blocks,w/3.7,(top-.169)/2.65,.732,1,3)
+       g.pin(x,top-.093,z,w+.073,.186,d+.111,p.stone,Tex.Granite)
+       if(lod)g.part(lod===2?parapetBeast.near:parapetBeast.far,x,top,z+d*.5-.733,s*1.145,.989,1.604,0xd4bf9c)
+    }
     flight(g,b,q,lod)
     sideDoor(g,b,q,lod)
     g.origin(b)
  }
- if(lod)for(const dir of [-1,1])for(const s of [-1,1])for(const j of wide?[3.906,12.07]:[w*.296]){
-    const x=s*j
-    g.pin(x,h-.29,dir*(d/2+.229),.41,.328,.743,p.stone,Tex.Granite)
-    g.ball(x,h-.292,dir*(d/2+.51),.414,.329,.321,p.slab,Tex.Granite)
-    if(lod===2)g.pin(x,h-.269,dir*(d/2+.654),.127,.086,.049,p.shadeStone)
+ if(!lod)return
+ const east=b.name==='건춘문',north=b.name==='신무문'
+ for(const dir of [-1,1])for(const s of [-1,1]){
+    const angle=dir>0?0:PI,z=dir*d/2
+    if(wide)for(const j of [3.01,6.584,11.847]){
+       waterSpout(g,dir>0?'head':'folded',s*j,h-.67,z,.466,.467,.577,angle,lod===2)
+    }else{
+       waterSpout(g,east?'open':'flower',s*(north?4.577:4.76),h-.755,z,.485,.45,.652,angle,lod===2)
+    }
  }
 }

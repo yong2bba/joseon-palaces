@@ -1,0 +1,807 @@
+{
+  "method": "두 시험 빌드를 같은 순서와 카메라로 촬영했다. frames는 지정 시점, touch는 선비와 조작부를 포함한 Chromium 터치 모사다. 원본 PNG의 알파를 제외한 RGB SHA-256, 다른 화소 수와 채널당 평균 절대차, 한 화소의 채널별 절대차 합의 최댓값이다. 파일은 로컬 artifacts/carvings/fix3에 둔다.",
+  "before": {
+    "entrySha256": "fba4ab09848a7e8728631414b4077763a2d48a0f7b8eb0e54cd319fea3256fa9",
+    "htmlSha256": "ce5d1bf2437223e2b492c6d813b9180313c47fde40ffd774cf9a73d8bc2956d2"
+  },
+  "after": {
+    "entrySha256": "efb57929aa9693ff3a2e6006827126938dd1946786002eabf8a321c127a9f3b1",
+    "htmlSha256": "38efca73948373a100fa0abf270fcf96226f151d77265bc15cea96f29fe1a183"
+  },
+  "device": {
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1120,
+    "height": 875,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+  },
+  "frames": [
+    {
+      "number": 379,
+      "key": "tile-kyo",
+      "label": "379 · 교태전 봉황문 수막새와 용문 암막새 · 근접 0.71m",
+      "file": "tile-kyo-close.png",
+      "sheet": "tile-kyo-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        0.987,
+        5.961,
+        -438.48
+      ],
+      "aim": [
+        1.012,
+        5.577,
+        -439.076
+      ],
+      "fov": 34,
+      "beforeRGB": "0e2fe493f495f6dd7c31c5a95bad83612b2da1c8f7f63d01ac63a94315442acb",
+      "afterRGB": "bd85a41553bfae0c1cc1b79b12d4c7b01a7563f495aededa125e7d4fcf6addfa",
+      "changedPixels": 465052,
+      "meanAbsRGB": 0.947991,
+      "maxSumRGB": 75
+    },
+    {
+      "number": 379,
+      "key": "tile-kyo",
+      "label": "379 · 교태전 봉황문 수막새와 용문 암막새 · 보행 거리 7.79m",
+      "file": "tile-kyo-walk.png",
+      "sheet": "tile-kyo-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        0.919,
+        1.614,
+        -432.353
+      ],
+      "aim": [
+        1.02,
+        5.603,
+        -439.04
+      ],
+      "fov": 13,
+      "beforeRGB": "2896f843f71f26134b5b1e893bffe31b7377659a06421a06b54190717d6fdadb",
+      "afterRGB": "35abb8cab1a78b2c45c6b553f6f518f5b6c44b11aa01482e7945a058f32a7379",
+      "changedPixels": 60958,
+      "meanAbsRGB": 0.106506,
+      "maxSumRGB": 76
+    },
+    {
+      "number": 379,
+      "key": "tile-kyo",
+      "label": "379 · 교태전 봉황문 수막새와 용문 암막새 · 같은 자리 54° 7.79m",
+      "file": "tile-kyo-context.png",
+      "sheet": "tile-kyo-context-before-after.jpg",
+      "mode": "context",
+      "p": [
+        0.919,
+        1.614,
+        -432.353
+      ],
+      "aim": [
+        1.02,
+        5.603,
+        -439.04
+      ],
+      "fov": 54,
+      "beforeRGB": "c9d051b04277d37b7315f576c389ccdac5023ac6801ca9de5f4c72af9c495623",
+      "afterRGB": "c549fb9121cc3f72fa338ef09c3f34cd5fef19d760e827ebf31272bb18f1ad9b",
+      "changedPixels": 14327,
+      "meanAbsRGB": 0.02278,
+      "maxSumRGB": 69
+    },
+    {
+      "number": 380,
+      "key": "tile-kyo-face",
+      "label": "380 · 교태전 비늘과 화염보주 · 근접 0.39m",
+      "file": "tile-kyo-face-close.png",
+      "sheet": "tile-kyo-face-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        0.867,
+        5.663,
+        -438.644
+      ],
+      "aim": [
+        0.882,
+        5.529,
+        -439.012
+      ],
+      "fov": 38,
+      "beforeRGB": "41351aebe4b1d239656a0738869a18106e77888e96628125b4b5a2dd520ada78",
+      "afterRGB": "6a8c23024033dc78796b26aa81069298e0cfd9989371ec2cd5bd84261a23aa34",
+      "changedPixels": 474096,
+      "meanAbsRGB": 0.903913,
+      "maxSumRGB": 141
+    },
+    {
+      "number": 380,
+      "key": "tile-kyo-face",
+      "label": "380 · 교태전 비늘과 화염보주 · 보행 거리 6.73m",
+      "file": "tile-kyo-face-walk.png",
+      "sheet": "tile-kyo-face-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        0.52,
+        1.594,
+        -433.622
+      ],
+      "aim": [
+        0.878,
+        5.56,
+        -439.042
+      ],
+      "fov": 5,
+      "beforeRGB": "31fd8c355ba25ad9dd3de39f3ee1d8cf408e7299102c26b66ddac435971eabcd",
+      "afterRGB": "34032eb8be4a3cdbf618df4c072eaa6a172268dafb21ca51dbce5df4dffa44c3",
+      "changedPixels": 158364,
+      "meanAbsRGB": 0.284686,
+      "maxSumRGB": 71
+    },
+    {
+      "number": 380,
+      "key": "tile-kyo-face",
+      "label": "380 · 교태전 비늘과 화염보주 · 같은 자리 54° 6.73m",
+      "file": "tile-kyo-face-context.png",
+      "sheet": "tile-kyo-face-context-before-after.jpg",
+      "mode": "context",
+      "p": [
+        0.52,
+        1.594,
+        -433.622
+      ],
+      "aim": [
+        0.878,
+        5.56,
+        -439.042
+      ],
+      "fov": 54,
+      "beforeRGB": "ad4c7275d8109ea7f1642988158158eafc927d6873e17b4b82a18628db9b21e6",
+      "afterRGB": "fff4abaae15d67313ae3610c861f0165a46c49c1385ab2553780b3f936e5422d",
+      "changedPixels": 14660,
+      "meanAbsRGB": 0.02275,
+      "maxSumRGB": 65
+    },
+    {
+      "number": 389,
+      "key": "tile-wall",
+      "label": "389 · 자경전 서벽 문자와 초화문 막새 · 근접 0.86m",
+      "file": "tile-wall-close.png",
+      "sheet": "tile-wall-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        67.933,
+        2.379,
+        -503.068
+      ],
+      "aim": [
+        67.081,
+        2.396,
+        -502.929
+      ],
+      "fov": 35,
+      "beforeRGB": "dfc922b3276258eb69bfa5f443e4308e50aebbbbb86de676086a4bf34c0783bf",
+      "afterRGB": "e489dd26d398c14f91363c931e39da9663f77459576b79bed9ce5f20ca87e770",
+      "changedPixels": 244045,
+      "meanAbsRGB": 0.578447,
+      "maxSumRGB": 82
+    },
+    {
+      "number": 389,
+      "key": "tile-wall",
+      "label": "389 · 자경전 서벽 문자와 초화문 막새 · 보행 거리 3.83m",
+      "file": "tile-wall-walk.png",
+      "sheet": "tile-wall-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        70.474,
+        1.596,
+        -504.129
+      ],
+      "aim": [
+        67.106,
+        2.392,
+        -502.479
+      ],
+      "fov": 17,
+      "beforeRGB": "b6bb797656cb294afdcd77410981e487e2e629f8d08498ecb5d67cea020904bb",
+      "afterRGB": "71b974fbec6ab47733fd1ce5dee46a08886b5a5cfaed6078ba57f2f0f3ed75f9",
+      "changedPixels": 104642,
+      "meanAbsRGB": 0.235467,
+      "maxSumRGB": 60
+    },
+    {
+      "number": 389,
+      "key": "tile-wall",
+      "label": "389 · 자경전 서벽 문자와 초화문 막새 · 같은 자리 54° 3.83m",
+      "file": "tile-wall-context.png",
+      "sheet": "tile-wall-context-before-after.jpg",
+      "mode": "context",
+      "p": [
+        70.474,
+        1.596,
+        -504.129
+      ],
+      "aim": [
+        67.106,
+        2.392,
+        -502.479
+      ],
+      "fov": 54,
+      "beforeRGB": "46677b2005e5387020333708a47c7d2f3a3a2a40562e6d5199c0484fef293969",
+      "afterRGB": "e8d5bd1acc8a0df1c6e92cba627dac16853238d727acea8f9427b0c552be292f",
+      "changedPixels": 30934,
+      "meanAbsRGB": 0.058372,
+      "maxSumRGB": 54
+    },
+    {
+      "number": 390,
+      "key": "tile-wall-crest",
+      "label": "390 · 자경전 십장생굴뚝 옆 담장 기와층 · 근접 1.38m",
+      "file": "tile-wall-crest-close.png",
+      "sheet": "tile-wall-crest-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        92.66,
+        3.077,
+        -509.01
+      ],
+      "aim": [
+        92.145,
+        2.627,
+        -510.207
+      ],
+      "fov": 37,
+      "beforeRGB": "345e42a31ea51718b950e15c167968da105b774e7e54710899e407727aee7488",
+      "afterRGB": "6538bdadabcde2990bc312feb45e32dda6c7b47c54e405be38cf556b73fa9ba2",
+      "changedPixels": 196272,
+      "meanAbsRGB": 0.477559,
+      "maxSumRGB": 79
+    },
+    {
+      "number": 390,
+      "key": "tile-wall-crest",
+      "label": "390 · 자경전 십장생굴뚝 옆 담장 기와층 · 보행 거리 4.22m",
+      "file": "tile-wall-crest-walk.png",
+      "sheet": "tile-wall-crest-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        92.322,
+        1.596,
+        -506.086
+      ],
+      "aim": [
+        92.149,
+        2.613,
+        -510.174
+      ],
+      "fov": 21,
+      "beforeRGB": "a511f4ac0dabac785574b081bbf488487d54908a3e5db3f4d11403cad70592c8",
+      "afterRGB": "93a3436d5466db72b95b6cf41055986452dd51f6cc787236608de7229b876c4c",
+      "changedPixels": 83058,
+      "meanAbsRGB": 0.175018,
+      "maxSumRGB": 118
+    },
+    {
+      "number": 390,
+      "key": "tile-wall-crest",
+      "label": "390 · 자경전 십장생굴뚝 옆 담장 기와층 · 같은 자리 54° 4.22m",
+      "file": "tile-wall-crest-context.png",
+      "sheet": "tile-wall-crest-context-before-after.jpg",
+      "mode": "context",
+      "p": [
+        92.322,
+        1.596,
+        -506.086
+      ],
+      "aim": [
+        92.149,
+        2.613,
+        -510.174
+      ],
+      "fov": 54,
+      "beforeRGB": "36f27dc605722ca3e901c6993e5b5b0023a7e6be966942198858506759484fb8",
+      "afterRGB": "ba4b5c9b202d52f38ca977ee24210c627141635d03f1b2740bac593a1928d579",
+      "changedPixels": 29833,
+      "meanAbsRGB": 0.061366,
+      "maxSumRGB": 97
+    },
+    {
+      "number": 391,
+      "key": "tile-yard",
+      "label": "391 · 건청궁 서쪽 담 기왓골 · 근접 1.1m",
+      "file": "tile-yard-close.png",
+      "sheet": "tile-yard-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -16.512,
+        2.386,
+        -839.579
+      ],
+      "aim": [
+        -17.486,
+        2.035,
+        -839.219
+      ],
+      "fov": 37,
+      "beforeRGB": "6a2ac699be39a30e8d32172f0bd16b0f2c5f293b7425c21893321008afa22934",
+      "afterRGB": "b01ca0366e8bd32bf79c281364d65b3bdc1f726988711dadfeb3c9822fcc6519",
+      "changedPixels": 169782,
+      "meanAbsRGB": 0.547173,
+      "maxSumRGB": 30
+    },
+    {
+      "number": 391,
+      "key": "tile-yard",
+      "label": "391 · 건청궁 서쪽 담 기왓골 · 보행 거리 3.53m",
+      "file": "tile-yard-walk.png",
+      "sheet": "tile-yard-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -14.092,
+        1.613,
+        -840.139
+      ],
+      "aim": [
+        -17.518,
+        2.094,
+        -839.451
+      ],
+      "fov": 25,
+      "beforeRGB": "fc0cd4808066c390640b0355ccc19fe8aa38ef356702048eb14bdfc661c7d296",
+      "afterRGB": "23353eb634f48f11998ae9b2c4fe2c4f2e8b6555fe462d7bb81164c3caac9af2",
+      "changedPixels": 54679,
+      "meanAbsRGB": 0.176456,
+      "maxSumRGB": 37
+    },
+    {
+      "number": 391,
+      "key": "tile-yard",
+      "label": "391 · 건청궁 서쪽 담 기왓골 · 같은 자리 54° 3.53m",
+      "file": "tile-yard-context.png",
+      "sheet": "tile-yard-context-before-after.jpg",
+      "mode": "context",
+      "p": [
+        -14.092,
+        1.613,
+        -840.139
+      ],
+      "aim": [
+        -17.518,
+        2.094,
+        -839.451
+      ],
+      "fov": 54,
+      "beforeRGB": "31ac279c3c454b053bb704a42495d836cad52f356487ee8da68c500b8c35104f",
+      "afterRGB": "90bf138c6a25289ce3e2a102f373f5384c28eba4766b0e3504ae5560e8460b48",
+      "changedPixels": 25378,
+      "meanAbsRGB": 0.077523,
+      "maxSumRGB": 31
+    },
+    {
+      "number": 528,
+      "key": "jib-dragons",
+      "label": "528 · 집옥재 답도 쌍룡과 여의주 · 근접 0.99m",
+      "file": "jib-dragons-close.png",
+      "sheet": "jib-dragons-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -85.88,
+        2.461,
+        -833.541
+      ],
+      "aim": [
+        -85.88,
+        1.6528,
+        -834.108
+      ],
+      "fov": 44,
+      "beforeRGB": "6a1dc17a935f88bd16b6d05aa60cca57c339cbaeb5b2a8828b8b818ec3b929c4",
+      "afterRGB": "062524bd6de503abeedcc228052b10604ee1c92cf12f31f2b24e96cf1186fd12",
+      "changedPixels": 966605,
+      "meanAbsRGB": 24.272985,
+      "maxSumRGB": 440
+    },
+    {
+      "number": 528,
+      "key": "jib-dragons",
+      "label": "528 · 집옥재 답도 쌍룡과 여의주 · 보행 거리 1.37m",
+      "file": "jib-dragons-walk.png",
+      "sheet": "jib-dragons-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -85.88,
+        2.401,
+        -832.964
+      ],
+      "aim": [
+        -85.88,
+        1.6528,
+        -834.108
+      ],
+      "fov": 39,
+      "beforeRGB": "75e2aa011e94901cb8941d0fe5648be8f25a33ded0a51f0a766be14ecb63f4d8",
+      "afterRGB": "ae5e97ff471510e71f7eeeeafd291b38f9d824dbd5a24305faedacefef6d8793",
+      "changedPixels": 974993,
+      "meanAbsRGB": 24.257902,
+      "maxSumRGB": 456
+    },
+    {
+      "number": 529,
+      "key": "jib-dragons-stair",
+      "label": "529 · 집옥재 계단 두 단에 놓인 쌍룡판 · 근접 1.34m",
+      "file": "jib-dragons-stair-close.png",
+      "sheet": "jib-dragons-stair-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -85.482,
+        2.214,
+        -832.967
+      ],
+      "aim": [
+        -85.88,
+        1.577,
+        -834.074
+      ],
+      "fov": 42,
+      "beforeRGB": "503629f652cc6923d88173f1f8468db2db0c50add640374c3ddf467808f0fdfb",
+      "afterRGB": "818d8ef7f9913eabce11b8dd0d96581eaa3c3c0af12a21be4746797b0c5c4acb",
+      "changedPixels": 976290,
+      "meanAbsRGB": 24.376273,
+      "maxSumRGB": 466
+    },
+    {
+      "number": 529,
+      "key": "jib-dragons-stair",
+      "label": "529 · 집옥재 계단 두 단에 놓인 쌍룡판 · 보행 거리 2.65m",
+      "file": "jib-dragons-stair-walk.png",
+      "sheet": "jib-dragons-stair-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -85.731,
+        1.632,
+        -831.286
+      ],
+      "aim": [
+        -85.88,
+        1.508,
+        -833.925
+      ],
+      "fov": 38,
+      "beforeRGB": "21ae6653c1f514bac4505e4a9c5c50493a702c69d1c9c995edbb1bbdd9f259a5",
+      "afterRGB": "6ff2fc8481a884cf89e2faab50d4f204af3faf9bca628b7a5e231868b054a9d4",
+      "changedPixels": 729189,
+      "meanAbsRGB": 15.733455,
+      "maxSumRGB": 427
+    },
+    {
+      "number": 530,
+      "key": "jib-dragons-approach",
+      "label": "530 · 집옥재 소맷돌 사이 답도 위치 · 근접 3.23m",
+      "file": "jib-dragons-approach-close.png",
+      "sheet": "jib-dragons-approach-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -84.567,
+        1.903,
+        -830.969
+      ],
+      "aim": [
+        -85.88,
+        1.488,
+        -833.89
+      ],
+      "fov": 40,
+      "beforeRGB": "6571dcc6c217237d4bb08809b52465157952c64fc1019039046b170feaf4d6a6",
+      "afterRGB": "a02831b5c6a8dbab991d956df5f6367ee46f8645b68d25a05a11cf04512dfdc0",
+      "changedPixels": 694672,
+      "meanAbsRGB": 15.097128,
+      "maxSumRGB": 398
+    },
+    {
+      "number": 530,
+      "key": "jib-dragons-approach",
+      "label": "530 · 집옥재 소맷돌 사이 답도 위치 · 보행 거리 6.57m",
+      "file": "jib-dragons-approach-walk.png",
+      "sheet": "jib-dragons-approach-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -84.31,
+        1.572,
+        -827.345
+      ],
+      "aim": [
+        -85.88,
+        1.354,
+        -833.717
+      ],
+      "fov": 41,
+      "beforeRGB": "36593227bbd3f66b3b4a27e082d21a93a6e2027725e667d43402f610785176b3",
+      "afterRGB": "634a7b4ac7866569d0017b245c7e7d5c675e2add43425678e8207246026ac9b7",
+      "changedPixels": 466572,
+      "meanAbsRGB": 8.639708,
+      "maxSumRGB": 347
+    },
+    {
+      "number": 531,
+      "key": "jib-lotus",
+      "label": "531 · 집옥재 월대 장대석의 양련과 복련 · 근접 1.23m",
+      "file": "jib-lotus-close.png",
+      "sheet": "jib-lotus-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -78.396,
+        1.287,
+        -833.786
+      ],
+      "aim": [
+        -78.519,
+        1.316,
+        -835.006
+      ],
+      "fov": 58,
+      "beforeRGB": "80b787c58d800cec8cb0c06f9f88a1b4ec98c4e79527250321ed8da47e7c0431",
+      "afterRGB": "290514131a40ca8580896d7922ac2f66987c6d5535694b6e3290ffef5bcc5e09",
+      "changedPixels": 979632,
+      "meanAbsRGB": 21.718057,
+      "maxSumRGB": 432
+    },
+    {
+      "number": 531,
+      "key": "jib-lotus",
+      "label": "531 · 집옥재 월대 장대석의 양련과 복련 · 보행 거리 2.26m",
+      "file": "jib-lotus-walk.png",
+      "sheet": "jib-lotus-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -78.729,
+        1.612,
+        -832.76
+      ],
+      "aim": [
+        -78.764,
+        1.36,
+        -835.004
+      ],
+      "fov": 47,
+      "beforeRGB": "86121208d8d43fdafa23244ad4d4da38156db3e94e8363a4bbec9d33d74c227c",
+      "afterRGB": "a02b68e03f37e40bb02f24174ebad5be72f5792f0db1bf49ed8d8d2c1a23d4bb",
+      "changedPixels": 856556,
+      "meanAbsRGB": 18.144113,
+      "maxSumRGB": 441
+    },
+    {
+      "number": 532,
+      "key": "jib-lotus-corner",
+      "label": "532 · 집옥재 월대 귀의 연꽃과 돌림띠 · 근접 1.2m",
+      "file": "jib-lotus-corner-close.png",
+      "sheet": "jib-lotus-corner-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -76.218,
+        1.278,
+        -834.193
+      ],
+      "aim": [
+        -77.099,
+        1.293,
+        -835.006
+      ],
+      "fov": 64,
+      "beforeRGB": "c7b82dabcbbbdd097f3b0eb73eaf5571feb615e364e26fdc625fffa34038cb21",
+      "afterRGB": "fa588cf42d099c22543598884983b3271e3731d2277f729c40a7b6e5ce70df90",
+      "changedPixels": 772655,
+      "meanAbsRGB": 14.15923,
+      "maxSumRGB": 517
+    },
+    {
+      "number": 532,
+      "key": "jib-lotus-corner",
+      "label": "532 · 집옥재 월대 귀의 연꽃과 돌림띠 · 보행 거리 2.27m",
+      "file": "jib-lotus-corner-walk.png",
+      "sheet": "jib-lotus-corner-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -75.689,
+        1.595,
+        -833.654
+      ],
+      "aim": [
+        -77.455,
+        1.28,
+        -835.052
+      ],
+      "fov": 49,
+      "beforeRGB": "25cc62effeb0be7ef5c2666642d46d948f1868e5ac56b3679f9058a04a668a06",
+      "afterRGB": "32e8ae5d833467cee88027adbb51083a230d3d186b9cfc51ad21fc4d8e59f992",
+      "changedPixels": 727557,
+      "meanAbsRGB": 13.029047,
+      "maxSumRGB": 467
+    },
+    {
+      "number": 533,
+      "key": "tile-yard-west",
+      "label": "533 · 건청궁 서쪽 담 수키와 마구리 바깥면 · 근접 0.83m",
+      "file": "tile-yard-west-close.png",
+      "sheet": "tile-yard-west-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        -19.209,
+        2.047,
+        -839.51
+      ],
+      "aim": [
+        -18.439,
+        2.008,
+        -839.198
+      ],
+      "fov": 33,
+      "beforeRGB": "28c8beb1a9bfd0668146f150cdda7b00ac8296bb5036cb645608059daed1aaed",
+      "afterRGB": "2edee3499dd869597f60c3905debeef0e9509ab730d812ba01a4f486b3a05c90",
+      "changedPixels": 170527,
+      "meanAbsRGB": 1.379382,
+      "maxSumRGB": 57
+    },
+    {
+      "number": 533,
+      "key": "tile-yard-west",
+      "label": "533 · 건청궁 서쪽 담 수키와 마구리 바깥면 · 보행 거리 2.37m",
+      "file": "tile-yard-west-walk.png",
+      "sheet": "tile-yard-west-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        -20.708,
+        1.622,
+        -839.785
+      ],
+      "aim": [
+        -18.438,
+        2.012,
+        -839.231
+      ],
+      "fov": 34,
+      "beforeRGB": "859ff787736d034fd6c5bfb48b73f5e1b37938bf6b00ec150a75ac94d8484098",
+      "afterRGB": "74c14da3beb25ef5f9870df71d825e45f732c4c5092cdf6b871dfaf6145ebfb7",
+      "changedPixels": 53445,
+      "meanAbsRGB": 0.453715,
+      "maxSumRGB": 57
+    },
+    {
+      "number": 534,
+      "key": "tile-wall-west",
+      "label": "534 · 자경전 꽃담 서쪽 암막새와 수막새 · 근접 0.75m",
+      "file": "tile-wall-west-close.png",
+      "sheet": "tile-wall-west-close-before-after.jpg",
+      "mode": "close",
+      "p": [
+        65.359,
+        2.421,
+        -502.91
+      ],
+      "aim": [
+        66.096,
+        2.396,
+        -503.03
+      ],
+      "fov": 32,
+      "beforeRGB": "a7cdb91600d46d3cc77697dae05cbd2b36feb57f8479a4a32317a234cc550d65",
+      "afterRGB": "5a9c7ad29b2fd0f7fbd1922b4552e8ce53f428d0cd36e839d60c7582eafe8ca2",
+      "changedPixels": 316457,
+      "meanAbsRGB": 0.703388,
+      "maxSumRGB": 120
+    },
+    {
+      "number": 534,
+      "key": "tile-wall-west",
+      "label": "534 · 자경전 꽃담 서쪽 암막새와 수막새 · 보행 거리 2.27m",
+      "file": "tile-wall-west-walk.png",
+      "sheet": "tile-wall-west-walk-before-after.jpg",
+      "mode": "walk",
+      "p": [
+        63.994,
+        1.63,
+        -502.624
+      ],
+      "aim": [
+        66.106,
+        2.39,
+        -502.994
+      ],
+      "fov": 35,
+      "beforeRGB": "fc5712f0b15f7069d222ff49d5245067137b96ab54a637af4caf71b5f4a602eb",
+      "afterRGB": "5a3fd95691f6dac71c2ea7c019030c7083b6fbee804c4c92c24282e950a564ac",
+      "changedPixels": 92388,
+      "meanAbsRGB": 0.163245,
+      "maxSumRGB": 78
+    }
+  ],
+  "touch": [
+    {
+      "number": 528,
+      "key": "jib-dragons",
+      "label": "528 · 집옥재 쌍룡판 · 터치 모사 가로",
+      "file": "iphone-jibokjae-landscape.png",
+      "sheet": "iphone-jibokjae-landscape-before-after.jpg",
+      "mode": "landscape",
+      "screen": {
+        "pos": [
+          -86.73,
+          0.6197999999999999,
+          -832.86
+        ],
+        "yaw": 0.077,
+        "tilt": 0.576,
+        "zoom": 2.17,
+        "eye": [
+          -86.86999127190433,
+          3.120051276565433,
+          -831.0455260640612
+        ],
+        "label": "집옥재",
+        "cameraSafe": 1,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "css": [
+          852,
+          393
+        ],
+        "dpr": 3,
+        "buffer": [
+          1704,
+          786
+        ],
+        "image": [
+          2556,
+          1179
+        ]
+      },
+      "beforeRGB": "f3839fa95566d6c71bb360eca7d032fa2da2648c917c776c307c1297c4a5238e",
+      "afterRGB": "4ea2264e976c263a9830dd7c8c0d75b0f27d0894c48430d117226b224904567a",
+      "changedPixels": 2304997,
+      "meanAbsRGB": 11.404827,
+      "maxSumRGB": 313
+    },
+    {
+      "number": 528,
+      "key": "jib-dragons",
+      "label": "528 · 집옥재 쌍룡판 · 터치 모사 세로",
+      "file": "iphone-jibokjae-portrait.png",
+      "sheet": "iphone-jibokjae-portrait-before-after.jpg",
+      "mode": "portrait",
+      "screen": {
+        "pos": [
+          -86.73,
+          0.6197999999999999,
+          -832.86
+        ],
+        "yaw": 0.077,
+        "tilt": 0.576,
+        "zoom": 2.17,
+        "eye": [
+          -86.86999127190433,
+          3.273067125635614,
+          -831.0455260640612
+        ],
+        "label": "집옥재",
+        "cameraSafe": 1,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "css": [
+          393,
+          852
+        ],
+        "dpr": 3,
+        "buffer": [
+          786,
+          1704
+        ],
+        "image": [
+          1179,
+          2556
+        ]
+      },
+      "beforeRGB": "19b13b6a1e91a1b3ba7514ea27b3cfca4c50fddc02e164bee703253d75f28c86",
+      "afterRGB": "645a38960dd9898f0beb5dda53ec7f20ad458fe94a7b00ff83239a1d2d9c6b32",
+      "changedPixels": 1697577,
+      "meanAbsRGB": 7.398867,
+      "maxSumRGB": 359
+    }
+  ]
+}

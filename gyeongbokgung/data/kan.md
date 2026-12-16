@@ -2,7 +2,7 @@
 
 국립고궁박물관 국역 [『궁궐지』 경복궁](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=212&um=s)의 칸수와 [판독 원자료](../scripts/plan/)에서 생성한 배치 목록(`data/buildings.json`)을 대응시킨 표다. 쪽수는 전자책 뷰어 기준이며 링크로 해당 펼침면을 열 수 있다.
 
-- 식별 가능한 288개 비교 단위에 중복 없이 554행을 대응시켰다. 기록 합계 4,608.5칸, 모델 합계 4,557.25칸이다. 이 중 241건은 두 값이 같고 47건에 차이가 있다. 단위별 차이의 절댓값은 총 95.75칸이다.
+- 식별 가능한 289개 비교 단위에 중복 없이 557행을 대응시켰다. 기록 합계 4,640.5칸, 모델 합계 4,589.25칸이다. 이 중 242건은 두 값이 같고 47건에 차이가 있다. 단위별 차이의 절댓값은 총 95.75칸이다.
 - 설계 과정에서 인용한 원자료와 재대조하므로 독립적인 정확도 평가는 아니다. 전각·부속채·행각 일부를 포함하며, 전체 7,225칸과 비교할 때는 [전수 집계](inventory.md)를 보아야 한다. 익각을 포함하는지, 행각과 붙은 모서리를 어디서 끊는지에 따라 당호별 합계는 달라질 수 있다.
 - 한 행의 모델 칸수는 주칸 수의 곱 또는 퇴칸 등 별도 면적 kan이다. 배치 항목은 건물 목록 id다. 지명 이외의 설명은 대응 방법이나 차이가 난 이유다. “지금은 없다”는 기록과 도형이 다를 때에는 북궐도형을 우선했다. 상세 예외는 [판독 기록](measurements.md)에 있다.
 
@@ -51,6 +51,7 @@
 | [218](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 교태전 남행각 | 32.5 | 27 | -5.5 | 보의당 / 양의문 / 승순당 (양의문 양쪽. 원길헌 모서리는 따로 계산) |
 | [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 흠경각 | 24 | 24 | 0 |  |
 | [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 침채고 | 9.5 | 9.5 | 0 |  |
+| [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 함원전·흠경각 서행각 | 32 | 32 | 0 | 융화당 / 대재문 / 함원전 서행각 자선당 / 자선당 동익 (원도 20주간×1.5와 남쪽 꺾인 2칸. 함홍문은 경회지 동담으로 구분) |
 | [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 흥복전 | 40 | 40 | 0 | 흥복전 / 흥복전 침방 (주 15의 동북쪽 침방 4칸 포함. 서쪽 누마루 만의루는 본채 안) |
 | [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 흥복전 서복도 | 4 | 4 | 0 |  |
 | [219](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=218&um=s) | 흥복전 서행각 | 24 | 24 | 0 | 흥복전-서행각-009 / 적경문 / 계향당 / 선의문 / 흥복전-서행각-013 / 수다문 / 흥복전-서행각-015 / 흥복전-서행각남익-016 (발굴조사보고서의 남쪽 돌출 3칸과 꺾이는 모서리 포함) |
@@ -247,10 +248,10 @@
 | [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 집희당 | 22 | 22 | 0 |  |
 | [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 춘소당 | 12 | 12 | 0 |  |
 | [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 취운당 | 12 | 12 | 0 |  |
-| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 | 38 | 35.5 | -2.5 | 자미당 / 집화루 / 자미당-행각-018 / 자미당-행각-019 (집화루와 동쪽 연결부를 포함. 퇴칸 너비 불확실) |
-| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 북행각 | 26.25 | 26.25 | 0 | 기춘당 / 서로문 / 흥춘당 / 유하문 / 자미당-행각-005 |
-| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 서행각 | 15 | 15 | 0 | 자미당-행각-013 / 화대문 / 헌길당 |
-| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 남행각 | 25.5 | 25.5 | 0 | 자미당-행각-006 / 봉륜문 / 자미당-행각-008 / 녹화문 / 자미당-행각-010 / 자지문 / 자미당-행각-012 |
+| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 | 38 | 35.5 | -2.5 | 자미당 / 집화루 / 자미당-행각-017 / 자미당-행각-018 (집화루와 동쪽 연결부를 포함. 퇴칸 너비 불확실) |
+| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 북행각 | 26.25 | 26.25 | 0 | 기춘당 / 서로문 / 흥춘당 / 유하문 |
+| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 서행각 | 15 | 15 | 0 | 자미당-행각-012 / 화대문 / 헌길당 |
+| [238](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 자미당 남행각 | 25.5 | 25.5 | 0 | 자미당-행각-005 / 봉륜문 / 자미당-행각-007 / 녹화문 / 자미당-행각-009 / 자지문 / 자미당-행각-011 |
 | [239](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 복회당 동서행각 | 10 | 10 | 0 | 소주방-복회당동행각-002 / 소주방-복회당동행각문-003 / 소주방-복회당동행각-004 / 소주방-복회당서행각-008 (동쪽 문 포함) |
 | [239](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 복회당 남행각 | 11 | 11 | 0 | 소주방-복회당남행각-005 / 소주방-복회당남행각문-006 / 소주방-복회당남행각-007 |
 | [239](https://www.gogung.go.kr/ebook/access/ecatalogt.jsp?Dir=203&callmode=admin&catimage=&eclang=ko&start=238&um=s) | 복회당 동외행각 | 23 | 23 | 0 | 소주방-복회당동외북채-009 / 소주방-복회당동외동채-010 / 소주방-복회당동외동채문-011 / 소주방-복회당동외동채-012 / 소주방-복회당동외서채-013 / 소주방-복회당동외사잇채-014 (원도 동서 각 행각과 가로로 잇는 두 줄의 방) |

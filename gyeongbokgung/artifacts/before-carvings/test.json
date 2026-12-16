@@ -1,0 +1,732 @@
+[
+  {
+    "engine": "chromium",
+    "device": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    "keyboard": {
+      "records": 2350,
+      "stops": 25,
+      "wall": [
+        31.543281111791355,
+        0,
+        -0.6649434404144265
+      ],
+      "hall": [
+        0,
+        3.78,
+        -279.37443720954997
+      ],
+      "bank": [
+        -6.8,
+        0,
+        -669.1049180327855
+      ]
+    },
+    "controls": {
+      "focus": true,
+      "space": true,
+      "cmdDown": true,
+      "cmdUp": true,
+      "searchContextMenu": true
+    },
+    "travel": {
+      "initial": true,
+      "unchanged": [
+        -8.36,
+        0,
+        -665.27
+      ],
+      "canceled": true,
+      "values": [
+        0,
+        11,
+        19,
+        19,
+        27,
+        54,
+        64,
+        94,
+        98,
+        100
+      ],
+      "focused": "palace",
+      "arrival": "근정전",
+      "unprepared": 0
+    },
+    "directory": {
+      "hanja": "집경당",
+      "subdivision": "자경전꽃담",
+      "to": "신무문",
+      "full": 949,
+      "next": 946,
+      "detour": 945
+    },
+    "font": {
+      "face": "LXGW WenKai KR Medium",
+      "drawn": 408,
+      "withMap": 420,
+      "covered": 718,
+      "missing": []
+    },
+    "passage": {
+      "route": [
+        {
+          "name": "흥례문",
+          "position": [
+            0,
+            0.874,
+            -115.18700000000256
+          ],
+          "label": "흥례문",
+          "distance": 107.187
+        },
+        {
+          "name": "영제교",
+          "position": [
+            0,
+            0.23099999999999998,
+            -150.10000000000127
+          ],
+          "label": "영제교",
+          "distance": 142.1
+        },
+        {
+          "name": "근정문",
+          "position": [
+            0,
+            1.042,
+            -200.68699999999998
+          ],
+          "label": "근정문",
+          "distance": 192.687
+        },
+        {
+          "name": "근정전 마당",
+          "position": [
+            0,
+            0.104,
+            -227.00000000000006
+          ],
+          "label": "근정전",
+          "distance": 219
+        },
+        {
+          "name": "근정전 월대",
+          "position": [
+            0,
+            3.03,
+            -265.9999999999998
+          ],
+          "label": "근정전",
+          "distance": 258
+        },
+        {
+          "name": "사정전",
+          "position": [
+            2.122325752640375e-14,
+            0.015,
+            -336.000000000003
+          ],
+          "label": "사정전",
+          "distance": 349.121
+        },
+        {
+          "name": "강녕전",
+          "position": [
+            1.0000000000003282,
+            0.015,
+            -381.9999999999999
+          ],
+          "label": "강녕전",
+          "distance": 403.497
+        },
+        {
+          "name": "교태전",
+          "position": [
+            2.5013324744804777e-13,
+            1.6830803488093712e-56,
+            -429.9999999999991
+          ],
+          "label": "교태전",
+          "distance": 469.555
+        },
+        {
+          "name": "향원지",
+          "position": [
+            2.0000000000018305,
+            5.849291288202612e-128,
+            -662.9999999999927
+          ],
+          "label": "청향문",
+          "distance": 790.63
+        },
+        {
+          "name": "취향교 북안",
+          "position": [
+            -1.0000000000047706,
+            0,
+            -756.0000000000015
+          ],
+          "label": "취향교",
+          "distance": 936.741
+        },
+        {
+          "name": "향원정 섬",
+          "position": [
+            -0.9999999999999665,
+            0.24,
+            -721.9999999999997
+          ],
+          "label": "향원정",
+          "distance": 970.741
+        },
+        {
+          "name": "취향교 복귀",
+          "position": [
+            -1,
+            1.4403675754660175e-26,
+            -755.9999999987306
+          ],
+          "label": "장안당",
+          "distance": 1004.741
+        },
+        {
+          "name": "신무문 앞",
+          "position": [
+            -131.99999999998056,
+            0,
+            -841.9999999999185
+          ],
+          "label": "신무문",
+          "distance": 1190.803
+        },
+        {
+          "name": "신무문",
+          "position": [
+            -132.2599999999995,
+            0,
+            -856.1099999999889
+          ],
+          "label": "신무문",
+          "distance": 1204.915
+        }
+      ],
+      "distance": 1204.915,
+      "sectors": 63,
+      "cameraChecks": 1613,
+      "retractions": 115
+    },
+    "west": {
+      "route": [
+        {
+          "name": "숭양문",
+          "position": [
+            -94.55,
+            0.13,
+            -245.10000000000966
+          ],
+          "label": "숭양문",
+          "distance": 10.1
+        },
+        {
+          "name": "영화문",
+          "position": [
+            -94.55,
+            0.13,
+            -268.6119999865287
+          ],
+          "label": "영화문",
+          "distance": 33.612
+        },
+        {
+          "name": "수정문",
+          "position": [
+            -94.55,
+            0.13,
+            -299.3689999399381
+          ],
+          "label": "수정문",
+          "distance": 64.369
+        },
+        {
+          "name": "수정전",
+          "position": [
+            -94.55,
+            0.5853249599625334,
+            -314.2999992127287
+          ],
+          "label": "수정전",
+          "distance": 79.3
+        }
+      ],
+      "distance": 79.3,
+      "sectors": 4,
+      "cameraChecks": 118,
+      "retractions": 0
+    },
+    "lake": {
+      "route": [
+        {
+          "name": "중석교",
+          "position": [
+            -70.44199999999613,
+            0.31,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 7.342
+        },
+        {
+          "name": "경회루 동편",
+          "position": [
+            -73.17999999999647,
+            0.31,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 10.08
+        },
+        {
+          "name": "경회루",
+          "position": [
+            -93.47999999998666,
+            0.645,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 30.38
+        },
+        {
+          "name": "서편 돌계단",
+          "position": [
+            -114.57999924943583,
+            0.18,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 51.48
+        }
+      ],
+      "distance": 51.48,
+      "sectors": 4,
+      "cameraChecks": 79,
+      "retractions": 0
+    },
+    "emulation": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "width": 786,
+      "height": 1704,
+      "samples": 4,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    "touch": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "CDP Input.dispatchTouchEvent",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "CDP Input.dispatchTouchEvent",
+        "button": 57.765625
+      }
+    ],
+    "synthetic": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 57.765625
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "device": {
+      "gpu": "Apple GPU",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "webgl": "WebGL 2.0",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+    },
+    "keyboard": {
+      "records": 2350,
+      "stops": 25,
+      "wall": [
+        31.543281111791355,
+        0,
+        -0.6649434404144265
+      ],
+      "hall": [
+        0,
+        3.78,
+        -279.37443720954997
+      ],
+      "bank": [
+        -6.8,
+        0,
+        -669.1049180327855
+      ]
+    },
+    "controls": {
+      "focus": true,
+      "space": true,
+      "cmdDown": true,
+      "cmdUp": true,
+      "searchContextMenu": true
+    },
+    "travel": {
+      "initial": true,
+      "unchanged": [
+        -8.36,
+        0,
+        -665.27
+      ],
+      "canceled": true,
+      "values": [
+        0,
+        12,
+        20,
+        48,
+        97,
+        100
+      ],
+      "focused": "palace",
+      "arrival": "근정전",
+      "unprepared": 0
+    },
+    "directory": {
+      "hanja": "집경당",
+      "subdivision": "자경전꽃담",
+      "to": "신무문",
+      "full": 949,
+      "next": 946,
+      "detour": 945
+    },
+    "font": {
+      "face": "LXGW WenKai KR Medium",
+      "drawn": 408,
+      "withMap": 420,
+      "covered": 718,
+      "missing": []
+    },
+    "passage": {
+      "route": [
+        {
+          "name": "흥례문",
+          "position": [
+            0,
+            0.874,
+            -115.18700000000256
+          ],
+          "label": "흥례문",
+          "distance": 107.187
+        },
+        {
+          "name": "영제교",
+          "position": [
+            0,
+            0.23099999999999998,
+            -150.10000000000127
+          ],
+          "label": "영제교",
+          "distance": 142.1
+        },
+        {
+          "name": "근정문",
+          "position": [
+            0,
+            1.042,
+            -200.68699999999998
+          ],
+          "label": "근정문",
+          "distance": 192.687
+        },
+        {
+          "name": "근정전 마당",
+          "position": [
+            0,
+            0.104,
+            -227.00000000000006
+          ],
+          "label": "근정전",
+          "distance": 219
+        },
+        {
+          "name": "근정전 월대",
+          "position": [
+            0,
+            3.03,
+            -265.9999999999998
+          ],
+          "label": "근정전",
+          "distance": 258
+        },
+        {
+          "name": "사정전",
+          "position": [
+            2.122325752640375e-14,
+            0.015,
+            -336.000000000003
+          ],
+          "label": "사정전",
+          "distance": 349.121
+        },
+        {
+          "name": "강녕전",
+          "position": [
+            1.0000000000003282,
+            0.015,
+            -381.9999999999999
+          ],
+          "label": "강녕전",
+          "distance": 403.497
+        },
+        {
+          "name": "교태전",
+          "position": [
+            2.5013324744804777e-13,
+            1.6830803488093712e-56,
+            -429.9999999999991
+          ],
+          "label": "교태전",
+          "distance": 469.555
+        },
+        {
+          "name": "향원지",
+          "position": [
+            2.0000000000018305,
+            5.849291288202612e-128,
+            -662.9999999999927
+          ],
+          "label": "청향문",
+          "distance": 790.63
+        },
+        {
+          "name": "취향교 북안",
+          "position": [
+            -1.0000000000047706,
+            0,
+            -756.0000000000015
+          ],
+          "label": "취향교",
+          "distance": 936.741
+        },
+        {
+          "name": "향원정 섬",
+          "position": [
+            -0.9999999999999665,
+            0.24,
+            -721.9999999999997
+          ],
+          "label": "향원정",
+          "distance": 970.741
+        },
+        {
+          "name": "취향교 복귀",
+          "position": [
+            -1,
+            1.4403675754660175e-26,
+            -755.9999999987306
+          ],
+          "label": "장안당",
+          "distance": 1004.741
+        },
+        {
+          "name": "신무문 앞",
+          "position": [
+            -131.99999999998056,
+            0,
+            -841.9999999999185
+          ],
+          "label": "신무문",
+          "distance": 1190.803
+        },
+        {
+          "name": "신무문",
+          "position": [
+            -132.2599999999995,
+            0,
+            -856.1099999999889
+          ],
+          "label": "신무문",
+          "distance": 1204.915
+        }
+      ],
+      "distance": 1204.915,
+      "sectors": 63,
+      "cameraChecks": 1613,
+      "retractions": 115
+    },
+    "west": {
+      "route": [
+        {
+          "name": "숭양문",
+          "position": [
+            -94.55,
+            0.13,
+            -245.10000000000966
+          ],
+          "label": "숭양문",
+          "distance": 10.1
+        },
+        {
+          "name": "영화문",
+          "position": [
+            -94.55,
+            0.13,
+            -268.6119999865287
+          ],
+          "label": "영화문",
+          "distance": 33.612
+        },
+        {
+          "name": "수정문",
+          "position": [
+            -94.55,
+            0.13,
+            -299.3689999399381
+          ],
+          "label": "수정문",
+          "distance": 64.369
+        },
+        {
+          "name": "수정전",
+          "position": [
+            -94.55,
+            0.5853249599625334,
+            -314.2999992127287
+          ],
+          "label": "수정전",
+          "distance": 79.3
+        }
+      ],
+      "distance": 79.3,
+      "sectors": 4,
+      "cameraChecks": 118,
+      "retractions": 0
+    },
+    "lake": {
+      "route": [
+        {
+          "name": "중석교",
+          "position": [
+            -70.44199999999613,
+            0.31,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 7.342
+        },
+        {
+          "name": "경회루 동편",
+          "position": [
+            -73.17999999999647,
+            0.31,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 10.08
+        },
+        {
+          "name": "경회루",
+          "position": [
+            -93.47999999998666,
+            0.645,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 30.38
+        },
+        {
+          "name": "서편 돌계단",
+          "position": [
+            -114.57999924943583,
+            0.18,
+            -421.8
+          ],
+          "label": "경회루",
+          "distance": 51.48
+        }
+      ],
+      "distance": 51.48,
+      "sectors": 4,
+      "cameraChecks": 79,
+      "retractions": 0
+    },
+    "emulation": {
+      "gpu": "Apple GPU",
+      "width": 786,
+      "height": 1704,
+      "samples": 4,
+      "webgl": "WebGL 2.0",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+    },
+    "touch": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 57.765625
+      }
+    ]
+  }
+]

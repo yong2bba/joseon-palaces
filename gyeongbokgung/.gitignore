@@ -20,7 +20,7 @@ codex.log
 # 1MB 넘는 생성물 (creation pre-commit 제한). `node scripts/compile-plan.mjs`(또는 npm run data)로 scripts/plan/에서 바이트 단위로 같게 다시 만들어진다(2026-12-16 확인).
 data/buildings.json
 fix-codex.log
-# 배포용 부분 글꼴(180KB)과 생성 기록은 추적한다. CI가 14MB 원본을 받지 않게 하기 위함.
+# 배포용 부분 글꼴(190KB)과 생성 기록은 추적한다. CI가 14MB 원본을 받지 않게 하기 위함.
 !data/inscriptions.woff2
 # 원본 허가문을 읽기 편하게 표시하는 정적 페이지
 /public/fonts/OFL.html
@@ -35,3 +35,6 @@ artifacts/*.png
 artifacts/*.jpg
 *.webm
 *.mp4
+
+# 조각 실물 대조용 원본·근접·보행 화면은 검수자 로컬에만 둔다.
+/artifacts/carvings/

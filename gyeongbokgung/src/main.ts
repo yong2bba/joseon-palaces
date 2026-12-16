@@ -2,6 +2,9 @@ import * as THREE from 'three'
 import {get} from './input'
 import {Interface} from './ui'
 import {Estate} from './navigation'
+import {lintelDip} from './sections'
+import {reliefLayers} from './render/carvings/relief'
+import {prepareCarvings} from './render/carvings/prepare'
 import {Daylight} from './render/light'
 import {Palace,reserve,type Preparation} from './render/parcels'
 import {siteSections} from './render/site'
@@ -58,24 +61,38 @@ async function sections<T>(steps:Generator<number,T>,label:string,from:number,to
 // Keep the largest upload from coexisting with all the terrain and mesh
 // work arrays. The original deterministic bake is retained for context loss.
 async function buildScene(){
+  let waiting=false
+  const reliefs=prepareCarvings(fraction=>{
+    if(waiting&&Math.round(62+6*fraction)>progress.value)loading('조각을 다듬고 있습니다',62+6*fraction)
+  })
+  // The workers only build geometry. Make progress on the stone while
+  // the font loads, but keep every painted glyph behind the font barrier.
+  const faces=await document.fonts.load('30px Bukgwol','光化門경복궁')
+  if(!faces.length)throw new Error('현판 글꼴을 찾을 수 없습니다.')
   loading('궁궐의 길을 읽고 있습니다',2)
   await yieldTask()
   const renderer=makeRenderer()
   const estate=new Estate()
   const walk=new Walk(estate)
-  const atlas=await sections(paintLayers(),'단청과 현판을 그리고 있습니다',6,50)
+  const atlas=await sections(paintLayers(),'단청과 현판을 그리고 있습니다',6,46)
   await yieldTask()
   renderer.initTexture(atlas)
   atlas.image.data=null
+  const reliefMap=await sections(reliefLayers(),'답도와 부조를 새기고 있습니다',46,51)
   const ao=await sections(groundShading(estate.planting),'마당에 그늘을 드리우고 있습니다',51,55)
   await yieldTask()
   const stoneMap=stones()
-  const light=new Daylight(estate.planting,{atlas,ao,stoneMap})
+  const light=new Daylight(estate.planting,{atlas,ao,stoneMap,reliefMap})
+  // Send the large relief texture during preparation. Pixels retains the
+  // generator for context restoration and releases the staging buffer.
+  renderer.initTexture(reliefMap)
   const groves=new Groves(light,estate.planting)
   const palace=new Palace(light)
   const sky=new Sky()
-  await sections(sky.prepare(light.pixels),'북악산과 인왕산을 그리고 있습니다',56,64)
-  const site=await sections(siteSections(light),'월대와 연못을 만들고 있습니다',64,79)
+  await sections(sky.prepare(light.pixels),'북악산과 인왕산을 그리고 있습니다',56,62)
+  waiting=true
+  await reliefs
+  const site=await sections(siteSections(light),'월대와 연못을 만들고 있습니다',68,79)
   loading('산책을 준비하고 있습니다',80)
   await yieldTask()
   const water=new Water(light)
@@ -260,7 +277,7 @@ export class PalaceWalk{
     this.site.update(x,z,overview)
     light.actor.set(w.x,this.actor.group.visible?w.y:-32,w.z)
     this.actor.move(w.x,w.y,w.z,w.heading)
-    if(this.actor.group.visible)this.actor.pose(w.time,w.gait,w.motion,w.footing(),w.strideScale)
+    if(this.actor.group.visible)this.actor.pose(w.time,w.gait,w.motion,w.footing(),w.strideScale,lintelDip(w.x,w.z))
     this.sky.clock.value=w.time
     light.shadows(renderer,scene,x,z,overview)
     light.portrait(renderer,scene)
@@ -276,9 +293,6 @@ export class PalaceWalk{
 }
 async function run(){
   try{
-    // A canvas freezes the selected glyphs into the texture on first draw.
-    const faces=await document.fonts.load('30px Bukgwol','光化門경복궁')
-    if(!faces.length)throw new Error('현판 글꼴을 찾을 수 없습니다.')
     const app=new PalaceWalk(await buildScene())
     if(import.meta.env.MODE==='test'&&replay!==null)(await import('./inspect')).install(app)
     document.documentElement.dataset.ready='true'

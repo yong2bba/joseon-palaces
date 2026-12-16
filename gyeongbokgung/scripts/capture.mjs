@@ -3,9 +3,11 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import sharp from 'sharp'
+import {gateScreens,detailScreens} from './carving-views.mjs'
 import {app,at,blob,desktop,landscape,launch,phone,server} from './browser.mjs'
 
-const s=await server(process.argv.includes('--built'))
+const detail=process.argv.find(k=>k==='--carvings'||k.startsWith('--carvings='))
+const s=await server(!!detail||process.argv.includes('--built'))
 const log=[]
 const wide={...desktop,deviceScaleFactor:1.5}
 const resize=async(page,width,height)=>{
@@ -124,7 +126,7 @@ async function scene(){
         ['gyeonghoeru-pillars','경회루 석주와 우물반자',[-93.66,1.971,-405.63],[-93.35,3.004,-434.91],67],
         ['chwihyanggyo','향원지 북안에서 본 취향교와 연꽃',[-6.43,1.296,-751.451],[-2.101,3.535,-718.76],43],
         ['hyangwonjeong-close','향원정 남면의 주련과 난간',[-4.096,1.677,-701.624],[-.424,5.417,-713.55],51],
-        ['jagyeongjeon-chimney','자경전 십장생 굴뚝과 꽃담',[95.982,1.663,-505.271],[94.28,1.617,-510.561],43],
+        ['jagyeongjeon-chimney','자경전 십장생 굴뚝과 꽃담',[89.451,1.663,-505.271],[87.749,1.617,-510.561],43],
         ['bihyeongak','비현각 정면',[122.173,1.917,-333.215],[125.197,3.148,-350.88],43],
         ['amisan','교태전 뒤 아미산 화계와 굴뚝',[-16.67,5.571,-463.152],[-15.822,2.84,-474],62.75],
         ['amisan-chimneys','육각 굴뚝과 석지',[-6.611,1.742,-469.69],[-11.175,2.477,-474.287],54],
@@ -135,6 +137,7 @@ async function scene(){
         ['kitchens','소주방과 동쪽 전각군',[132,42,-340],[92.9,2,-407.3],40],
         ['sojubang-well','내소주방 우물과 동쪽의 출입문',[84.56,1.711,-395.244],[87.478,.361,-391.971],51],
         ['jibokjae-facade','집옥재의 주련과 상부 창살',[-86.547,3.347,-834.76],[-86.393,4.772,-842],42],
+        ['jibokjae-dragons','집옥재 답도의 쌍룡과 여의주',[-85.88,2.401,-832.964],[-85.88,1.6528,-834.108],42],
         ['geoncheonggung-front','건청궁 남행각과 솟을문',[18.881,1.901,-763.2],[17.584,2.512,-778.905],37],
         ['jangandang','장안당과 추수부용루',[6.22,1.733,-788.1],[-3.55,4.05,-800.5],49],
         ['gonnyeonghap','곤녕합·옥호루와 서복도',[28.381,3.382,-803.2],[17.672,3.33,-816],44],
@@ -143,6 +146,9 @@ async function scene(){
          await page.evaluate(([eye,look,f])=>palaceTest.view(eye,look,f),[p,aim,fov])
          await shoot(page,key,title,'기록용 시점')
       }
+      await at(page,{x:11.495,z:-490.912,yaw:Math.PI/2},false)
+      await page.evaluate(()=>palaceTest.view([14.629,1.261,-489.317],[11.495,1.288,-490.912],43,true))
+      await shoot(page,'yangban-wonji','원지문 문틀 아래에서 몸을 낮춘 선비','기록용 인물 시점')
       await resize(page,1176,928)
       await page.evaluate(()=>palaceTest.view([618,1043,269],[-17,0,-442],54,false,961))
       await shoot(page,'overview','궁궐 전경','기록용 평행 투영')
@@ -158,21 +164,42 @@ async function scene(){
       check()
    }finally{await browser.close()}
 }
-async function touch(){
+async function touch(url=s.url,capture=shoot){
    const browser=await launch()
    try{
-      const {page,check}=await app(browser,s.url,phone)
+      const {page,check}=await app(browser,url,phone)
       await at(page,'근정전')
-      await shoot(page,'iphone-portrait','세로 화면','터치 모사 · Chromium')
+      await capture(page,'iphone-portrait','세로 화면','터치 모사 · Chromium')
+      const stair=gateScreens[0].pose
+      await at(page,stair)
+      await capture(page,'iphone-heung-portrait','흥례문 답도와 소맷돌 세로','터치 모사 · Chromium')
       await resize(page,landscape.width,landscape.height)
+      await at(page,stair)
+      await capture(page,'iphone-heung-landscape','흥례문 답도와 소맷돌 가로','터치 모사 · Chromium')
+      await at(page,gateScreens[1].pose)
+      await capture(page,'iphone-heung-slab','흥례문 어도 위 봉황 두 마리','터치 모사 · Chromium')
+      const library=detailScreens.find(s=>s.stop==='집옥재').pose
+      await at(page,library)
+      await capture(page,'iphone-jibokjae-landscape','집옥재 쌍룡판 가로','터치 모사 · Chromium')
       await at(page,'경회루')
-      await shoot(page,'iphone-landscape','가로 화면','터치 모사 · Chromium')
+      await capture(page,'iphone-landscape','가로 화면','터치 모사 · Chromium')
+      await resize(page,phone.viewport.width,phone.viewport.height)
+      await at(page,library)
+      await capture(page,'iphone-jibokjae-portrait','집옥재 쌍룡판 세로','터치 모사 · Chromium')
       check()
    }finally{await browser.close()}
 }
 try{
+ if(detail==='--carvings'&&process.argv.includes('--before-after')){
+   const {captureChanges}=await import('./compare-carvings.mjs')
+   await captureChanges(s.url,touch)
+ }else if(detail){
+   const {carvings}=await import('./capture-carvings.mjs')
+   await carvings(s.url,detail.split('=')[1])
+ }else{
    await scene()
    await touch()
    fs.writeFileSync('artifacts/stills.json',JSON.stringify(log,null,2)+'\n')
+ }
 }finally{await s.close()}
-await import('./gallery.mjs')
+if(!detail)await import('./gallery.mjs')

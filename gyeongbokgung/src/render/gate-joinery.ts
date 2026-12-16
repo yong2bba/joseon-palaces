@@ -1,4 +1,6 @@
-import type {Building,V3} from '../plan'
+import {highLight,ventBand} from './carvings/gate-panel'
+import {doorRing} from './carvings/hardware'
+import type {Building} from '../plan'
 import type {Brush} from './brush'
 import type {Level} from './roofs'
 import {paint as p,Tex} from './paint'
@@ -15,13 +17,12 @@ export function gateTower(g:Brush,b:Building,xs:number[],side:number,y:number,to
   const lo=y+(outer?h*.199:.096),hi=top-(outer?.278:.168),z=-.103
   for(let j=1;j<xs.length;j++){
     const l=xs[j-1]+c*.415,r=xs[j]-c*.415
-    const n=side%2?2:outer||j===2?4:3
+    const n=side%2?2:outer?j===2?5:4:j===2?4:3
     for(let k=0;k<n;k++){
       const step=(r-l)/n,m=l+(k+.5)*step
       const dx=step-(outer?.178:.136)
-      const x=m-dx/2,u=m+dx/2
       const tone=outer?0xc4e8cc:heung?0xebf2d5:0xe4f2ee
-      g.quad([x,lo,z],[u,lo,z],[u,hi,z],[x,hi,z],tone,Tex.GateLattice,outer?1.29:1,1,.924,.783)
+      highLight(g,m,lo,z,dx,hi-lo,tone,lod,outer)
       if(!lod)continue
       for(const t of [-1,1]){
          g.pin(m+t*dx*.514,(lo+hi)/2,z+.03,.081,hi-lo+.058,.194,col,Tex.Wood)
@@ -45,14 +46,11 @@ export function passageLintels(g:Brush,b:Building,xs:number[],y:number,top:numbe
     const x=(xs[i]+xs[i-1])*.5,dx=xs[i]-xs[i-1]-c*.68,main=i===2
     const h=top-(main?.617:1.081)
     g.box(x,h+.176,0,dx,.362,.502,main?white:p.rust,main?Tex.HeadBeam:Tex.Wood)
-    if(!main)g.box(x,(h+top)*.5+.183,0,dx,top-h-.351,.217,white,Tex.Vents,5,1,.894,.705)
+    if(!main)ventBand(g,x,(h+top)*.5+.18,dx,top-h-.354,lod)
     for(const k of [-1,1]){
        const z=k*(d-.112)
        g.pin(x,top-.126,z,dx,.202,.236,p.red2)
-       if(!main){
-          g.box(x,top-.51,k*.301,dx,.119,.187,p.rust,Tex.Wood)
-          if(lod===2)g.pin(x,top-.8,k*.304,dx,.075,.172,p.red2)
-       }
+       if(!main&&lod)g.pin(x,top-.36,k*.064,dx,.041,.049,p.red2,Tex.Wood)
     }
     if(lod===2){
        const a=c*.694
@@ -67,13 +65,6 @@ export function passageLintels(g:Brush,b:Building,xs:number[],y:number,top:numbe
  // Hanging rings for the door leaves on the south face of the posts.
  if(lod===2)for(const x of xs){
    const z=d+c*.509
-   g.ball(x,y+1.685,z,.096,.098,.109,0x564431)
-   let p0:V3=[x,y+1.673,z+.058]
-   for(let i=1;i<=9;i++){
-      const a=i*Math.PI*2/9
-      const point:V3=[x+.087*Math.sin(a),y+1.583+.09*Math.cos(a),z+.058]
-      g.beam(p0,point,.021,.024,0x4a3c34)
-      p0=point
-   }
+   doorRing(g,x,y+1.685,z-.022,.927)
  }
 }

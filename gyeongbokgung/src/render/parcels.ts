@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import {buildings,type Building} from '../plan'
 import {buildParts} from './architecture'
 import {finish} from './pixels'
-import {Brush,disposeGroup} from './brush'
+import {Brush,carvingDistance,disposeGroup} from './brush'
 import {casts,type Daylight} from './light'
 import type {Level} from './roofs'
 
@@ -150,6 +150,7 @@ export class Palace {
       const old=cell.active
       const level:Level=overview?(cell.hero?1:0):detail(cell,d,force?undefined:old?.level)
       if(old?.level===level){
+        if(level===2)carvingDistance(old.group,x,z)
         old.age=this.tick
         old.group.visible=overview||d<(cell.hero?508:390)
         continue
@@ -165,6 +166,7 @@ export class Palace {
       cell.active=h
       h.age=this.tick
       h.group.visible=overview||d<(cell.hero?508:390)
+      if(level===2)carvingDistance(h.group,x,z)
       this.group.add(h.group)
     }
     this.trim(x,z)

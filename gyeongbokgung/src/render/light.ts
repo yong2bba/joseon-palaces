@@ -4,9 +4,59 @@ import {backdropTrees,type Planting} from '../garden'
 import {stones} from './flagstones'
 import {Tex,makePaint} from './paint'
 import {Pixels} from './pixels'
+import {reliefs,reliefDepth,dragonDepth,libraryDepth} from './carvings/relief'
 
 export const sun=new THREE.Vector3(-.53,.87,.59).normalize()
-const vert=/* glsl */`
+// Sample the very same height in the colour and shadow passes.
+const carvedLetter=(key:string)=>`${key}==${Tex.Verse}||${key}==${Tex.ChamberVerse}||${key}==${Tex.LoftVerse}||${key}==${Tex.HamhwaScroll}||${key}==${Tex.ScrollLeft}||${key}==${Tex.ScrollRight}||(${key}>=${Tex.Sign}&&${key}<${Tex.Dapdo})`
+const displacement=/* glsl */`
+ precision highp sampler2DArray;
+ uniform sampler2DArray cut;
+ uniform sampler2DArray atlas;
+ #ifdef USE_INSTANCING
+ // Cofactor columns are det(m) * inverse-transpose(m), including shear
+ // along the fall of each tile. Only direction matters. Cancel the sign
+ // for displacement, but retain it for double-sided lighting.
+ vec3 instanceNormal(mat3 m,vec3 n,out float winding){
+    vec3 x=cross(m[1],m[2]);
+    winding=dot(m[0],x)<0.?-1.:1.;
+    return winding*(mat3(x,cross(m[2],m[0]),cross(m[0],m[1]))*n);
+ }
+ #endif
+ bool inscription(int layer){
+    return ${carvedLetter('layer')};
+ }
+ vec2 layoutUV(vec2 uv,vec2 span,int layer){
+    return layer>=${Tex.Rank}||inscription(layer)?uv+span:uv*span;
+ }
+ vec3 raised(vec3 p,vec3 n,int layer,vec2 uv,float sizeY){
+    if(layer>=${Tex.Dapdo}){
+       vec3 q=vec3(uv.x,1.-uv.y,float(layer-${Tex.Dapdo}));
+       bool small=layer==${Tex.ScrollStone};
+       float h=textureLod(cut,q,small?2.:1.).a;
+       if(layer==${Tex.LibraryBand})return p+normalize(n)*((h-204./255.)*${libraryDepth});
+       if(layer==${Tex.DapdoDragon})return p+normalize(n)*((h-214./255.)*${dragonDepth});
+       if(layer>=${Tex.GardenTile}&&layer<=${Tex.GardenTile5})return p+normalize(n)*((h-.208)*.025);
+       if(layer==${Tex.WallTile}||layer==${Tex.WallSeal}||(layer>=${Tex.FlowerTree}&&layer<=${Tex.MoonTile}))return p+normalize(n)*((h-.228)*.022);
+       if(layer>=${Tex.Life1}&&layer<=${Tex.Life3})return p+normalize(n)*((h-.22)*.024);
+       if(layer==${Tex.GardenStone}){
+          bool letters=uv.y<.21||(uv.y>.395&&uv.y<.586);
+          return p+normalize(n)*(letters?(h-.839)*.0078:(h-.439)*.028);
+       }
+       if(layer>=${Tex.RollEnd})return p+normalize(n)*((h-.688)*.0051);
+       if(layer==${Tex.Rank})return p+normalize(n)*((h-214./255.)*.0058);
+       return p+normalize(n)*((h-.84)*${reliefDepth}*(small?.59:1.));
+    }
+    if(inscription(layer)){
+       float h=textureLod(atlas,vec3(uv.x,-uv.y,float(layer)),0.).a;
+       float height=layer<${Tex.Sign}?.0041:clamp(.012*sizeY,.002,.015);
+       p+=normalize(n)*(h*255.-132.)*(height/122.);
+    }
+    return p;
+ }
+`
+export const lightVertex=/* glsl */`
+ ${displacement}
  attribute vec4 ink;
  #ifndef USE_INSTANCING
  attribute float lift;
@@ -21,19 +71,29 @@ const vert=/* glsl */`
  void main(){
    vec4 p=vec4(position,1.);
    vec3 n=normal;
+   float winding=1.;
+   float sizeY=0.;
    vec4 paint=ink;
    vUv=uv;
    #ifdef USE_INSTANCING
     p=instanceMatrix*p;
     mat3 m=mat3(instanceMatrix);
-    n=m*(n/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2])));
-    paint*=vec4(iInk.rgb,1.);
+    n=instanceNormal(m,n,winding);
+    // Only the stiles and rails are painted. A coloured sash still
+    // admits white light through the paper behind the wooden bars.
+    paint.rgb*=int(paint.a*255.+.5)==${Tex.Hanji}?vec3(max(iInk.r,max(iInk.g,iInk.b))):iInk.rgb;
     paint.a=max(paint.a,iInk.a);
-    vUv*=iUv;
+    // Several stamps share a grid. These two values select the
+    // lower-left corner of a cell instead of a repetition count.
+    vUv=layoutUV(vUv,iUv,int(paint.a*255.+.5));
+    sizeY=length(m[1]);
    #endif
-   vNormal=normalize(mat3(modelMatrix)*n);
+   vNormal=normalize(mat3(modelMatrix)*n)*winding;
    vColor=paint.rgb;
    surface=int(paint.a*255.+.5);
+   #ifdef USE_INSTANCING
+   p.xyz=raised(p.xyz,n,surface,vUv,sizeY);
+   #endif
    vec4 world=modelMatrix*p;
    vWorld=world.xyz;
    #ifndef USE_INSTANCING
@@ -64,7 +124,7 @@ export const skyFn=/* glsl */`
 const frag=/* glsl */`
  precision highp sampler2DArray;
  precision highp sampler2DShadow;
- uniform sampler2DArray atlas,stoneMap;
+ uniform sampler2DArray atlas,stoneMap,cut;
  uniform sampler2D ao,fringe;
  uniform sampler2DShadow shade;
  uniform sampler2DShadow figure;
@@ -120,7 +180,8 @@ const frag=/* glsl */`
     vec3 viewDir=normalize(cameraPosition-vWorld);
     float dist=length(cameraPosition-vWorld);
     vec2 uv=vec2(vUv.x,-vUv.y);
-    bool cutStone=surface==${Tex.Blocks}||surface==${Tex.Granite};
+    bool relief=surface>=${Tex.Dapdo};
+    bool cutStone=surface==${Tex.Blocks}||surface==${Tex.Granite}||relief;
     vec3 surfaceTint=vec3(0.);
     if(cutStone){
       // Project uninterrupted weathering across per-block UVs. The
@@ -139,7 +200,12 @@ const frag=/* glsl */`
       if(surface==${Tex.Blocks})uv+=.0028*c.rg+.00115*s.bg;
     }
     vec3 albedo=vColor*(1.+surfaceTint);
-    vec4 tex=texture(atlas,vec3(uv,float(surface)));
+    // The library bed's pitch almost cancels the oblique wall projection.
+    // Use metres along the stone so granite speckles stay isotropic.
+    vec2 grainUV=surface==${Tex.DapdoDragon}?vUv*vec2(.557,.72):
+       vec2(vWorld.x+.813*vWorld.z,vWorld.y-.72*vWorld.x);
+    vec4 tex=relief?texture(atlas,vec3(grainUV*1.69,${Tex.Granite}.)):
+       texture(atlas,vec3(uv,float(surface)));
     bool leaf=surface>=${Tex.Leaves}&&surface<=${Tex.Grass};
     if(tex.a<(leaf?.337:.38))discard;
     if(leaf){
@@ -150,7 +216,57 @@ const frag=/* glsl */`
     float groundOcc=1.;
     float spec=0.;
     vec3 roughNormal=normal;
-    if(surface==${Tex.Earth}||surface==${Tex.Meadow}||surface==${Tex.Moss}||surface==${Tex.Paving}||surface==${Tex.Avenue}||surface==${Tex.Flags}){
+    if(relief){
+      vec4 cutout=texture(cut,vec3(vUv.x,1.-vUv.y,float(surface-${Tex.Dapdo})));
+      // Recover the tangent in the *undisplaced* bed plane. This avoids
+      // counting the broad slopes twice, even on a steeply pitched stone.
+      vec3 dx=dFdx(vWorld),dy=dFdy(vWorld);
+      vec2 a=dFdx(vUv),b=dFdy(vUv);
+      vec3 t=(dx*b.y-dy*a.y)*sign(a.x*b.y-a.y*b.x);
+      t=normalize(t-dot(t,normal)*normal);
+      vec2 f=(cutout.rg*255.-128.)/127.;
+      float nz=sqrt(max(.001,1.-dot(f,f)));
+      vec3 bt=cross(normal,t);
+      roughNormal=normalize(normal*nz+t*f.x+bt*f.y*sign(dot(bt,dy*a.x-dx*b.x)*(a.x*b.y-a.y*b.x)));
+      if(surface==${Tex.StoneDoor}&&vUv.y<.5){
+         float m=smoothstep(.39,.61,cutout.a);
+         albedo*=vUv.x<.5?mix(vec3(1.14,1.14,1.09),vec3(.733,.403,.296),m):
+               mix(vec3(.339,.346,.396),vec3(1.14,1.15,1.11),m);
+      }
+      if(surface>=${Tex.FlowerTree}&&surface<=${Tex.FlowerTree3}){
+         albedo*=mix(vec3(1.071),vec3(.451,.39,.351),smoothstep(.409,.687,cutout.a));
+      }
+      if(surface==${Tex.WallTile}||surface==${Tex.WallSeal}||surface==${Tex.WallScript}||surface==${Tex.WallScript2}){
+         albedo*=mix(vec3(1.115,1.086,1.072),vec3(.881,.52,.35),smoothstep(.34,.56,cutout.a));
+      }
+      if(surface>=${Tex.GardenTile}&&surface<=${Tex.GardenTile5}){
+         if(vUv.y>.34375||surface==${Tex.GardenTile5}){
+            vec3 clay=surface==${Tex.GardenTile5}&&vUv.y<.34375?vec3(.832,.454,.309):vec3(.637,.556,.492);
+            albedo*=mix(vec3(1.111),clay,smoothstep(.234,.468,cutout.a));
+         }else albedo*=.958+.236*cutout.a;
+      }
+      if(surface==${Tex.Rank}||(surface==${Tex.GardenStone}&&(vUv.y<.21||(vUv.y>.395&&vUv.y<.586)))){
+         float groove=clamp((.8392-cutout.a)*1.467,0.,1.);
+         albedo*=surface==${Tex.Rank}?(1.-.228*groove)*mix(1.,cutout.b,.69):
+               (1.-.13*groove)*mix(1.,cutout.b,.32);
+      }else if(surface>=${Tex.Life1}&&surface<=${Tex.Life3}){
+         float colour=(cutout.b-.502)*2.;
+         vec3 earth=colour>0.?vec3(.874,.564,.424):vec3(.459,.479,.508);
+         albedo*=mix(vec3(1.02),earth,min(1.,.884*abs(colour)))*(.929+.076*cutout.a);
+      }else albedo*=cutout.b;
+    }else if(${carvedLetter('surface')}){
+       // Short bevel cut around each stroke. Resolve the pen pressure in
+       // atlas space, including the narrow counters inside the lettering.
+       vec2 ex=vec2(.00390625,0.),ey=ex.yx;
+       vec2 slope=vec2(texture(atlas,vec3(uv-ex,float(surface))).a-texture(atlas,vec3(uv+ex,float(surface))).a,
+         texture(atlas,vec3(uv+ey,float(surface))).a-texture(atlas,vec3(uv-ey,float(surface))).a);
+       vec3 ltr=vec3(normal.z,0.,-normal.x);
+       float edge=1.-smoothstep(6.,24.,dist);
+       roughNormal=normalize(normal+1.137*edge*(slope.x*ltr+slope.y*vec3(0.,1.,0.)));
+       float metal=smoothstep(.846,1.,tex.a)*smoothstep(.18,.48,tex.r-tex.b);
+       spec=metal*pow(max(0.,dot(reflect(-viewDir,roughNormal),lightDir)),24.)*.276;
+       albedo*=1.+.641*edge*(slope.y-.59*slope.x);
+    }else if(surface==${Tex.Earth}||surface==${Tex.Meadow}||surface==${Tex.Moss}||surface==${Tex.Paving}||surface==${Tex.Avenue}||surface==${Tex.Flags}){
       float stain=texture(atlas,vec3(vWorld.xz*.0333,${Tex.Moss}.0)).g;
       float fine=texture(atlas,vec3(vWorld.xz*.73,${Tex.Granite}.0)).r;
       albedo*=.60+.37*stain+.126*fine;
@@ -233,7 +349,10 @@ const frag=/* glsl */`
       float edge=1.-abs(dot(normal,viewDir));
       float sky=smoothstep(.22,.52,reflect(-viewDir,normal).y);
       float shine=max(0.,dot(normal,normalize(viewDir+lightDir)));
-      albedo+=vec3(.093,.101,.119)*sky*(.34+edge*edge)*tex.g;
+      vec3 clay=texture(atlas,vec3((vWorld.xz+vWorld.y*.41)*.421,${Tex.Patina}.0)).rgb;
+      float ash=clamp((clay.b-.417)*.83+(tex.r-.79)*1.51,0.,1.);
+      albedo*=vec3(.91,.961,1.016)*(.902+.177*ash);
+      albedo+=vec3(.145,.159,.181)*sky*(.46+edge*edge)*tex.g*(.768+.425*ash);
       spec=pow(shine,108.)*.514+pow(shine,19.)*.079;
     }
     float lambert=max(0.,dot(roughNormal,lightDir));
@@ -245,6 +364,31 @@ const frag=/* glsl */`
     float side=dot(normal.xz,lightDir.xz);
     float indirect=1.-.81*visibility;
     ambient+=indirect*side*vec3(.118,.109,.091);
+    if(surface==${Tex.Bronze}){
+       vec3 p=vWorld*3.812;
+       vec3 w=normal*normal;
+       vec3 wear=texture(atlas,vec3(p.yz,${Tex.Patina}.0)).rgb*w.x+
+         texture(atlas,vec3(p.xz,${Tex.Patina}.0)).rgb*w.y+
+         texture(atlas,vec3(p.xy,${Tex.Patina}.0)).rgb*w.z-.5;
+       vec3 fleck=texture(atlas,vec3(vec2(p.x-p.z,p.y+.34*p.z)*.266,${Tex.Patina}.0)).rgb-.5;
+       vec3 ray=reflect(-viewDir,normal);
+       float sky=smoothstep(-.048,.685,ray.y+.391*wear.r+.367*fleck.b);
+       float rim=1.-abs(dot(normal,viewDir));
+       albedo+=vec3(.134,.145,.18)*(sky+.82*rim*rim)+.098*wear.r+.051*fleck.b;
+       ambient+=vec3(.127,.133,.145);
+       float highlight=dot(normal,normalize(lightDir+viewDir));
+       spec=pow(max(0.,highlight),41.)*.394;
+    }
+    if(surface==${Tex.Iron}){
+       // Broad, broken sky reflections keep the curved black iron
+       // readable in the deep shade between two open door leaves.
+       vec3 ray=reflect(-viewDir,normal);
+       vec3 wear=texture(atlas,vec3(3.7*(vWorld.xz+.75*vWorld.y),${Tex.Patina}.0)).rgb-.5;
+       float sky=smoothstep(-.28,.831,ray.y+wear.g*.291);
+       float rim=1.-abs(dot(normal,viewDir));
+       albedo+=vec3(.104,.133,.17)*(sky+.97*rim*rim)+.068*wear.r;
+       spec=pow(max(0.,dot(normal,normalize(lightDir+viewDir))),38.)*.28;
+    }
     if(surface==${Tex.Cloth}){
        // Broad highlights across curved silk and a fine sheen towards
        // the folded edges. Leave the hair and dark footwear matte.
@@ -270,10 +414,10 @@ const frag=/* glsl */`
           spec=pow(max(0.,dot(normal,normalize(viewDir+lightDir))),24.)*.112;
        }
     }
-    if(surface==${Tex.Screen}||surface==${Tex.Gallery}||surface==${Tex.Paper}||
+    if(surface==${Tex.Hanji}||surface==${Tex.LakeLattice}||surface==${Tex.Screen}||surface==${Tex.Gallery}||surface==${Tex.Paper}||
        surface==${Tex.LiftingDoor}||surface==${Tex.WarmScreen}||surface==${Tex.JadeWindow}||surface==${Tex.GoldLattice}||
        (surface>=${Tex.CourtScreen}&&surface<=${Tex.Sill})||
-       (surface>=${Tex.ThroneLattice}&&surface<=${Tex.CouncilPanel})||
+       (surface>=${Tex.ThroneLattice}&&surface<=${Tex.FlowerShadow})||
        (surface>=${Tex.GreenLeaf}&&surface<=${Tex.ShrineLeaf})||
        surface==${Tex.LongLattice}||surface==${Tex.ShortLattice}){
        // Hanji is translucent. Recover the diffuse portion of the light
@@ -299,7 +443,16 @@ const frag=/* glsl */`
        ambient+=vec3(.896,1.,1.053)*exposed;
        albedo*=vec3(.934,1.02,1.094);
     }
-    if(surface==${Tex.Pane}){
+    if(surface==${Tex.Basin}){
+       vec3 ray=reflect(-viewDir,normal);
+       vec3 eddy=texture(atlas,vec3(vWorld.xz*.73,${Tex.Patina}.0)).rgb-.5;
+       float sky=smoothstep(.32,.852,ray.y+.15*eddy.r+.09*ray.x);
+       float edge=1.-abs(dot(normal,viewDir));
+       float f=.119+.79*pow(edge,3.);
+       albedo=mix(albedo+.092*eddy.b,skyBase(ray)*(.334+.693*sky),f+.083*sky);
+       spec=pow(max(0.,dot(ray,lightDir)),206.)*.913;
+       ambient+=vec3(.182,.232,.245);
+    }else if(surface==${Tex.Pane}){
        // Dark interiors, a distant bright horizon and reflections that
        // shift across the glazing as the visitor moves.
        vec3 ray=reflect(-viewDir,normal);
@@ -310,7 +463,8 @@ const frag=/* glsl */`
        albedo+=glass*(light*vec3(.494,.457,.391)+vec3(.078,.122,.139)*(1.-abs(dot(viewDir,normal))));
        ambient+=vec3(.143,.178,.185);
     }
-    else if(surface>=${Tex.TabletRed})ambient+=vec3(.244,.218,.222);
+    else if(surface>=${Tex.ArmEdge}&&surface<=${Tex.GreenBud})ambient+=vec3(.152,.146,.142);
+    else if(!relief&&surface!=${Tex.Bronze}&&surface>=${Tex.TabletRed})ambient+=vec3(.244,.218,.222);
     float foot=length((vWorld.xz-actor.xz)*vec2(1.,.85));
     if(foot<3.1&&visibility>.02){
       vec3 p=(walkerVP*vec4(vWorld+normal*.004,1.)).xyz*.5+.5;
@@ -337,10 +491,12 @@ const frag=/* glsl */`
     gl_FragColor=vec4(col,1.);
  }
 `
-const depthVertex=/* glsl */`
+export const depthVertex=/* glsl */`
+ ${displacement}
  attribute vec4 ink;
  #ifdef USE_INSTANCING
  attribute vec4 iInk;
+ attribute vec2 iUv;
  #endif
  varying vec2 vUv;
  flat varying int surface;
@@ -350,6 +506,9 @@ const depthVertex=/* glsl */`
    #ifdef USE_INSTANCING
      p=instanceMatrix*p;
      surface=int(max(ink.a,iInk.a)*255.+.5);
+     float winding;
+     vec3 n=instanceNormal(mat3(instanceMatrix),normal,winding);
+     p.xyz=raised(p.xyz,n,surface,layoutUV(uv,iUv,surface),length(instanceMatrix[1].xyz));
    #else
      surface=int(ink.a*255.+.5);
    #endif
@@ -420,19 +579,20 @@ export class Daylight {
   private walkerMap=shadowMap(384)
   private walkerVP=new THREE.Matrix4()
   private walkerEye=new THREE.OrthographicCamera(-1.38,1.38,1.38,-1.38,.04,7)
-  constructor(planting:Planting,prepared?:{atlas:THREE.DataArrayTexture;ao:THREE.DataTexture;stoneMap:THREE.DataArrayTexture}){
+  constructor(planting:Planting,prepared?:{atlas:THREE.DataArrayTexture;ao:THREE.DataTexture;stoneMap:THREE.DataArrayTexture;reliefMap:THREE.DataArrayTexture}){
     this.atlas=this.pixels.bake(makePaint,prepared?.atlas)
     this.ao=this.pixels.bake(()=>bakeGroundAO(planting),prepared?.ao)
     const uniforms={walkerVP:{value:this.walkerVP},figure:{value:this.walkerMap.depthTexture},
+      cut:{value:this.pixels.bake(reliefs,prepared?.reliefMap)},
       atlas:{value:this.atlas},stoneMap:{value:this.pixels.bake(stones,prepared?.stoneMap)},ao:{value:this.ao},
       fringe:{value:this.pixels.bake(()=>outerShade(this.woodland))},
       shade:{value:this.broad.map.depthTexture},sunVP:{value:this.broad.vp},
       detailMap:{value:this.detail.map.depthTexture},detailVP:{value:this.detail.vp},
       inverseSize:{value:new THREE.Vector2(1/this.broad.map.width,1/this.detail.map.width)},
       actor:{value:this.actor},soles:{value:this.soles},lightDir:{value:sun},highView:{value:0}}
-    this.material=new THREE.ShaderMaterial({uniforms,vertexShader:vert,fragmentShader:frag,side:THREE.DoubleSide})
+    this.material=new THREE.ShaderMaterial({uniforms,vertexShader:lightVertex,fragmentShader:frag,side:THREE.DoubleSide})
     Object.assign(this.material.defaultAttributeValues,{lift:[0]})
-    this.depthPass=new THREE.ShaderMaterial({uniforms:{atlas:uniforms.atlas},vertexShader:depthVertex,fragmentShader:depthFragment,side:THREE.DoubleSide,colorWrite:false})
+    this.depthPass=new THREE.ShaderMaterial({uniforms:{atlas:uniforms.atlas,cut:uniforms.cut},vertexShader:depthVertex,fragmentShader:depthFragment,side:THREE.DoubleSide,colorWrite:false})
   }
   portrait(r:THREE.WebGLRenderer,scene:THREE.Scene){
     const cam=this.walkerEye,a=this.actor

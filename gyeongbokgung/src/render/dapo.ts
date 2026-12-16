@@ -1,4 +1,6 @@
 import {clamp,type Building} from '../plan'
+import {orders,spandrel,libraryBud} from './carvings/brackets'
+import {scrollBoard} from './carvings/wings'
 import type {Brush} from './brush'
 import {paint as p,Tex} from './paint'
 import type {Level} from './roofs'
@@ -25,7 +27,8 @@ export function interlocked(g:Brush,b:Building,xs:number[],w:number,hi:number,ea
    const upper=hi===b.survey?.upperCrown
    const count=(upper?b.survey?.upperGanpo:b.survey?.ganpo)?.[lateral?1:0]
    const throne=b.id==='근정전',library=b.id==='집옥재',bay=xs.length-1
-   const module=library?'dapo1':throne?'dapo3':'dapo2'
+   const group=orders[library?0:throne?2:1]
+   const module=lod===2?group.near:group.far
    const reach=reaches(b)
    const H=eave-hi,scale=clamp(c/.559,.732,1.184)
    const t=min(.309*scale,.196*H),bottom=hi-.754*t,seat=bottom+1.936*t
@@ -68,8 +71,6 @@ export function interlocked(g:Brush,b:Building,xs:number[],w:number,hi:number,ea
      if(lod===2){
        g.box(x,hi+.157*t,depth*1.024,.208*scale,2.472*t,.376*scale,white,Tex.CloudFace)
        g.pin(x,hi+.156*t,depth*1.024+.196*scale,.203*scale,2.417*t,.031,white,Tex.ArmTip)
-       g.pin(x,cap-.107,reach+.226,.205*scale,.291,reach*.503,0xd5532f,Tex.Wood)
-       g.pin(x,cap-.102,reach+.24+reach*.251,.184*scale,.271,.028,0xffda7e,Tex.Cheomcha)
      }
    }
    for(let i=0;i<=bay;i++){
@@ -77,13 +78,20 @@ export function interlocked(g:Brush,b:Building,xs:number[],w:number,hi:number,ea
      if(!i)continue
      const len=xs[i]-xs[i-1]
      const n=(count?.[i-1]??clamp(Math.round(len/1.51)-1,1,5))+1
-     for(let j=1;j<n;j++){
+     const detail=library?libraryBud:b.id==='사정전'?scrollBoard:spandrel
+     const plaque=lod===2?detail.near:detail.far
+     let previous=xs[i-1]
+     for(let j=1;j<=n;j++){
         let fraction=j/n
-        if(b.id==='근정문'&&upper&&lateral&&n===2){
+        if(j<n&&b.id==='근정문'&&upper&&lateral&&n===2){
           // Drawing 125 locates these slightly nearer the corner.
           fraction=i===1?1.279/2.755:1.476/2.755
         }
-        arms(xs[i-1]+fraction*len,false)
+        const x=j===n?xs[i]:xs[i-1]+fraction*len
+        if(j<n)arms(x,false)
+        const span=x-previous
+        g.part(plaque,(previous+x)*.5,seat,.109,min(span*(library?.831:.604),.894),min(.565,rise*(library?.478:.415)),1,white)
+        previous=x
      }
    }
    if(lod===2&&!library){

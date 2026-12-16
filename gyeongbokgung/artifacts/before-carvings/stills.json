@@ -1,0 +1,824 @@
+[
+  {
+    "file": "artifacts/gwanghwamun.png",
+    "title": "광화문과 월대",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "광화문",
+    "pos": [
+      -2.37,
+      0.698,
+      49.14
+    ]
+  },
+  {
+    "file": "artifacts/geunjeongjeon.png",
+    "title": "근정전 마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "근정전",
+    "pos": [
+      2.22,
+      0.104,
+      -224
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghoeru.png",
+    "title": "경회루",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "경회루",
+    "pos": [
+      -141.77,
+      0,
+      -363.95
+    ]
+  },
+  {
+    "file": "artifacts/hyangwonjeong.png",
+    "title": "향원지와 향원정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "향원정",
+    "pos": [
+      -8.36,
+      0,
+      -665.27
+    ]
+  },
+  {
+    "file": "artifacts/sajeongjeon.png",
+    "title": "사정전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "사정전",
+    "pos": [
+      0.18,
+      0.015,
+      -333.645
+    ]
+  },
+  {
+    "file": "artifacts/gangnyeongjeon.png",
+    "title": "강녕전과 보계",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "강녕전",
+    "pos": [
+      -6.2,
+      0,
+      -380.25
+    ]
+  },
+  {
+    "file": "artifacts/gyotaejeon.png",
+    "title": "교태전과 양쪽 익각",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "교태전",
+    "pos": [
+      0.25,
+      0.015,
+      -426.84
+    ]
+  },
+  {
+    "file": "artifacts/sujeongjeon.png",
+    "title": "수정전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "수정전",
+    "pos": [
+      -92.8,
+      0,
+      -306
+    ]
+  },
+  {
+    "file": "artifacts/geoncheonggung.png",
+    "title": "건청궁 장안당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "장안당",
+    "pos": [
+      1.9,
+      0,
+      -790.9
+    ]
+  },
+  {
+    "file": "artifacts/sojubang.png",
+    "title": "내소주방",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "내소주방",
+    "pos": [
+      78.67,
+      0.015,
+      -396.6
+    ]
+  },
+  {
+    "file": "artifacts/jibokjae.png",
+    "title": "집옥재와 팔우정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "집옥재",
+    "pos": [
+      -83.83,
+      0,
+      -825.89
+    ]
+  },
+  {
+    "file": "artifacts/sinmumun.png",
+    "title": "신무문 안쪽",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "신무문",
+    "pos": [
+      -129.33,
+      0,
+      -832.84
+    ]
+  },
+  {
+    "file": "artifacts/heungnyemun.png",
+    "title": "흥례문과 금천 앞마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "흥례문",
+    "pos": [
+      2,
+      0.104,
+      -81
+    ]
+  },
+  {
+    "file": "artifacts/geunjeongmun.png",
+    "title": "근정문과 행각",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "근정문",
+    "pos": [
+      -4,
+      0.052,
+      -174
+    ]
+  },
+  {
+    "file": "artifacts/geumcheon.png",
+    "title": "영제교 동쪽",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "영제교",
+    "pos": [
+      10.56,
+      0,
+      -145.418
+    ]
+  },
+  {
+    "file": "artifacts/jagyeongjeon.png",
+    "title": "자경전과 청연루",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "자경전",
+    "pos": [
+      78.44,
+      0,
+      -474.91
+    ]
+  },
+  {
+    "file": "artifacts/donggung.png",
+    "title": "동궁 자선당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "자선당",
+    "pos": [
+      93.419,
+      0,
+      -333.209
+    ]
+  },
+  {
+    "file": "artifacts/seonwonjeon.png",
+    "title": "선원전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "선원전",
+    "pos": [
+      171.28,
+      0,
+      -678.41
+    ]
+  },
+  {
+    "file": "artifacts/taewonjeon.png",
+    "title": "태원전과 복도",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "태원전",
+    "pos": [
+      -245.046,
+      0,
+      -756.069
+    ]
+  },
+  {
+    "file": "artifacts/yakbang.png",
+    "title": "궐내각사 약방",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "약방",
+    "pos": [
+      -162.5,
+      0,
+      -298
+    ]
+  },
+  {
+    "file": "artifacts/geonchunmun.png",
+    "title": "건춘문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "건춘문",
+    "pos": [
+      224.63,
+      0,
+      -239.51
+    ]
+  },
+  {
+    "file": "artifacts/yeongchumun.png",
+    "title": "영추문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "영추문",
+    "pos": [
+      -268.32,
+      0,
+      -255.84
+    ]
+  },
+  {
+    "file": "artifacts/naesabok.png",
+    "title": "내사복 대청",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "내사복",
+    "pos": [
+      -184.801,
+      0,
+      -74.645
+    ]
+  },
+  {
+    "file": "artifacts/janggo.png",
+    "title": "예성문 안쪽 장고",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "서장고",
+    "pos": [
+      -79.66,
+      0,
+      -658.218
+    ]
+  },
+  {
+    "file": "artifacts/heungbokjeon.png",
+    "title": "흥복전과 만의루",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "흥복전",
+    "pos": [
+      -16.813,
+      0,
+      -507.172
+    ]
+  },
+  {
+    "file": "artifacts/map.png",
+    "title": "지도",
+    "mode": "전체 지도",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/map-search.png",
+    "title": "함화당과 주변 행각 검색",
+    "mode": "지명 검색",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/map-route.png",
+    "title": "광화문에서 함화당까지 도보 안내",
+    "mode": "길 찾기",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/haetae.png",
+    "title": "광화문 서쪽 해태",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/haetae-carving.png",
+    "title": "해태의 얼굴과 비늘·갈기",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/woldae-guardians.png",
+    "title": "광화문 어도의 서수와 난간석",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/woldae.png",
+    "title": "광화문 앞 월대",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/yeongjegyo.png",
+    "title": "금천의 영제교와 천록",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/geunjeongjeon-tablet.png",
+    "title": "근정전 현판과 위층 공포",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/geunjeongjeon-eaves.png",
+    "title": "근정전 귀포와 겹처마",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/geunjeongjeon-terrace.png",
+    "title": "근정전의 월대와 답도",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghoeru-pillars.png",
+    "title": "경회루 석주와 우물반자",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/chwihyanggyo.png",
+    "title": "향원지 북안에서 본 취향교와 연꽃",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/hyangwonjeong-close.png",
+    "title": "향원정 남면의 주련과 난간",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/jagyeongjeon-chimney.png",
+    "title": "자경전 십장생 굴뚝과 꽃담",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/bihyeongak.png",
+    "title": "비현각 정면",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/amisan.png",
+    "title": "교태전 뒤 아미산 화계와 굴뚝",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/amisan-chimneys.png",
+    "title": "육각 굴뚝과 석지",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/hamhwadang.png",
+    "title": "함화당 정면과 주련",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/jipgyeongdang.png",
+    "title": "집경당과 복도",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/marang.png",
+    "title": "내사복 좌마랑",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/gwollae-gaksa.png",
+    "title": "궐내각사와 경회지",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/kitchens.png",
+    "title": "소주방과 동쪽 전각군",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/sojubang-well.png",
+    "title": "내소주방 우물과 동쪽의 출입문",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/jibokjae-facade.png",
+    "title": "집옥재의 주련과 상부 창살",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/geoncheonggung-front.png",
+    "title": "건청궁 남행각과 솟을문",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/jangandang.png",
+    "title": "장안당과 추수부용루",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/gonnyeonghap.png",
+    "title": "곤녕합·옥호루와 서복도",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/geoncheonggung-court.png",
+    "title": "건청궁 일곽",
+    "mode": "기록용 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/overview.png",
+    "title": "궁궐 전경",
+    "mode": "기록용 평행 투영",
+    "width": 1764,
+    "height": 1392,
+    "viewport": [
+      1176,
+      928
+    ]
+  },
+  {
+    "file": "artifacts/yangban-front.png",
+    "title": "선비 정면",
+    "mode": "기록용 인물 시점",
+    "width": 936,
+    "height": 1200,
+    "viewport": [
+      624,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/yangban-side.png",
+    "title": "선비 보행 중 측면",
+    "mode": "기록용 인물 시점",
+    "width": 936,
+    "height": 1200,
+    "viewport": [
+      624,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/yangban-back.png",
+    "title": "선비 후면",
+    "mode": "기록용 인물 시점",
+    "width": 936,
+    "height": 1200,
+    "viewport": [
+      624,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/iphone-portrait.png",
+    "title": "세로 화면",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "근정전",
+    "pos": [
+      2.22,
+      0.104,
+      -224
+    ]
+  },
+  {
+    "file": "artifacts/iphone-landscape.png",
+    "title": "가로 화면",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "경회루",
+    "pos": [
+      -141.77,
+      0,
+      -363.95
+    ]
+  }
+]

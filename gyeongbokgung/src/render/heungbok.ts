@@ -1,3 +1,6 @@
+import {sashes,hung} from './carvings/domestic'
+import {windowPull} from './carvings/fittings'
+import {plainSingle} from './carvings/wings'
 import {span,type Building,type V3} from '../plan'
 import {chamberFloor,facade,stepsById} from '../sections'
 import type {Brush} from './brush'
@@ -89,12 +92,10 @@ export function woodenBrackets(g:Brush,b:Building,xs:number[],w:number,y:number,
      const x=xs[i]
      g.pin(x,y+h*.272,.188,.513,.291,.638,honey,Tex.Wood)
      g.pin(x,y+h*.519,.354,.352,.308,1.093,heartwood,Tex.Wood)
+     g.part(lod===2?plainSingle.near:plainSingle.far,x,y+h*.339,.415,.889,h*.831,
+        b.form==='rearHall'?1.084:.921,wh)
      if(lod===1)continue
-     const side=b.form==='rearHall'?.997:.872
-     const pts:V3[]=[[x,y+.107,.127],[x,y+.143,.503],[x,y+.241,side*.764],[x,y+.415,side]]
-     for(let j=1;j<pts.length;j++)g.beam(pts[j-1],pts[j],.201,.146,pine,'cube',Tex.Wood)
      g.pin(x,y+h*.524,.912,.349,.271,.075,honey,Tex.Wood)
-     g.pin(x,y+h*.676,.483,.839,.197,.493,honey,Tex.Wood)
      for(const s of [-1,1]){
         g.pin(x+.351*s,y+h*.746,.542,.225,.176,.242,heartwood,Tex.Wood)
         g.beam([x,y+h*.309,.225],[x+s*.458,y+h*.46,.246],.127,.132,pine,'cube',Tex.Wood)
@@ -106,7 +107,8 @@ function windowLeaf(g:Brush,l:number,r:number,y:number,hi:number,n:number,lod:Le
   const width=r-l,x=(l+r)*.5,h=hi-y
   wallPanel(g,l,r,y,hi,-.077,pine,Tex.Wood,width*.763)
   const toe=y+(room?.326:.095)
-  wallPanel(g,l+.105,r-.105,toe,hi-.058,-.052,0xffebc9,Tex.WarmScreen,n,1,.912)
+  if(lod===2)sashes(g,l+.105,r-.105,toe,hi-.058,-.037,n,Tex.LiftingDoor,0xfff5e7,'warm')
+  else wallPanel(g,l+.105,r-.105,toe,hi-.058,-.052,0xffebc9,Tex.WarmScreen,n,1,.912)
   if(!lod)return
   for(const level of [y+.036,toe-.019,hi-.04])g.pin(x,level,.014,width,.097,.172,heartwood,Tex.Wood,width*.673)
   for(let j=1;j<n;j++)g.pin(l+width*j/n,(toe+hi)*.5,.01,.063,hi-toe,.123,honey,Tex.Wood)
@@ -114,15 +116,6 @@ function windowLeaf(g:Brush,l:number,r:number,y:number,hi:number,n:number,lod:Le
      for(let j=0;j<n;j++){
         const left=l+width*j/n,right=l+width*(j+1)/n
         if(room)g.pin((left+right)*.5,y+.169,-.002,right-left-.091,.142,.032,0xd9a46d,Tex.Wood)
-        for(const k of [.169,.535,.84]){
-           const t=toe+(hi-toe)*k
-           g.pin((left+right)*.5,t,.025,right-left,.048,.086,heartwood,Tex.Wood)
-           if(k!==.535)g.pin((left+right)*.5,t+.067,.021,right-left,.019,.077,heartwood)
-        }
-     }
-     for(const s of [-1,1]){
-        g.pin(x+s*.062,y+h*.579,.068,.062,.128,.046,iron)
-        if(n>2)g.pin(x+s*width*.233,y+h*.294,.067,.037,.133,.021,iron)
      }
   }
 }
@@ -147,7 +140,7 @@ export function rearFace(g:Brush,b:Building,xs:number[],side:number,base:number,
         wallPanel(g,l,r,y,hi,-.042,heartwood,Tex.Wood,w*1.615)
         if(lod){
            for(const h of [y+.33,hi-.328])g.pin(mid,h,.025,w,.091,.094,pine,Tex.Wood)
-           for(const s of [-1,1])g.pin(mid+s*.079,(y+hi)*.5,.062,.068,.126,.046,iron)
+           for(const s of [-1,1])windowPull(g,mid+s*.079,(y+hi)*.5,-.033,.516,lod===2)
         }
      }else if((main&&front&&i>=3&&i<=5)||(range&&room==='청')){
         const z=main?-4.01:-1.624
@@ -161,8 +154,8 @@ export function rearFace(g:Brush,b:Building,xs:number[],side:number,base:number,
            g.pin(mid,y-.047,.015,w,.131,.173,pine,Tex.Wood)
            for(const a of [l,r])g.pin(a,(y+hi)*.5,z+.186,.217,hi-y,.236,deep,Tex.Wood)
            if(lod===2){
-             g.pin(mid,hi-.065,-.571,w-.057,.086,1.838,tint(honey,1.082),Tex.WarmScreen,4)
-             for(const s of [-1,1])g.pin(mid+w*.279*s,hi+.098,.294,.019,.326,.026,iron)
+             g.pin(mid,hi-.065,-.571,w-.057,.086,1.838,tint(honey,1.082),Tex.Wood)
+             for(const s of [-1,1])hung(g,mid+w*.255*s,hi-.137,-.571,w*.457,1.82,true)
            }
         }
      }else windowLeaf(g,l,r,y,hi,w>2.1?4:3,lod,!range)

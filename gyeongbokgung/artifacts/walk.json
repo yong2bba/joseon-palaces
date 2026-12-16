@@ -1,6 +1,6 @@
 {
   "fps": 24,
-  "frames": 2088,
+  "frames": 2160,
   "video": {
     "streams": [
       {
@@ -8,23 +8,23 @@
         "width": 1280,
         "height": 720,
         "r_frame_rate": "24/1",
-        "nb_read_frames": "2088"
+        "nb_read_frames": "2160"
       }
     ],
     "format": {
-      "duration": "87.000000"
+      "duration": "90.000000"
     }
   },
   "shots": [
     {
       "name": "광화문 월대",
       "start": 0,
-      "time": 8,
-      "metres": 11.46,
+      "time": 6,
+      "metres": 8,
       "end": [
-        -2.441,
-        0.698,
-        38.38
+        -2.652,
+        0.66,
+        41.834
       ],
       "minRange": 5.2,
       "hiddenFrames": 0,
@@ -35,7 +35,7 @@
     },
     {
       "name": "광화문 홍예",
-      "start": 8,
+      "start": 6,
       "time": 12,
       "metres": 20.62,
       "end": [
@@ -51,8 +51,25 @@
       ]
     },
     {
+      "name": "흥례문 답도",
+      "start": 18,
+      "time": 7,
+      "metres": 7.36,
+      "end": [
+        -2.697,
+        0.052,
+        -108.998
+      ],
+      "minRange": 3.25,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "흥례문"
+      ]
+    },
+    {
       "name": "영제교",
-      "start": 20,
+      "start": 25,
       "time": 7,
       "metres": 11.17,
       "end": [
@@ -69,13 +86,13 @@
     },
     {
       "name": "근정전 마당",
-      "start": 27,
-      "time": 8,
-      "metres": 12.54,
+      "start": 32,
+      "time": 6,
+      "metres": 9.08,
       "end": [
-        3.78,
+        4.067,
         0.052,
-        -235.899
+        -232.451
       ],
       "minRange": 5.16,
       "hiddenFrames": 0,
@@ -86,13 +103,13 @@
     },
     {
       "name": "근정전 월대",
-      "start": 35,
+      "start": 38,
       "time": 10,
-      "metres": 12.45,
+      "metres": 12.37,
       "end": [
         2.25,
-        1.722,
-        -260.648
+        1.684,
+        -260.574
       ],
       "minRange": 4.96,
       "hiddenFrames": 0,
@@ -103,7 +120,7 @@
     },
     {
       "name": "강녕전",
-      "start": 45,
+      "start": 48,
       "time": 8,
       "metres": 6.56,
       "end": [
@@ -121,7 +138,7 @@
     },
     {
       "name": "경회지",
-      "start": 53,
+      "start": 56,
       "time": 9,
       "metres": 6.49,
       "end": [
@@ -139,7 +156,7 @@
     },
     {
       "name": "건청궁",
-      "start": 62,
+      "start": 65,
       "time": 6,
       "metres": 7.35,
       "end": [
@@ -156,7 +173,7 @@
     },
     {
       "name": "취향교",
-      "start": 68,
+      "start": 71,
       "time": 11,
       "metres": 15.34,
       "end": [
@@ -173,7 +190,7 @@
     },
     {
       "name": "신무문",
-      "start": 79,
+      "start": 82,
       "time": 8,
       "metres": 11.46,
       "end": [

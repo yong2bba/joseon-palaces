@@ -1,5 +1,5 @@
 import {at,bounds,buildings,clamp,findGround,grounds,inPoly,known,local,mix,nearest,rad,ring,span,type Building,type V2,type V3} from './plan'
-import {gateRailing,columnD,roofSpan,tabletHalf,cheonrok,terraceRails,dapdoHeight,approach,chamberFloor,doorPlane,shutGate,vaultBoard,vaultInset,libraryStair,libraryCurbs,towerStair,gardenStones,gardenLevels,terraceBase,arches,islandRails,jetty,banquetRect,raisedSpan,banquetStairs,bridge,burners,waterPots,facade,guardians,interiorStairs,isles,passage,pillarsById,plantedStep,platforms,rails,rankStones,stepsById,streams,waterShapes,wells,type Ramp} from './sections'
+import {gateYards,seasonalStacks,loftShaft,loftFloor,loftEntries,courtLoft,gateCheek,porchDepth,sillWidth,gateSteps,gateRailing,columnD,roofSpan,hallSteps,cheekEdge,cheonrok,cheonrokSeat,terraceRails,approach,chamberFloor,doorPlane,shutGate,vaultBoard,vaultInset,libraryStair,librarySlab,libraryCurbs,towerStair,windStand,gardenStones,gardenSteps,terraceBase,arches,islandRails,jetty,pondStones,northBeds,banquetRect,raisedSpan,banquetStairs,bridge,burners,waterPots,facade,guardians,interiorStairs,isles,passage,pillarsById,platforms,rails,rankStones,stepsById,streams,waterShapes,wells,type Ramp} from './sections'
 import {stores} from './jars'
 import {plant,type Planting} from './garden'
 import {overhang} from './render/roofs'
@@ -78,32 +78,50 @@ export class Estate {
        for(const side of [-1,1])this.solid(box(x+side*(w*.5-.233),z+l*.5,.542,l+.21,0,'어도 소맷돌'),0,y+.64)
        return
    }
+   const gate=s.kind==='carved'?hallSteps(s):s.kind==='tablet'||s.kind==='gateWing'?gateSteps(s):null
+   const sides=s.kind==='terrace'||s.kind==='council'
+   const edge=(i:number)=>gate?gate.edge(i):sides?cheekEdge(s,i):l*i/n
    if(y>.325){
      for(let i=0;i<n;i++){
-       const t=l*(i+.5)/n
-       this.solid(box(x+Math.sin(angle)*t,z+Math.cos(angle)*t,w,l/n+.042,angle,'섬돌'),h,y-(y-h)*i/n+.05,false)
+       const a=edge(i),b=edge(i+1),t=(a+b)*.5
+       this.solid(box(x+Math.sin(angle)*t,z+Math.cos(angle)*t,w,b-a+.042,angle,'섬돌'),h,y-(y-h)*i/n+.05,false)
      }
    }
-   if(s.kind==='jagyeong')this.solid(box(x+w*.5+.084,z+l-.142,.51,.601,0,'자경전 계단 석수'),0,y+.268,true,false)
-   if(s.kind==='tablet'){
-      const rim=(y-h)/n+.023,upper=y+.044
-      this.floor(B,upper,0,(u,v)=>{
-         const t=clamp(.5-v/l)
-         return abs(u)<.545?mix(h+rim,upper,t):mix(h,y,Math.ceil(t*n)/n)
-      })
-      for(const side of [-1,1]){
-        const u=side*(w*.5-.199)
-        this.solid(box(x+Math.sin(angle)*l*.5+Math.cos(angle)*u,z+Math.cos(angle)*l*.5-Math.sin(angle)*u,.408,l+.136,angle,'궁문 소맷돌'),h,y+.36)
-      }
-      return
+   if(s.kind==='sill')for(const sign of [-1,1]){
+      const width=sillWidth(s),u=sign*(w-width)*.5,v=l*(n-1)/(2*n)
+      this.solid(box(x+Math.sin(angle)*v+Math.cos(angle)*u,z+Math.cos(angle)*v-Math.sin(angle)*u,
+         width,2*v,angle,'보계 소맷돌'),h,y+.04)
    }
    if(s.kind==='carved'||s.kind==='terrace'||s.kind==='council')for(const q of terraceRails(s)){
      this.solid(box(x+Math.sin(angle)*q.z+Math.cos(angle)*q.x,z+Math.cos(angle)*q.z-Math.sin(angle)*q.x,
        q.w,q.l,angle,'월대 소맷돌'),h,y+.79)
    }
+   if(gate){
+      const {start,end,crest,half,edge}=gate
+      const carved=s.kind!=='gateWing'
+      this.floor(B,carved?crest:y,0,(u,v)=>{
+         const d=v+l*.5
+         if(carved&&abs(u)<half&&d>=start&&d<=end)
+            return mix(crest,crest-3*gate.h,(d-start)/(end-start))
+         for(let j=0;j<n;j++)if(d<=edge(j+1))return y-j*gate.h
+         return h
+      })
+      if(s.kind==='tablet')for(const side of [-1,1]){
+        const u=side*gateCheek,t=end-.477
+        this.solid(box(x+Math.sin(angle)*t+Math.cos(angle)*u,z+Math.cos(angle)*t-Math.sin(angle)*u,.388,1.142,angle,'궁문 소맷돌'),gate.foot,y+.18)
+      }
+      return
+   }
    this.floor(B,y,0,(u,v)=>{
+     if(sides){
+        for(let i=0;i<n;i++)if(v+l/2<=edge(i+1))return y-i*(y-h)/n
+        return h
+     }
+     if(s===libraryStair){
+        const {width,start,end,crest,h}=librarySlab,d=v+l*.5
+        if(abs(u)<=width/2&&d>=start&&d<=end)return mix(crest,crest-2*h,(d-start)/(end-start))
+     }
      const t=clamp(.5-v/l)
-     if(s.kind==='carved'&&abs(u)<tabletHalf&&t>.5)return dapdoHeight(s,t)
      return mix(h,y,Math.ceil(t*n)/n)
    })
  }
@@ -114,8 +132,9 @@ export class Estate {
      this.solid(box(...at(b,(start+end)/2),end-start,b.depth,a,b.id),0,h)
    }
    for(const [x,w,ht] of arches(b)){
-     pier(x-w/2+.19)
-     start=x+w/2-.19
+     const jamb=b.id==='연휘문'?.067:.19
+     pier(x-w/2+jamb)
+     start=x+w/2-jamb
      if(shutGate(b))this.solid(box(...at(b,x,doorPlane(b)),w,.172,a,b.id+' 닫힌 문'),0,h)
      // The upper spans narrow progressively under the vault.
      const v=ht-w*.5
@@ -131,6 +150,12 @@ export class Estate {
      if(!small)this.solid(box(...at(b,x),w,b.depth,a,b.id+' 홍예 앙판'),vaultBoard(ht)-.134,h,false)
    }
    pier(b.width*.5)
+   if(b.id==='연휘문'){
+      this.floor(box(...b.center,1.929,1.106,a),.32)
+      this.floor(box(...b.center,1.951,1.618,a),.156)
+      this.solid(box(...b.center,2.33,2.054,a,b.id+' 기와'),3.082,4.16,false)
+      return
+   }
    if(small){
       const y=h-clamp(b.depth*.214,.145,.53)-.07
       this.solid(box(...b.center,b.width+.18,b.depth+.436,a,b.id+' 기와'),y-.158,h+.043,false)
@@ -148,6 +173,10 @@ export class Estate {
       }
       if(q.landing)this.solid(box(...at(b,q.s*(q.start+q.run+q.landing/2),q.z0),q.landing,q.w,a,id),0,q.level)
       this.solid(box(...q.wing,q.extension,q.front-q.outer,a,b.id+' 육축 날개'),0,h)
+      if(q.shoulder){
+         const {x,z,w,d,top}=q.shoulder
+         this.solid(box(...at(b,x,z),w,d,a,b.id+' 여장 끝 석수대'),0,top+1.01)
+      }
    }
  }
  private building(b:Building){
@@ -165,21 +194,53 @@ export class Estate {
       }
       if(raisedSpan(b))this.floor(box(x,z,raisedSpan(b),d,k.angle,b.id),b.height+.052,0,(_,v)=>k.surface(v)+.052)
       if(k.wood)this.floor(box(x,z-d*.5-.461,w+.373,.533,k.angle,b.id),.126)
-      const edge=b.name==='영제교'?.639:k.wood?.147:.105
+      const edge=b.name==='영제교'?.639:k.wood?.147:b.area==='경회루'?.387:k.rails?.286:.182
       for(const s of [-1,1])this.solid(box(x+Math.cos(k.angle)*(w-edge)*s/2,z-Math.sin(k.angle)*(w-edge)*s/2,edge,d-.074,k.angle,b.id+' 난간'),0,b.height+1.06,true,true)
+      if(b.area==='경회루')for(const s of [-1,1])for(const u of [-1,1]){
+         this.solid(box(x+u*(d*.5-.192),z+s*(w*.5-.19),.408,.406,0,b.id+' 법수'),b.height,b.height+1.52,false)
+      }
+      return
+   }
+   if(b.form==='sundial'){
+      this.floor(B,b.platform)
+      this.slope(stepsById.get(b.id)![0])
+      this.solid(box(x,z,.395,.395,0,b.id),b.platform,b.height)
+      return
+   }
+   if(b.form==='wicket'){
+      const {xs,col,ceiling}=passage(b)
+      const [aRoof,dRoof]=b.survey!.roofSize!
+      this.floor(box(x,z,w+.27,d-.153,a),b.platform)
+      if(b.platform>.26)this.floor(box(x,z,w+.293,d+.284,a),.214)
+      for(const u of xs){
+         this.solid(box(...at(b,u),col+.122,d,a,b.id+' 문기둥'),0,ceiling)
+      }
+      this.solid(B,ceiling,b.height,false)
+      if(b.area==='경회루'){
+         // The paired bracket arms reach well past the posts. Use the
+         // depth of the arms on both sides for the camera only.
+         for(const u of xs)this.solid(box(...at(b,u),col+.191,d+.785,a,b.id+' 익공'),ceiling-.217,b.height-.68,false)
+      }
+      this.solid(box(x,z,aRoof,dRoof,a,b.id+' 처마'),b.height-1.014,b.height+.05,false)
       return
    }
    if(b.form==='revetment'){this.floor(B,b.height);return}
    if(b.structure==='wall'||b.structure==='chimney'){
       this.solid(B,0,b.height+terraceBase(b))
-      if(b.structure==='chimney')this.solid(box(x,z,w+.423,d+.556,a,b.id+' 기와'),b.height-.801,b.height+.27,false)
+      if(b.structure==='chimney')this.solid(box(x,z,w+.423,d+.556,a,b.id+' 기와'),b.height+terraceBase(b)-.921,b.height+terraceBase(b)+.046,false)
       if(b.structure==='wall'&&b.form!=='spring'){
          const level=b.height-(b.form==='fortress'||b.form==='sluice'?.55:.21)
          this.solid(box(x,z,w+.18,d+.384,a,b.id+' 담장 기와'),level-.155,level+clamp(d*.214,.145,.53)+.057,false)
+         if(b.form==='amisanE'&&!b.orientation)this.solid(box(x-w*.21,z,w*.58+.18,d+.384,a,b.id+' 꺾임'),level,b.height+.406,false)
       }
       return
    }
    if(b.form==='arch'||b.form==='postern'||b.form==='moon')return this.arch(b,B)
+   for(const {x,z,h} of seasonalStacks(b)){
+      this.solid(box(...at(b,x,z+.539),1.102,2.118,a,b.id+' 굴뚝 받침'),0,.624)
+      this.solid(box(...at(b,x,z),.921,.921,a,b.id+' 굴뚝'),.618,h)
+      this.solid(box(...at(b,x,z),1.304,1.304,a,b.id+' 굴뚝 기와'),h-.948,h-.322,false)
+   }
    const {bw,bd,eave,r,hi,col}=facade(b)
    const e=overhang(b),H=b.height+(b.survey?.spire??0)
    const gable=b.roof==='matbae'
@@ -201,7 +262,7 @@ export class Estate {
       return
    }
    if(b.form==='corner'){
-      const {landing,d,ramp}=towerStair(b)
+      const {landing,d,ramp,side}=towerStair(b)
       const {w,length,angle,n,x:cx,z:cz}=ramp
       this.floor(box(...landing,w,d,angle,b.id+' 계단참'),b.platform)
       this.slope(ramp)
@@ -211,10 +272,17 @@ export class Estate {
          this.solid(box(cx+sn*u,cz+cs*u,w,length/n,angle,b.id+' 돌계단'),0,b.platform*(1-j/n),false)
       }
       for(const s of [-1,1]){
-        const u=(.5*w-.086)*s,v=(length-d)*.5
-        this.solid(box(cx+cs*u+sn*v,cz-sn*u+cs*v,.174,length+d,angle,b.id+' 계단 난간'),0,b.platform+.678,true,false)
+        const outside=s===side,u=(.5*w-(outside?.154:.071))*s,v=(length-d)*.5
+        this.solid(box(cx+cs*u+sn*v,cz-sn*u+cs*v,outside?.346:.298,length+d,angle,b.id+' 계단 난간'),0,b.platform+.678,true,false)
+        if(outside){
+           const z=length-.267
+           this.solid(box(cx+cs*u+sn*z,cz-sn*u+cs*z,s<0?.528:.675,s<0?.585:.82,angle,b.id+' 서수'),0,s<0?1.563:1.8)
+        }
       }
       this.solid(B,0,H)
+      // The vine bands and the six projecting stone courses below
+      // the parapet stand proud of the base on all four faces.
+      this.solid(box(x,z,b.width+.35,b.depth+.35,a,b.id+' 돌림띠'),b.platform-1.51,b.platform+.04,false)
       return
    }
    if(b.survey?.roofAcross){
@@ -230,6 +298,18 @@ export class Estate {
       const other=known(id),dir=index?1:-1
       const beyond=dir*local(b,...other.center)[0]-w*.5+other.depth*.5+ad
       if(beyond>0)this.solid(box(...at(b,dir*(w+beyond)*.5),beyond,d+ad*2,a,b.id+' 모서리 처마'),eaveBase,H,false)
+   }
+   if(courtLoft(b)){
+      const q=loftEntries.find(t=>t.id===b.id)!
+      const floor=loftFloor(b)-.265
+      this.floor(box(x,z,bw,bd,a,b.id+' 누하'),r)
+      for(const u of span(b.grid[0]))for(const v of span(b.grid[1])){
+         if(loftShaft(b,u,v))this.obstacle(...at(b,u,v),.559,floor,b.id+' 석주')
+      }
+      this.solid(box(x,z,w+.431,d+.431,a,b.id+' 누마루'),floor,H,false)
+      this.solid(box(q.x+q.dir*.219,q.z,2.074,.319,q.angle,b.id+' 현판'),2.458,3.593,false)
+      if(b.id==='융문루')this.solid(box(q.x+q.dir*.567,q.z,1.081,1.07,q.angle,'융문루 사다리'),.273,2.339)
+      return
    }
    if(b.form==='library'){
       this.solid(box(...at(b,0,d*.5+.882),.79,.23,a,b.id+' 현판'),eave-2.216,eave-.563,false)
@@ -271,7 +351,7 @@ export class Estate {
            this.solid(box(x+Math.cos(theta)*u+Math.sin(theta)*v,z-Math.sin(theta)*u+Math.cos(theta)*v,span,.121,theta,b.id+' 난간'),0,1.65)
          }
       }
-      this.floor(box(x,z,1.274,6.18,a,b.id+' 문지방'),b.survey.lowerFloor!)
+      this.floor(box(x,z,1.274,6.736,a,b.id+' 문지방'),b.survey.lowerFloor!)
       for(const q of stepsById.get(b.id)!)this.slope(q)
       return
    }
@@ -281,6 +361,17 @@ export class Estate {
        this.floor(box(x,z,bw,bd,a,b.id+' 장주초'),low)
        this.floor(box(x,z,width,bd,a,b.id+' 기단'),r)
      }else this.floor(box(x,z,bw,bd,a,b.id+' 기단'),r)
+     for(const side of [0,2]){
+        const depth=porchDepth(b,side)
+        if(!depth)continue
+        const t=(side?-1:1)*(d/2+depth-.043)
+        const gap=b.form==='annex'&&side===2?0:.585
+        for(const sign of [-1,1]){
+           const pos=at(b,sign*(w/2+gap)/2,t)
+           this.solid(box(...pos,w/2-gap+.048,.16,a,b.id+' 툇마루 난간'),r-.026,r+(b.form==='annex'?.462:.757))
+        }
+        this.solid(box(...at(b,0,t*.5),w,Math.abs(t)+.16,a,b.id+' 툇마루'),r-.241,r+(b.form==='annex'?.075:.361),false)
+     }
      if(b.id==='교태전')for(const s of [-1,1]){
         this.solid(box(...at(b,s*(w*.5-1.535),d*.5+1.791),1.43,.484,a,b.id+' 아궁이'),0,r+.444)
      }
@@ -315,6 +406,7 @@ export class Estate {
      const y=banquet?r+b.survey!.stoneShaft!-.043:r+b.columnHeight-.144
      for(const [u,v] of pillarsById.get(b.id)!)this.obstacle(u,v,banquet?.909:.319,y,b.id+' 기둥')
      this.solid(B,y,H,false)
+     if(banquet)this.solid(box(x,z,w+1.55,d+1.55,a,'경회루 궁판과 계자'),y,b.survey!.upperBase!+.795,false)
      if(banquet)for(const {x,near,far,w} of banquetStairs){
        this.solid(box(...at(b,x,(near+far+.322)/2),w+.189,near-far+.482,a,b.id+' 누상계단'),0,y)
      }
@@ -329,22 +421,33 @@ export class Estate {
    for(const q of platforms){
      const B=box(q.x,q.z,q.w,q.d,0,q.kind)
      if(q.kind==='garden'){
-        this.floor(B,q.y,0,(_,v)=>plantedStep(q.z+v,q.t,q.b))
-        const steps=gardenLevels(q.t,q.b)
-        for(let j=1;j<steps.length;j++){
-           const start=steps[j],end=steps[j-1],z=(start+end)*.5
-           this.solid(box(q.x,z,q.w,end-start+.155,0,q.name),0,plantedStep(z,q.t,q.b)+.021,false)
+        for(const {x,w,end,start,h} of gardenSteps(q.t,q.b,q.l,q.r)){
+           this.floor(box(x,(start+end)*.5,w,end-start,0,q.name),h)
+           // Grass blades reach .39 m above each bed. Do not back
+           // the camera into the next terrace's planting.
+           this.solid(box(x,(start+end)*.5,w+.29,end-start+.37,0,q.name+' 화단'),h,h+.397,false)
         }
      }else this.floor(B,q.y)
      for(const r of q.ramps)this.slope(r)
      if(q.kind==='libraryCourt'){
         const s=libraryStair
         for(const u of libraryCurbs){
-           this.solid(box(s.x+u,s.z+s.length*.5,.414,s.length+.19,0,'집옥재 계단 소맷돌'),0,q.y+.19,true,false)
-           this.solid(box(s.x+u,s.z+s.length+.058,.634,.686,0,'집옥재 석수'),0,.923,false)
+           const out=abs(u)>2
+           for(let i=0;i<8;i++){
+              const l=s.length/10
+              this.solid(box(s.x+u,s.z+(i+.5)*l,out?.575:.365,l+.052,0,'집옥재 계단 소맷돌'),0,q.y-i*librarySlab.h+(out?.317:.134))
+           }
+           this.solid(box(s.x+u,s.z+(out?2.494:2.416),out?.706:.517,out?.61:.729,0,'집옥재 석수'),0,1.16)
         }
-        for(const sign of [-1,1])this.solid(box(q.x+sign*(q.w+s.w)*.25,q.b-.159,(q.w-s.w)*.5,.121,0,'집옥재 난간'),q.y,q.y+.5,true,false)
      }
+   }
+   for(const g of gateYards){
+      const {x,north,length:l,height:h,span,shoulder}=g
+      this.floor(box(x,north+l/2,span*2,l),h+.104,0,(u,v)=>g.level(u,v+l/2))
+      for(let j=1;j<=8;j++){
+         const w=span-(span-shoulder)*(j-1)/8
+         this.solid(box(x,north+l*(j-.5)/8,w*2,l/8,0,g.id+' 안마당'),0,h*j/8+.104,false)
+      }
    }
    for(const q of grounds){
      const {x,z,w,d}=bounds(q.points)
@@ -354,7 +457,22 @@ export class Estate {
        if(d>w)this.floor(box(x,z,w*(q.midRatio??.32),d),.104)
      }
      if(q.kind==='woldae')this.floor(box(x,z,5.26,d),.698)
-     if(q.kind==='spring')this.solid(box(q.points[0][0],q.points[0][1]-.35,2.26,1.88,0,q.name),0,1.13,true,false)
+     if(q.kind==='spring'){
+        const [u,v]=q.points[0]
+        this.solid(box(u+.421,v-.946,5.391,3.432,0,q.name),0,.699)
+        for(let i=0;i<4;i++){
+           const step=box(u+3.236+i*.319,v-.946,.326,3.281,0,q.name)
+           this.floor(step,.693-i*.171)
+           this.solid(step,0,.693-i*.171,false)
+        }
+        this.solid(box(u+.197,v-2.757,3.067,.324,0,q.name),0,.682)
+        this.solid(box(u+1.584,v+1.413,1.09,.293,0,q.name),0,.528)
+        this.solid(box(u+1.434,v+1.9,.772,.685,0,q.name),0,.241)
+        this.solid(box(u-1.592,v+1.89,1.077,1.204,0,q.name),0,.522)
+        this.solid(box(u,v-.946,1.298,1.179,0,q.name),.682,1.122)
+        this.solid(box(u,v+1.021,4.274,.512,0,q.name),0,.517)
+        this.solid(box(u,v+1.9,2.099,1.25,0,q.name),0,.356)
+     }
    }
    for(const q of wells){
      const {x,z,name,rim:r,y,square,width:w,h}=q
@@ -364,8 +482,13 @@ export class Estate {
      const size=w*(square?.94:.88)
      this.floor(box(x,z,size,size,0,name+' 석대'),h,square?0:size/2)
    }
-   for(const q of gardenStones)this.solid(box(q.x,q.z,q.w,q.d,0,q.name),q.y,q.y+q.h)
-   for(const q of rails.concat(islandRails)){
+   for(const q of northBeds)this.solid(box(q.x,q.z,q.w,q.d,0,q.name),0,q.y)
+   for(const q of [...gardenStones,...pondStones,windStand])this.solid(box(q.x,q.z,q.w,q.d,0,q.name),q.y,q.y+q.h)
+   for(const {x,y,z,w,side} of islandRails){
+      this.solid(box(x,z,side?.286:w,side?w:.286,0,'경회루 섬 난간'),y,y+.838)
+      for(const d of [-1,1])this.solid(box(x+(side?0:d*w*.5),z+(side?d*w*.5:0),.409,.409,0,'경회루 섬 법수'),y,y+1.52,false)
+   }
+   for(const q of rails){
       if(q.z>0){
         // The large posts on the Gwanghwamun platform stand on a
         // continuous stone footing. The central ramp is still open.
@@ -374,13 +497,16 @@ export class Estate {
       }else this.solid(box(q.x,q.z,q.side?.197:q.w,q.side?q.w:.197,0,'월대 난간'),q.y,q.y+1.026)
    }
    for(const q of rankStones)this.solid(box(q.x,q.z,q.width,q.depth,0,'품계석'),0,q.sill+q.stone+.015,true,false)
-   for(const {x,z} of cheonrok)this.solid(box(x,z,1.56,.812,0,'천록상'),0,.586,true,false)
+   for(const {x,z,yaw} of cheonrok){
+      const {width,depth,offset,top}=cheonrokSeat
+      this.solid(box(x,z+offset*Math.cos(yaw),width,depth,0,'천록상'),0,top+.49,true,false)
+   }
    for(const [x,z,a] of guardians)this.solid(box(x,z,2.542,3.151,a,'해태상'),0,3.6)
-   for(const {x,y,z} of burners)this.solid(box(x,z,1.236,1.236,0,'향로'),y,y+2.106)
-   for(const {x,y,z} of waterPots)this.solid(box(x,z,1.042,1.042,0,'드므'),y,y+1.038,true,false)
+   for(const {x,y,z} of burners)this.solid(box(x,z,1.028,1.028,0,'향로'),y,y+1.711)
+   for(const {x,y,z} of waterPots)this.solid(box(x,z,1.144,1.148,0,'드므'),y,y+.741,true,false)
    for(const s of streams)this.water(box(s.x,s.z,s.width,s.length+.28,s.angle,s.g.name))
    for(const q of waterShapes)this.water(box(q.x,q.z,q.w,q.d,0,q.g.name),q.r,q.r?undefined:q.g.points)
-   this.floor(box(jetty.r-jetty.w/12,jetty.z,jetty.w/6,jetty.d-.234,0,'승선 첫 단'),.18)
+   this.floor(box(jetty.r-jetty.w/(jetty.steps*2),jetty.z,jetty.w/jetty.steps,jetty.d-.234,0,'승선 첫 단'),.18)
    for(const q of isles)this.floor(box(q.x,q.z,q.w,q.d,0,'섬'),q.circle?.24:.18,q.circle?min(q.w,q.d)/2:0)
    for(const store of stores)for(const q of store.rows){
       this.floor(box(q.x,q.z,q.width,q.run+.003,q.a,store.name),q.y)

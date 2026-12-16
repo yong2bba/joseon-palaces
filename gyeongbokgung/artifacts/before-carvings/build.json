@@ -1,0 +1,11 @@
+{
+  "note": "조각 작업 전 보관한 배포본과 시험용 빌드. HTML과 연결된 주 스크립트의 SHA-256이다.",
+  "dist": {
+    "entrySha256": "11cdf567235bdc7d197d710fcf5cdb3f08cd3b213989fc48520144f73c1325b7",
+    "htmlSha256": "e0263af5b9bddc2d89d2f1f81ba561e8d2b156a5aac5f54cf67b34513b7a8926"
+  },
+  "test": {
+    "entrySha256": "19873c40836dffcdf14186b7e2e8f9069fd7510058c8ff791cf987c4b418796f",
+    "htmlSha256": "8e9ca3a920407cc175c80f4328812caf00d787d5a278f2b75c4124c3df45d7f5"
+  }
+}

@@ -1,43 +1,165 @@
-import {at,rad,span,tau,type Building,type V3} from '../plan'
-import {libraryCourt,libraryCurbs,libraryStair} from '../sections'
+import {studyField} from './carvings/tablet-cut'
+import {cloudWing} from './carvings/wings'
+import {narrowPot} from './carvings/finial-pot'
+import {at,known,rad,span,tau,type Building,type V3} from '../plan'
+import {libraryCourt,libraryCurbs,libraryStair,librarySlab} from '../sections'
 import {Brush} from './brush'
 import {paint as p,Tex} from './paint'
-import {beast,stair,wh} from './masonry'
+import {stairBeast} from './carvings/stair-beast'
+import {ridgeDragon} from './carvings/ridge-dragon'
+import {libraryBand} from './carvings/library-stones'
+import {dapdo} from './carvings/dapdo'
+import {backWindows,jadeSash,libraryBoards,libraryLintel,octagonStay,octagonRail,octagonLights} from './carvings/library-wood'
+import {easternBird,westernBird} from './carvings/wood-bird'
+import {stair,wh} from './masonry'
 import {column,frontage,sign,supports} from './timber'
 import {radialRoof,roof,type Level} from './roofs'
 
 const {sin,cos}=Math
 const pine=0x23796a,lacquer=0x843832
-function fence(g:Brush,width:number,y:number,lod:Level,tall=.51){
- const n=Math.ceil(width/1.574)
- g.pin(0,y+tall-.045,0,width,.097,.088,lacquer)
- if(lod)g.pin(0,y+.093,0,width,.099,.112,p.red2)
- for(let j=0;j<=n;j++){
-    const x=(j/n-.5)*width
-    g.pin(x,y+tall*.553,0,.106,tall*1.106,.106,lacquer)
-    if(lod===2)g.pin(x,y+tall*1.12,0,.125,.054,.122,p.red)
+function terrace(g:Brush,lod:Level){
+ const s=libraryStair,{x,z,y,w,d}=libraryCourt
+ g.set(x,0,z)
+ // Course joints measured as fractions of the visible 2.066 m face
+ // (KHS 5798). Keep the bed behind the deepest part of each cut.
+ const course=(a:number,b:number,t:number,col:number)=>{
+    g.box(0,(a+b)/2,0,w+2*t,b-a,d+2*t,col,Tex.Granite,w/1.83,(b-a)/1.83,.91,1,1)
+ }
+ course(0,.273,.076,0xc3b399)
+ course(.273,.671,0,p.stone)
+ course(.671,.83,.077,p.slab)
+ course(.83,1.0,0,p.slab)
+ course(1.0,1.064,.025,p.granite)
+ course(1.064,1.625,0,p.stone)
+ course(1.625,1.68,.025,p.granite)
+ course(1.68,1.88,0,p.slab)
+ course(1.88,y-.005,.082,0xe2d6bc)
+ g.floor(0,y,0,w+.164,d+.164,0xd5c5a6,Tex.Paving,w/3.16,d/3.53)
+ if(!lod)stair(g,s,0)
+ else{
+    terraceFlowers(g,lod===2)
+    flight(g,lod===2)
  }
 }
-function terrace(g:Brush,lod:Level){
- const s=libraryStair,{x,z,y,w,d,b}=libraryCourt
+function terraceFlowers(g:Brush,fine:boolean){
+ const {x,w}=libraryCourt,{z,w:steps}=libraryStair
+ const grid=fine?libraryBand.near:libraryBand.far
+ // NRICH 955, 20 cm upright and 17 cm inverted. Continue round
+ // the two exposed corners as far as the timber links (plate 015099).
+ function run(length:number,d:number){
+    for(const [base,h,a,b,offset,pitch] of [[1.68,.2,.013,.072,2/3,.188],[.83,.17,.072,.013,1/3,.158]]){
+       const n=Math.round(length/(3*pitch)),span=length/n,l=Math.hypot(h,b-a)
+       for(let i=0;i<n;i++){
+          g.stamp(grid,[d*(i+.5)*span,base,a],[span,0,0],[0,h,b-a],[0,(a-b)/l,h/l],
+             p.stone,Tex.White,0,offset)
+       }
+    }
+    for(const k of [1.032,1.652])
+       g.beam([-d*.023,k,.023],[d*length,k,.023],.057,.054,p.stone,'pillar',Tex.Granite,1,length/1.6)
+    // Stagger the vertical joints of the long stones from course to course.
+    for(const [base,h,front,first,pitch] of [[0,.273,.076,.479,1.83],[.273,.398,0,.986,2.434],
+      [.671,.159,.077,.327,1.956],[1.064,.561,0,.849,2.021],[1.88,.181,.082,.168,1.894]]){
+       for(let v=first;v<length;v+=pitch){
+          g.pin(d*v,base+h/2,front,.009,h,.004,0x615540)
+       }
+    }
+ }
+ for(const side of [-1,1]){
+    const link=known(side===1?'집옥재동복도':'팔우정동복도')
+    g.set(x+side*w/2,0,z)
+    run((w-steps)/2+.014,-side)
+    for(const k of [1.032,1.652])g.ball(side*.023,k,.023,.057,.054,.057,p.stone,Tex.Granite)
+    for(const [base,h,a,b] of [[1.68,.2,.013,.072],[.83,.17,.072,.013]]){
+       g.quad([0,base,a],[side*a,base,0],[side*b,base+h,0],[0,base+h,b],p.stone,Tex.Granite,.058,.13)
+    }
+    g.set(x+side*w/2,0,z,side*Math.PI/2)
+    run(z-link.center[1]-link.depth/2+.09,side)
+ }
+}
+function flight(g:Brush,fine:boolean){
+ const s=libraryStair,{x,z,top:y,w,length:l,n}=s
+ const {h,start,end,width,thickness,crest}=librarySlab
+ const ds=l/n,stone=Tex.Granite
  g.set(x,0,z)
- g.box(0,y/2,0,w,y,d,0xe5d5b8,Tex.Blocks,w/4.01,.8,.76,1,3)
- for(const [h,t,col] of [[.125,.241,0xc3b399],[y-.157,.289,0xe2d6bc],[1.087,.131,0xc3b79d]]){
-   g.pin(0,h,0,w+.135,t,d+.158,col,Tex.Granite,w/2.36,1)
+ g.box(0,h,4*ds,w,2*h,8*ds,p.granite,stone,5.7,.521,.821)
+ // Three parallel flights and two continuous bottom courses.
+ for(let j=0;j<n;j++){
+    const a=j*ds,b=a+ds,k=y-j*h
+    const block=(lo:number,hi:number)=>{
+       const span=hi-lo,tone=j%3===0?0xd0c6b5:p.stone
+       // A small dressed arris catches the light. Retain the darker joint
+       // where the tread meets the riser above it.
+       const edge=.005,r=k-h
+       g.quad([lo,r,b],[hi,r,b],[hi,k-edge,b],[lo,k-edge,b],tone,stone,span*.81,h*.81,.736,.994)
+       g.quad([lo,k-edge,b],[hi,k-edge,b],[hi,k,b-edge],[lo,k,b-edge],tone,stone,span*.81,.006)
+       g.quad([lo,k,b-edge],[hi,k,b-edge],[hi,k,a],[lo,k,a],tone,stone,span*.81,ds*.81,1,.88)
+       for(const c of [lo,hi]){
+          g.quad([c,0,a],[c,0,b],[c,k-edge,b],[c,k-edge,a],tone,stone,ds*.81,k*.81,.791,.952)
+          g.quad([c,k-edge,a],[c,k-edge,b],[c,k,b-edge],[c,k,a],tone,stone,ds*.81,.004)
+       }
+       if(j)g.quad([lo,k+.008,a],[hi,k+.008,a],[hi,k,a+.01],[lo,k,a+.01],0x82755e,stone,span*.81,.009)
+    }
+    if(j>=n-2)block(-w/2,w/2)
+    else{
+       const u=j<6?1.75:1.766
+       for(const d of [-1,1]){
+          if(d<0)block(-4.313,-u)
+          else block(u,4.313)
+          if(j>=2&&j<4){
+             if(d<0)block(-1.405,-width/2-.006)
+             else block(width/2+.006,1.405)
+          }
+       }
+       if(j<2||j>=4)block(-1.405,1.405)
+    }
  }
- g.floor(0,y,0,w+.109,d+.141,0xd5c5a6,Tex.Paving,w/3.16,d/3.53)
- stair(g,s,lod)
- for(const u of libraryCurbs){
-   const width=Math.abs(u)>2?.451:.322
-   g.beam([u,y+.092,0],[u,.243,s.length],width,.338,p.stone,'cube',Tex.Granite)
-   g.beam([u,y+.227,0],[u,.37,s.length],width+.027,.172,p.slab,'wood',Tex.Granite)
-   g.pin(u,.182,s.length,width+.26,.367,.616,p.stone,Tex.Granite)
-   if(lod)beast(g,u,.316,s.length+.05,width*.895,p.stone,lod===2)
+ // NRICH 1081, a 557 × 720 mm panel over two rises. Its stepped
+ // border is integral to the stone, separate from the vertical scrolls.
+ const low=crest-2*h,u=width/2
+ g.box(0,(low-.02)/2,(end-.014)*.5,width,low-.02,end-.014,p.slab,stone)
+ dapdo(g,'jibokjae',u,start,crest,end,low,fine)
+ g.part(fine?libraryBand.near:libraryBand.far,0,low-thickness,end,width,thickness,1,p.stone,Tex.White,0,0)
+ for(const d of [-1,1]){
+    // The dark seating joints separate the single carved stone from
+    // both adjoining steps. Stop at the foot of its vertical face.
+    for(const j of [2,3]){
+       const a=ds*j,k=y-j*h
+       g.box(d*(u+.003),k-.5*h-.002,a+ds*.5-.001,.006,h+.001,ds,0x61584c,stone,.006,h)
+    }
+    g.quad([d*u,low-thickness,end],[d*u,low-thickness,end-.015],
+       [d*u,low,end-.015],[d*u,low,end],p.stone,stone,.024,.33)
  }
- g.beam([0,y+.022,.02],[0,y-.675,1.17],.72,.134,p.slab,'cube',Tex.Carving)
- for(const k of [-1,1]){
-    g.set(x+k*(w+s.w)*.25,y,b-.159)
-    fence(g,(w-s.w)*.5,0,lod)
+ g.floor(0,crest,(2*ds+start)/2,width,start-2*ds+.003,p.stone,stone)
+ for(const pos of libraryCurbs){
+    const d=Math.sign(pos)
+    if(Math.abs(pos)>2){
+       const v=ds*7,lo=4*h
+       g.box(pos,3*h-.003,ds*3.5,.566,h*2+.014,v-.004,p.slab,stone,.653,.543,.843)
+       g.box(pos,3*h-.003,ds*6,.575,h*2,ds*1.989,p.stone,stone,.67,.52,.889)
+       const l=.273,r=v-2.243+1.399
+       for(const k of [-1,1]){
+          const u=pos+k*l
+          g.tri([u,lo,0],[u,lo,r],[u,lo+.627,0],p.stone,stone)
+       }
+       g.quad([pos-l,lo,r],[pos+l,lo,r],[pos+l,lo+.627,.002],[pos-l,lo+.627,.002],p.stone,stone)
+       stairBeast(g,'spotted',pos,lo,v-2.243/2,fine,[.548,1.458,2.243],0,0xd8cbb4)
+       g.box(pos,h*2+.072,2.477,.656,.144,.645,p.stone,stone)
+       stairBeast(g,'library',pos,h*2+.142,2.494,fine,[d*.703,.579,.593],0,0xc9bda8)
+    }else{
+       const t=6.835*ds
+       // Each inner cheek has a straight bevelled spine. A separate
+       // carved head ends the spine on the second broad tread.
+       const rise=(v:number)=>y+.014-.667*v
+       for(const k of [-1,1]){
+          const a=pos+k*.173
+          g.quad([a,.365,0],[a,.365,t],[a,rise(t),t],[a,rise(0),0],p.stone,stone,1.84,.873,.829)
+          g.beam([pos+.145*k,rise(0),0],[pos+.145*k,rise(t),t],.053,.063,p.stone,'cube',stone)
+          g.beam([pos+.099*k,rise(0),0],[pos+.099*k,rise(t),t],.023,.042,p.granite,'cube',stone)
+       }
+       g.beam([pos,rise(0)-.07,0],[pos,rise(t)-.07,t],.334,.139,p.slab,'cube',stone)
+       g.box(pos,.533,t+.169,.352,.245,.443,p.granite,stone)
+       stairBeast(g,'head',pos,2*h,2.416,fine,[.515,.574,.727],0,0xd0c3ae)
+    }
  }
 }
 function glass(g:Brush,w:number,y:number,h:number,lod:Level,count:number,z=0,pane=false){
@@ -86,48 +208,48 @@ function front(g:Brush,b:Building,lod:Level){
  const xs=span(b.grid[0]),r=b.platform,crown=r+b.columnHeight,e=b.survey!.eave!,d=b.depth,w=b.width
  const plinth=r+.071
  frontage(g,b,w,d,0)
- const z=-.121
+ const depth=-b.grid[1][0]
  for(let j=0;j<5;j++){
-   const a=xs[j],c=xs[j+1],m=(a+c)*.5,h=c-a,room=j===0||j===4
-   const y=r+2.061,lo=r+2.216,top=crown-.13
+   const room=j===0||j===4,z=room?-.121:depth
+   const a=xs[j],c=xs[j+1],m=(a+c)*.5,h=c-a
+   const y=r+2.061,lo=r+2.204,top=crown-.317
    g.quad([a,lo,z],[c,lo,z],[c,top,z],[a,top,z],wh,Tex.GoldLattice,2,1,1,.951)
    if(lod){
      g.pin(m,(lo+top)*.5,z+.026,.092,top-lo,.085,0x265d50)
      g.pin(m,lo,z+.047,h,.057,.112,0x24584e)
+     libraryLintel(g,lod,m,h-.362,top+.109,z+.053)
+     g.pin(m,top+.119,z-.025,h,.233,.082,p.umber,Tex.Wood)
    }
    if(room){
      const [x0,z0]=at(b,m,d/2)
      g.set(x0,0,z0)
      g.box(0,r+1.035,-.279,h,2.081,.253,lacquer,Tex.Wood)
-     glass(g,h-.462,r+.57,1.352,lod,4,-.107)
-     if(lod)g.box(0,r+.341,-.073,h-.453,.199,.107,0x84a78e,Tex.Meoricho,3)
+     jadeSash(g,lod,0,-.107,r+.318,1.64,h-.462,4,.278)
+     if(lod)libraryBoards(g,lod,h-.461,r+.193)
      frontage(g,b,w,d,0)
    }else{
-     const depth=-3.021
      g.box(m,r+.049,depth*.5,h,.118,-depth+.42,0xba8c5c,Tex.Wood,h*2,1)
-     g.quad([a,r,depth],[c,r,depth],[c,y,depth],[a,y,depth],0x474133,Tex.JadeWindow,4,1,.607,.476)
-     g.pin(m,y-.118,depth*.5,h,.128,-depth,p.umber)
+     g.box(m,r+1.12,depth-.056,h,2.12,.083,0x59362a,Tex.Wood)
+     jadeSash(g,lod,m,depth+.055,r+.101,y-r-.154,h-.183,4,.484,true)
+     g.pin(m,y+.051,depth+.028,h,.152,.177,p.umber)
+     if(lod)g.pin(m,crown+.044,depth*.5,h,.166,-depth,0x854530,Tex.Wood)
      if(j===1||j===3){
-        const x=j===1?a:c
-        g.pin(x,(r+y)*.5,depth*.5,.139,y-r,-depth,p.umber,Tex.Wood)
-     }
-     for(const sign of [-1,1]){
-        const x=m+sign*(h/2-.571)
-        g.box(x,r+1.063,-.145,.647,1.912,.131,0xe6e2dc,Tex.Cloth,1,1,.972,.873)
-        g.pin(x,r+.18,-.114,.654,.075,.156,p.red2)
-        if(lod===2){
-          g.pin(x,y+.054,.173,.871,.026,.057,0x699584)
-          g.pin(x,r+.313,-.071,.643,.029,.02,0xbaac99)
-          for(const k of [-1,1]){
-            const u=x+k*.243,v=r+1.051
-            g.ball(u,v,-.064,.082,.089,.023,0x271d18)
-            g.ball(u,v,-.053,.049,.057,.012,0xcfc8b7)
-            g.ball(u,r+1.95,-.059,.053,.06,.017,0x271d18)
-          }
-        }
+        // Plate 035454 looks west along the open front porch. A pair
+        // of crossed lattices sits below the carved boarding at each end.
+        const west=j===1,x=west?a:c,dir=west?1:-1
+        const [u,v]=at(b,x,d/2+depth*.5)
+        g.set(u,0,v,b.orientation*rad+dir*Math.PI*.5)
+        const span=-depth
+        g.pin(0,r+1.588,-.041,span,3.176,.106,p.umber,Tex.Wood)
+        jadeSash(g,lod,0,.073,r+.111,1.524,span-.178,2,.176)
+        g.pin(0,r+1.734,.036,span,.171,.15,lacquer,Tex.Wood)
+        for(let i=0;i<7;i++)g.pin((i-3)*span/7,r+2.487,.011,span/7-.004,1.326,.09,0x7bafa0,Tex.Wood,.362,1.281)
+        const bird=west?westernBird:easternBird
+        g.part(lod===2?bird.near:bird.far,.012,r+2.406,.089,dir*1.063,1.039,.462,0xffffff)
+        frontage(g,b,w,d,0)
      }
    }
-   g.pin(m,r+2.112,-.031,h,.213,.259,lacquer,Tex.Wood)
+   g.pin(m,r+2.112,z+.09,h,.213,.259,lacquer,Tex.Wood)
    if(lod)g.pin(m,crown-.028,.043,h,.082,.239,pine)
  }
  for(const [j,x] of xs.entries()){
@@ -138,8 +260,8 @@ function front(g:Brush,b:Building,lod:Level){
      // Each of the six front posts carries a line of the paired inscriptions.
      const top=crown-.221,bottom=top-1.791,u=.108,face=j===0||j===xs.length-1?.481:.268
      g.pin(x,(top+bottom)*.5,face-.043,.244,top-bottom+.027,.074,p.umber)
-     g.quad([x-u,bottom,face],[x+u,bottom,face],[x+u,top,face],[x-u,top,face],
-         wh,j<3?Tex.ScrollLeft:Tex.ScrollRight,.326,1,1,1,(j%3)/3+.003)
+     g.part(lod===2?studyField.near:studyField.far,x,(top+bottom)*.5,face,2*u,top-bottom,1,
+         wh,j<3?Tex.ScrollLeft:Tex.ScrollRight,(j%3)/3+.003,0)
    }
  }
  supports(g,b,xs,w,crown,e,.398,lod,false,false)
@@ -150,27 +272,12 @@ function front(g:Brush,b:Building,lod:Level){
 function rear(g:Brush,b:Building,lod:Level){
  const r=b.platform,w=b.width,h=b.survey!.eave!
  frontage(g,b,w,b.depth,2)
- g.box(0,(h+r)*.5,0,w+.422,h-r,.429,0xfbe2b7,Tex.BrickRed,w/1.388,(h-r)*1.273,.878,.895,3)
- g.pin(0,r+.105,0,w+.522,.209,.532,p.granite,Tex.Granite)
- // The rear moon door is closed, so no opening leads into an interior.
- const u=.966,y=r+1.193
- g.ball(0,y,.226,u*2.34,u*2.34,.13,p.granite)
- const n=lod?36:12
- for(let i=0;i<n;i++){
-    const angle=tau*i/n,next=tau*(i+1)/n
-    const pt=(a:number,k:number):V3=>[sin(a)*u*k,y+cos(a)*u*k,.313]
-    const a=pt(angle,1),p0=pt(next,1)
-    g.quad(pt(next,1.174),pt(angle,1.174),a,p0,i%2?0xdcbba0:0xc79d7f,Tex.Granite)
-    const j=g.count
-    for(const v of [[0,y,.312] as V3,p0,a])g.vertex(v,[0,0,1],0x8d4531,Tex.Wood,v[0]*3,(v[1]-y)*.42)
-    g.face(j,j+1,j+2)
- }
- g.pin(0,y,.333,.087,u*2,.068,p.darkwood)
- for(const t of [-1,1])g.ball(t*.133,y-.137,.357,.091,.094,.062,p.gold)
+ backWindows(g,lod,w,r,h)
  g.pin(0,h-.061,.16,w+.785,.249,.542,p.deep)
  if(lod)for(let i=0;i<6;i++){
    const x=(i/5-.5)*w
-   g.part('step',x,h-.451,.379,.757,.893,.954,wh)
+   g.pin(x,h-.565,.217,.165,.879,.487,p.red2,Tex.Wood)
+   g.part(lod===2?cloudWing.near:cloudWing.far,x,h-.567,.485,.757,.866,.962,wh)
  }
  g.origin(b)
 }
@@ -184,11 +291,10 @@ export function library(g:Brush,b:Building,lod:Level){
  front(g,b,lod)
  roof(g,b,{w,d,y:b.survey!.eave!,top:b.height,e:b.survey!.overhang!,up:.135,spring:.427},lod)
  if(lod)for(const s of [-1,1]){
-   const x=s*(w/2+.766),y=b.height+.496
-   g.ball(x,y,0,.457,.49,.416,0x62796c)
-   g.beam([x,y+.003,0],[x-s*.358,y+.31,0],.193,.217,0x517365,'wood')
-   g.beam([x-s*.358,y+.31,0],[x-s*.211,y+.475,0],.117,.114,0x52705b,'wood')
-   for(const j of [-1,1])g.ball(x-.082*s,y+.042,j*.183,.125,.125,.085,0xbdb592)
+   const x=s*(w/2+.568),y=b.height+.373
+   g.pin(x+s*.036,y-.217,0,.536,.289,.312,p.cap,Tex.Granite)
+   g.lathe(x+s*.184,y-.221,0,[[.139,-.109],[.209,-.032],[.191,.187],[.136,.231],[.039,.242]],14,0xebe4ce,Tex.Granite,.985)
+   g.part(lod===2?ridgeDragon.near:ridgeDragon.far,x,y,0,.32,.841,.737,wh,Tex.Bronze,1,1,-s*Math.PI/2)
  }
 }
 
@@ -236,7 +342,14 @@ export function octagonalLibrary(g:Brush,b:Building,lod:Level){
  ring(R*.924,floor,.245,p.red2,Tex.Wood)
  ring(R*.89,upper-.138,.158,p.red2,Tex.Wood)
  ring(R,upper,.166,p.rust,Tex.Wood)
- ring(R*.864,top+.18,.247,p.deep)
+ ring(R*.864,top+.355,.247,p.deep)
+ if(lod){
+    for(let i=0;i<8;i++){
+       const a=da*(i+.5)
+       g.beam([0,top+.006,0],[R*.844*sin(a),top+.006,R*.844*cos(a)],.099,.116,p.deep,'cube',Tex.Wood)
+    }
+    g.part('oct',0,top+.035,0,2*R*.837,.071,2*R*.837,wh,Tex.Coffer,9,9)
+ }
  const f=.84,w=m*f
  for(let i=0;i<8;i++){
     const dir=da*i
@@ -250,44 +363,35 @@ export function octagonalLibrary(g:Brush,b:Building,lod:Level){
     if(lod){
       g.pin(j,r+.103,0,.601,.207,.601,p.slab,Tex.Granite,1,1,-da/2)
       g.pin(j,floor-.225,0,.658,.183,.664,lacquer,Tex.Wood,1,1,-da/2)
+      octagonStay(g,lod,j+.208,floor-.218,1)
+      octagonStay(g,lod,-j-.208,floor-.218,-1)
+      g.pin(0,floor-.21,0,w-.41,.124,.125,0x528670,Tex.Wood)
+      if(lod===2)for(let a=-4;a<=4;a++)g.pin(.133*a,floor-.274,0,.048,.097,.083,0x65887f)
     }
-    for(const [y,h] of [[floor,upper],[upper,top]]){
-       const low=y+.372,high=h-.476
-       g.pin(0,y+.196,-.05,w,.392,.134,pine)
-       glass(g,w-.386,low,high-low,lod,4,0,true)
-       g.pin(j,(y+h)*.5,0,.262,h-y,.263,p.red2,Tex.Wood,1,1,-da/2)
-       g.pin(0,h-.256,-.048,w,.465,.142,lacquer,Tex.Wood)
-       g.pin(0,(high+low)*.5,-.091,w,high-low,.096,lacquer,Tex.Wood)
-       g.pin(0,h-.164,.066,w+.092,.265,.331,wh,Tex.Beam,1.457)
-       if(lod){
-         g.pin(0,y+.269,.029,w,.156,.132,wh,Tex.Eave,2)
-         g.pin(0,h-.361,.04,w,.094,.142,pine)
-         for(const v of [-1,1])g.pin(v*w*.42,(low+high)*.5,.082,.11,high-low,.127,lacquer)
-       }
+    // Eight unobstructed openings under the upper roof, as in the
+    // glass plates. On the lower floor the sill is just above the rail.
+    g.pin(j,(floor+top)*.5,0,.304,top-floor,.307,p.red2,Tex.Wood,1,1,-da/2)
+    g.pin(0,floor+.131,-.023,w,.267,.143,lacquer,Tex.Wood)
+    octagonLights(g,w-.316,upper-floor-.635,floor+.267,lod)
+    g.pin(0,upper-.214,-.041,w,.334,.214,lacquer,Tex.Wood)
+    g.pin(0,upper-.291,.042,w,.119,.181,pine,Tex.Wood)
+    g.pin(0,top-.061,0,w+.139,.211,.317,wh,Tex.Beam,1.386)
+    g.pin(0,top-.361,0,w,.108,.183,lacquer,Tex.Wood)
+    if(lod){
+       for(let k=1;k<5;k++)g.pin((k/5-.5)*w,top-.231,0,.033,.214,.073,pine,Tex.Wood)
+       g.pin(0,upper-.176,.094,w+.084,.192,.163,wh,Tex.Beam,1.461)
     }
     if(lod){
-      g.part('step',j,top+.254,.183,.712,.653,1.125,wh,Tex.White,1,1,-da/2)
+      g.part(lod===2?cloudWing.near:cloudWing.far,j,top+.254,.183,.712,.653,1.125,wh,Tex.White,1,1,-da/2)
       g.beam([j,upper-.578,0],[-m*.5,upper-.115,k*(1-f)],.139,.155,lacquer)
       g.pin(0,top+.249,.124,w+.36,.271,.561,wh,Tex.Eave,1.36)
     }
     elevation(k)
-    fence(g,m,upper,lod,.602)
-    if(lod){
-      g.pin(0,upper+.25,0,m,.112,.104,wh,Tex.Beam,3)
-      for(let a=0;a<8;a++){
-        const x=m*((a+.5)/8-.5)
-        g.pin(x,upper+.329,.016,.064,.407,.08,pine)
-        if(lod===2)for(const h of [.167,.286,.459])g.pin(x,upper+h,.019,.073,.043,.084,h===.286?0xe5ba89:0x8db6ad)
-      }
-    }
+    octagonRail(g,lod,m,upper,false)
     elevation(k*.926)
-    g.pin(0,floor+.1,0,m*.93,.105,.094,p.red)
-    if(lod){
-      g.pin(0,floor+.302,0,m*.939,.083,.08,lacquer)
-      for(let j=-2;j<2;j++)g.pin(m*.93*j/4,floor+.169,0,.081,.388,.081,lacquer)
-    }
+    octagonRail(g,lod,m*.926,floor,true)
  }
  g.origin(b)
  radialRoof(g,b,eave,s.finialBase!,s.roofRadius!,8,lod)
- g.lathe(0,s.finialBase!,0,[[.387,-.12],[.348,.079],[.271,.153],[.324,.216],[.131,.298],[.181,.396],[.135,.596],[.085,.678],[.134,.776],[.029,.904]],lod?14:8,0x50635c)
+ g.part(lod===2?narrowPot.near:narrowPot.far,0,s.finialBase!,0,1,1,1,wh)
 }

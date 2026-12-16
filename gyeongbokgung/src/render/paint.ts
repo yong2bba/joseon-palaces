@@ -1,41 +1,30 @@
+import {Tex} from './palette'
+export {Tex,paint,tint} from './palette'
 import * as THREE from 'three'
 import {finish} from './pixels'
 import {ceilingPaintings} from './ceilings'
-import {stoneReliefs,hallWindows} from './court-art'
+import {hallWindows} from './court-art'
 import {banquetArt} from './banquet-art'
 import {clearSash,jadeLeaf,goldTransom} from './library-art'
 import {pavilionArt,lotusLeaf} from './pavilion-art'
+import {write} from './carvings/lettering'
+import {cutInk,hasInscription,inscription,tabletArt} from './carvings/tablet-art'
+import {beamArt,rafterFlower,rafterBand} from './carvings/beam-art'
 import {bracketArt} from './bracket-art'
 import {gateArt} from './gate-art'
 import {chamberScreens} from './chamber-screens'
-import {drawOrnaments} from './ornaments'
-import {rankStones} from '../sections'
+import {drawPine} from './pine-screen'
+import {dialWords,drawDial} from './carvings/dial-art'
+import {distantEnds} from './carvings/tile-art'
+import {stoneWords} from './carvings/garden-stone-art'
 import {buildings,random,tau,clamp} from '../plan'
 
-// Each layer wraps independently. Repeating modules keep their own mip chain,
-// so a tile edge never picks up a neighbouring panel or a sign.
-export const enum Tex {
-  White, Granite, Blocks, Brick, Roof, Wood, Plaster, Earth, Paving, Avenue, Beam, Eave, Lotus,
-  Screen, Door, Gallery, Paper, Reed, Cloth, Course, BrickRed, TileEnd, Lattice, Bark, Moss, Scale, Leaves, Needles, Willow, Bloom, Grass,
-  Sash, Carving, Pine, Plum, Bamboo, Crane, Key, Mask, Vine, Longevity1, Longevity2, Longevity3, FlowerWall, TurtleShell, BirdRelief, BeastRelief, Perforated, WarmScreen, JadeWindow, GoldLattice, ScrollLeft, ScrollRight, Clock, Phoenix, SacredTurtle, DragonHorse, TwinDragon, TwinTurtle, Qilin, Meadow, CourtScreen, SideScreen, Transom, Sill, BlackBrick, SquareEnd, Rafter, CloudArm, Wadang, HeadBeam, GateLattice, Vents, ScrollEnd, Parapet, Flags, Dapdo, ScrollStone, ThroneLattice, ThroneLight, UpperLight, CouncilLattice, ThronePanel, CouncilPanel, Coffer, CofferHigh, Bang, Maru, Fret, Patina, GreenLeaf, Diamond, Maze, ShrineLeaf, Straw, Glaze, HamhwaScroll, LongLattice, ShortLattice, Post,
-  LotusLeaf, BeamMiddle, Meoricho, CloudFace, ArmTip, BluePanel, Cheomcha, TabletRed, TabletGreen, LakeLattice, LakePanel, LakeRail, Verse, Pane, ChamberVerse, LoftVerse, LiftingDoor, Sign,
-}
-export const paint={
-  stone:0xd5cbbb, slab:0xccc2ab, granite:0xbdae98, shadeStone:0xa39b8f,
-  tile:0x4f5761,cap:0x3a424a,edge:0x2b333f,clay:0xb7a68e,white:0xf2edda,
-  red:0xa54132,red2:0x813629,rust:0x9c4631,ink:0x2c2822,
-  green:0x267766,verdigris:0x609985,deep:0x1d5046,dark:0x253938,
-  jade:0x7aa58e,blue:0x356881,gold:0xf3c166,paper:0xe6d7ad,
-  cedar:0x945739,darkwood:0x643722,oak:0xb3794c,umber:0x4c3327,
-}
-export const tint=(col:number,n:number)=>{
-  const f=(x:number)=>Math.min(255,Math.max(0,Math.round(x*n)))
-  return f(col>>>16)<<16|f((col>>8)&255)<<8|f(col&255)
-}
 type Plaque={tex:number;u:number;v:number;u0:number;v0:number}
 const labels=new Map<string,Plaque>()
 const signPages:string[][]=[]
-const vertical=(k:string)=>k.endsWith('品')||k==='集玉齋'
+const paleSign=(word:string)=>!['玉壺樓','四時香樓','秋水芙蓉樓','坤寧閤'].includes(word)
+const residencePlaque=(word:string)=>word==='長安堂'||word==='坤寧閤'||word==='秋水芙蓉樓'||word==='玉壺樓'||word==='四時香樓'||word==='正化堂'||word==='正始閤'
+const vertical=(k:string)=>k==='集玉齋'
 // Signs are long and narrow. Several share a texture layer. Hero plaques
 // have twice the short-edge resolution of the smaller tablets.
 function collect(words:string[],columns:boolean,n:number){
@@ -50,17 +39,20 @@ function collect(words:string[],columns:boolean,n:number){
  }
 }
 const tabletColors=new Map(buildings.filter(b=>b.survey?.tablet).map(b=>[b.hanja,b.survey!.tablet!.color]))
+for(const b of buildings)if(b.area==='경회루'&&b.form==='wicket')tabletColors.set(b.hanja,'ink')
 const signed=buildings.filter(b=>b.tier!=='C'&&b.structure!=='bridge'&&b.structure!=='chimney')
-collect(signed.map(b=>b.hanja).concat(rankStones.map(q=>q.title)),true,2)
-collect(signed.filter(b=>b.tier==='A'||b.survey?.daechong||b.survey?.tablet).flatMap(b=>b.survey?.eastName?[b.hanja,b.survey.eastName[1]]:[b.hanja]),false,2)
-collect([...signed.map(b=>b.signboard??b.hanja),'洌上眞源'],false,4)
+collect(signed.map(b=>b.hanja),true,2)
+collect(signed.filter(b=>b.tier==='A'||b.survey?.daechong||b.survey?.tablet||residencePlaque(b.hanja)).flatMap(b=>b.survey?.eastName?[b.hanja,b.survey.eastName[1]]:[b.hanja]),false,2)
+collect(signed.map(b=>b.signboard??b.hanja),false,4)
 const libraryVerses=[['稱物納照鏡心彌光','寶花留硏筆墨生香','太華夜碧人聞淸鐘'],['西山朝來致有爽氣','玉樹淩霄雲煙煥采','灑潤含膏雲氣多壽']]
 const hallVerses=['偶坐南池注水經','閒眠東閣修花史','能招過客飮文字','雲裏帝城雙鳳闕','可釣可畊盤谷序']
-// The font builder reads the actual atlas pages, including auxiliary
-// boards and rank stones. Keep the transcribed lines in a single place.
+// Only lettering actually painted with the bundled face belongs here.
+// The other boards, ranks and the spring have their own cut strokes.
 export function inscriptions(){
  const verses=['향원정','곤녕합','옥호루'].flatMap(name=>buildings.find(b=>b.id===name)!.survey!.verses!.map(v=>v[1]))
- return [...signPages.flat(),...libraryVerses.flat(),...hallVerses,...verses,'御筆','XVI'].join('')
+ const printed=signPages.flat().filter(word=>!vertical(word)&&word!=='乾淸宮'&&word!=='玉壺樓'&&
+     !(tabletColors.has(word)&&hasInscription(word)))
+ return [...printed,...libraryVerses.flat(),...hallVerses,...verses,'御筆','XVI','門輝延',...stoneWords.slice(0,2),dialWords].join('')
 }
 export function plaque(hanja:string){return labels.get(hanja)}
 const N=256
@@ -98,8 +90,8 @@ export function* paintLayers(){
  canvas.width=canvas.height=N
  const g=canvas.getContext('2d',{willReadFrequently:true})!
  const rand=random(777)
- if(Tex.Sign+signPages.length>256)throw new Error('색인 텍스처 층 수 초과')
  const layers=Tex.Sign+signPages.length
+ if(layers>Tex.Dapdo)throw Error('현판과 부조 텍스처 번호 중복')
  const pixels=new Uint8Array(N*N*4*layers)
  let layer=0
  function save(source=g){
@@ -110,6 +102,14 @@ export function* paintLayers(){
     g.clearRect(0,0,3,N);g.clearRect(N-3,0,3,N)
   }
   const image=source.getImageData(0,0,N,N)
+  if([Tex.Verse,Tex.ChamberVerse,Tex.LoftVerse,Tex.HamhwaScroll,Tex.ScrollLeft,Tex.ScrollRight].includes(layer))cutInk(image.data,0,0,N,N,true)
+  if(layer>=Tex.Sign){
+    for(const word of signPages[layer-Tex.Sign]){
+       const {u,v,u0,v0}=labels.get(word)!
+       cutInk(image.data,Math.round((u0-.0055)*N),Math.round((1-v-v0-.0055)*N),
+          Math.round((u+.011)*N),Math.round((v+.011)*N),tabletColors.get(word)==='ink'||(residencePlaque(word)&&paleSign(word))||word==='乾淸宮',word==='長安堂')
+    }
+  }
   pixels.set(image.data,N*N*4*layer)
   layer++
   source.clearRect(0,0,N,N)
@@ -247,10 +247,7 @@ export function* paintLayers(){
  band('#943b2d',0,32);band('#e6ad73',32,11);band('#376252',43,20);band('#789b78',63,47);band('#e2dfb4',110,7)
  for(let i=0;i<8;i++)flower(i*32+16,128,22,'#437a86')
  save();yield layer/layers
- fill('#236755')
- for(const [r,c] of [[121,'#152f32'],[115,'#e4c87a'],[106,'#478e8b'],[98,'#183e39']] as const)disk(c,128,128,r)
- flower(128,128,107,'#d25431')
- for(let i=0;i<24;i++) disk('#f9e9ba',128+102*Math.cos(i*tau/24),128+102*Math.sin(i*tau/24),3)
+ rafterFlower(g)
  save();yield layer/layers
  fill('#efe7c9')
  for(let k=0;k<4;k++){
@@ -274,6 +271,15 @@ export function* paintLayers(){
   }
  }
  grain(18,9);save();yield layer/layers
+ fill('#8a3829')
+ for(let i=0;i<7;i++){
+    const x=i*256/7
+    fill(i%3?'#903a2c':'#893324',x,0,256/7,256)
+    fill('#50281e',x,0,1.36,256)
+    fill('#a04c39',x+1.36,0,1.17,256)
+ }
+ grain(16,8);save();yield layer/layers
+ fill('#ffffff');save();yield layer/layers
  fill('#b86b58')
  for(let k=0;k<2;k++){
   const x=k*128
@@ -294,6 +300,7 @@ export function* paintLayers(){
   edge('#985b35',9,x+4,3,120,251)
  }
  grain(11,7);save();yield layer/layers
+ fill('#fbf7eb');save();yield layer/layers
  fill('#f6eed6')
  for(let i=0;i<42;i++)fill(i%2?'#70533365':'#3826118a',i*6.1,0,1+rand(),256)
  for(let i=0;i<7;i++)fill('#4c311c68',0,i*37,256,2.5)
@@ -302,20 +309,7 @@ export function* paintLayers(){
  masonry(6,10,2.2,42);grain(12,14);save();yield layer/layers
  masonry(5,8,1.9,35)
  fill('#b15b39af');grain(17,8);save();yield layer/layers
- fill('#3c3c38')
- for(let t=-2;t<=2;t++){
-   const x=t*128+64
-   g.save();g.translate(x,0);g.scale(1,1.61)
-   line('#232625',26,-64,28,0,55,64,28)
-   line('#85847d',19,-64,24,0,51,64,24)
-   line('#afa99f',3,-64,31,0,58,64,31)
-   disk('#333435',0,40,42);disk('#aaa69c',0,38,40)
-   disk('#5c5d5b',0,38,36)
-   for(let j=0;j<9;j++)disk('#aeaca5',22*Math.sin(j*tau/9),38+22*Math.cos(j*tau/9),5)
-   disk('#989992',0,38,9)
-   g.restore()
- }
- fill('#c6bba5',0,141,256,115);grain(11,8);save();yield layer/layers
+ distantEnds(g);grain(11,8);save();yield layer/layers
  fill('#23342d')
  weave(0,0,12,16,256,256,'#668677',5)
  weave(0,0,3,2,256,256,'#945640',9);save();yield layer/layers
@@ -377,24 +371,7 @@ export function* paintLayers(){
  save();yield layer/layers
  fill('#b14430');for(let i=0;i<10;i++)line('#e3b477',3,0,25.6*i,256,25.6*i+25.6)
  save();yield layer/layers
- fill('#dbc6a9')
- for(let i=-2;i<=2;i++){
-    const x=i*128+64
-    for(const sign of [-1,1])for(const c of [0,1]){
-      g.lineWidth=c?5:13
-      g.strokeStyle=c?'#fff0ca':'#8a725c'
-      g.beginPath();g.moveTo(x,124)
-      g.bezierCurveTo(x+sign*72,109,x+sign*39,21,x+sign*7,45)
-      g.bezierCurveTo(x+sign*(-12),82,x+sign*29,108,x+sign*28,61)
-      g.moveTo(x,122)
-      g.bezierCurveTo(x+sign*126,111,x+sign*46,250,x+sign*21,182)
-      g.bezierCurveTo(x+sign*(-2),143,x+sign*54,134,x+sign*43,173)
-      g.stroke()
-    }
-    disk('#896e56',x,119,18);disk('#f3e3cb',x-1,116,13)
- }
- grain(17,16);save();yield layer/layers
- drawOrnaments(g,()=>{grain(29,15);save()});yield layer/layers
+ drawPine(g,()=>{grain(29,15);save()});yield layer/layers
  masonry(4,9,2.5,46);grain(22,12)
  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
    const x=(i+.5)*N/3,y=(j+.5)*N/3
@@ -455,10 +432,6 @@ export function* paintLayers(){
     g.fillText(numeral,0,-84);g.rotate(tau/12)
  }
  g.restore()
- line(faceInk,7,128,128,185,103)
- line(faceInk,4,112,124,224,151)
- disk(faceInk,128,128,9)
- disk('#c09c60',128,128,4)
  grain(13,6);save();yield layer/layers
  ceilingPaintings(g,save);yield layer/layers
  // The outer meadow uses the same sand aggregate as the inner yards.
@@ -469,21 +442,7 @@ export function* paintLayers(){
  fill('#296149')
  for(const [w,k,c] of [[15,10,'#ddc493'],[12,23,'#1c3031'],[17,39,'#3a916e'],[4,51,'#f0d58f']] as const)edge(c,w,k,k,256-2*k,256-2*k)
  flower(128,128,72,'#2b6a78');grain(9,7);save();yield layer/layers
- fill('#699168')
- band('#242923',0,6);band('#db7945',6,9);band('#f7dc96',15,4);band('#22594d',19,15)
- band('#85baa5',34,5);band('#ffd69b',39,3);band('#94362d',42,7);band('#e5925e',49,5)
- for(let j=0;j<8;j++){
-   const d=j*32
-   for(let s=0;s<2;s++){
-     g.save()
-     if(s){g.translate(0,256);g.scale(1,-1)}
-     disk('#e5d7b2',d+16,26,6);disk('#24443c',d+16,26,3)
-     line('#143934',9,d,54,d+16,72,d+32,54)
-     line('#edc08c',3,d,54,d+16,72,d+32,54)
-     g.restore()
-   }
-   fill('#34564245',d,82,3,93)
- }
+ rafterBand(g)
  grain(18,12);save();yield layer/layers
  fill('#43886f')
  band('#282521',1,10);band('#d07449',10,11);band('#ecd198',21,5)
@@ -498,25 +457,27 @@ export function* paintLayers(){
    g.restore()
  }
  flower(130,128,48,'#418699');grain(12,7);save();yield layer/layers
- // Low relief on the end tiles. Offset the lights on the raised rings.
- fill('#484847')
- for(const [r,c] of [[127,'#9c9d97'],[119,'#4c4d4f'],[113,'#80817f'],[104,'#383c3b'],[99,'#717370']] as const)disk(c,128,128,r)
- for(let i=0;i<12;i++){
-    const a=tau*i/12
-    const x=128+91*Math.cos(a),y=128+91*Math.sin(a)
-    disk('#41423f',x+2,y+2,5);disk('#b0ada1',x-2,y-2,4)
-    g.save();g.translate(128,128);g.rotate(a)
-    for(const [w,h,c] of [[1,1,'#383c3b'],[.86,.83,'#bab7aa'],[.65,.7,'#777875']] as const){
-      g.fillStyle=c;g.beginPath();g.ellipse(54,0,29*w,11*h,0,0,tau);g.fill()
+ // End grain of plain half-round rolls on service buildings and wall caps.
+ fill('#373a3a')
+ for(let i=0;i<2;i++){
+    const x=64+128*i
+    g.save();g.scale(1,1.84)
+    for(const d of [-64,64]){
+       g.beginPath();g.arc(x+d,3,67,.704,2.438)
+       g.strokeStyle='#878984';g.lineWidth=7;g.stroke()
     }
+    disk('#333432',x,38,38);disk('#888883',x,35,35)
+    disk('#3e4244',x,36,32);disk('#6e6e66',x,39,27)
     g.restore()
  }
- disk('#484742',128,128,26);disk('#b3b0a8',125,125,22);disk('#696a69',129,129,17)
+ fill('#847b6f',0,143,256,113)
  grain(26,13);save();yield layer/layers
  gateArt(g,()=>{grain(12,7);save()});yield layer/layers
  // Coarse granite under the high-resolution paving joint map.
  fill('#dfdacd');grain(43,19);save();yield layer/layers
- stoneReliefs(g,()=>{grain(38,14);save()});yield layer/layers
+ // Keep the seeded grain sequence on subsequent windows and eaves
+ // when the two old flat reliefs move into the separate height atlas.
+ for(let i=0;i<2*(21840+N*N);i++)rand()
  hallWindows(g,()=>{grain(21,13);save()});yield layer/layers
  banquetArt(g,()=>{grain(28,12);save()});yield layer/layers
  patina(g);save();yield layer/layers
@@ -643,21 +604,8 @@ export function* paintLayers(){
  }
  lotusLeaf(g);grain(15,6);save();yield layer/layers
  bracketArt(g,()=>{grain(9,7);save()});yield layer/layers
- // Knots and rings picked out in the painted frame of the measured tablets.
- for(const green of [false,true]){
-    fill(green?'#7ba584':'#b33429')
-    band('#533022',0,13);band('#f5c983',13,6)
-    for(const [w,c] of [[16,'#432c29'],[13,'#f2ce8f'],[9,green?'#448062':'#276487'],[4,'#eee9bf']] as const){
-      for(const j of [53,203]){
-        line(c,w,j,58,j+40,129,j,198,j-40,129,j,58)
-      }
-      for(const y of [97,159])line(c,w,0,y,38,y,65,128,100,y,156,y,191,128,218,y,256,y)
-      for(let i=0;i<2;i++){
-        g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(128,101+54*i,29,0,tau);g.stroke()
-      }
-    }
-    disk('#ecd9a6',128,128,13);grain(15,8);save();yield layer/layers
- }
+ beamArt(g,save);yield layer/layers
+ tabletArt(g,()=>{grain(10,6);save()});yield layer/layers
  pavilionArt(g,buildings.find(b=>b.id==='향원정')!.survey!.verses,()=>{grain(11,7);save()});yield layer/layers
  clearSash(g);grain(12,6);save();yield layer/layers
  // Five inscriptions facing the women's court and three on the corner
@@ -692,6 +640,9 @@ export function* paintLayers(){
     fill('#322d24',x,y,26,5);fill('#b6985c',x+12,y+1,6,2)
  }
  grain(17,9);save();yield layer/layers
+ fill('#ffffff');save();yield layer/layers // Cast bronze, patina in world space
+ fill('#ffffff');save();yield layer/layers // Open water in the small vessels
+ drawDial(g);grain(6,3);save();yield layer/layers
  if(layer!==Tex.Sign)throw new Error('텍스처 순서 확인 '+layer)
  const packed=document.createElement('canvas')
  packed.width=packed.height=N
@@ -706,22 +657,9 @@ export function* paintLayers(){
  for(const page of signPages){
   ctx.fillStyle='#221e18';ctx.fillRect(0,0,N,N)
   for(const word of page){
-  if(word==='洌上眞源'){
-    fill('#c4baa5');grain(43,79)
-    g.save();g.translate(0,128);g.scale(1,2.86)
-    g.font='52px Bukgwol'
-    g.textAlign='center';g.textBaseline='middle'
-    ;[...word].reverse().forEach((ch,i)=>{
-      g.fillStyle='#f7eedb';g.fillText(ch,36+i*62,2)
-      g.fillStyle='#746958';g.fillText(ch,35+i*62,.34)
-    })
-    g.restore();saveSign(word)
-    continue
-  }
-  if(word.endsWith('品')||word==='集玉齋'){
-    const rank=word.endsWith('品')
-    fill(rank?'#d1c8b7':'#291e13');grain(rank?36:12,13)
-    if(!rank){
+  if(word==='集玉齋'){
+    fill('#291e13');grain(12,13)
+    {
       edge('#ae793f',3,6,4,244,248)
       edge('#bf935c',3.6,23,11.5,210,233)
       for(const x of [14,242])for(let j=0;j<28;j++){
@@ -733,26 +671,24 @@ export function* paintLayers(){
          line('#d1ad78',2,x-7,y,x,y-2.77,x+7,y,x,y+2.77,x-7,y)
       }
     }
-    g.save();g.translate(128,0);g.scale(rank?2.03:2.267,1)
-    g.fillStyle=rank?'#554e46':'#d9ae71'
-    g.textAlign='center';g.textBaseline='middle'
-    g.font=rank?'56px Bukgwol':'66px Bukgwol'
-    for(const [i,ch] of [...word].entries())g.fillText(ch,0,rank?59+69*i:53+76*i)
+    g.save()
+    g.fillStyle='#c49651'
+    for(const [i,ch] of [...word].entries())write(g,ch,128,54+75*i,151,64,i===2?.831:.979,-.036)
     g.restore();saveSign(word)
     continue
   }
   const color=tabletColors.get(word)
   if(color){
-    fill(color==='ink'?'#f8efd8':'#201d1a')
+    fill(color==='ink'?'#eee4cb':'#201d1a')
     for(let j=1;j<8;j++)fill('#13100f2a',j*32,0,.971,256)
     grain(10,5)
-    const chars=[...word].reverse(),letter=color==='ink'?'#241a1b':color==='gold'?'#ffda79':'#fff7e5'
+    const chars=[...word].reverse(),letter=word==='長安堂'?'#22498c':color==='ink'?'#241a1b':color==='gold'?'#ffda79':'#fff7e5'
     g.save()
     g.textAlign='center';g.textBaseline='alphabetic'
     // This face has full brush strokes. Synthetic bold closes the white
     // space in dense forms such as 勤 and 殿 when the board is minified.
     g.font='73px Bukgwol'
-    for(const [i,v] of chars.entries()){
+    if(!inscription(g,word,letter))for(const [i,v] of chars.entries()){
        const x=word==='香遠亭'?56+i*69:(i+.5)*256/chars.length
        // The calligraphic em box can sit well above the
        // visual centre. Centre the measured ink, keeping a clear margin.
@@ -770,9 +706,9 @@ export function* paintLayers(){
        g.strokeText(v,bias,y,231/chars.length);g.fillText(v,bias,y,231/chars.length)
        g.restore()
     }
-    if(word==='香遠亭'){
+    if(word==='香遠亭'||word==='長安堂'||word==='坤寧閤'){
        g.font='14px Bukgwol'
-       g.fillStyle='#382926'
+       g.fillStyle=word==='坤寧閤'?'#f3c776':'#382926'
        g.save();g.translate(236,17);g.scale(1,2.9)
        g.fillText('御',0,13);g.fillText('筆',0,28)
        g.restore()
@@ -785,13 +721,13 @@ export function* paintLayers(){
     g.restore();saveSign(word)
     continue
   }
-  const home=word==='長安堂'||word==='坤寧閤'||word==='秋水芙蓉樓'||word==='玉壺樓'||word==='四時香樓'||word==='正化堂'||word==='正始閤'
+  const home=residencePlaque(word)
   const whiteBoard=home||word==='乾淸宮'||word==='日華門'||word==='月華門'
   fill(whiteBoard?'#edd4a9':'#231f19');edge('#8e3928',13,6,6,244,244);edge('#bc9156',4,13,13,230,230)
   edge('#6c5d3a',2,18,18,220,220)
   if(home){
      fill('#32231c')
-     if(word!=='秋水芙蓉樓')fill('#f7f1e4',5,4,246,248)
+     if(paleSign(word))fill('#f7f1e4',5,4,246,248)
      grain(7,18)
   }
   const official=['光化門','興禮門','勤政門','勤政殿','思政殿','慶會樓','康寧殿','交泰殿','資善堂','丕顯閣','泰元殿','慈慶殿','璿源殿','文慶殿','會安殿'].includes(word)
@@ -819,9 +755,18 @@ export function* paintLayers(){
        line('#ebcc80',2,x-6,y-2,x+4,y-4,x+1,y+4,x-6,y-2)
     }
   }
+  if(word==='乾淸宮'){
+    fill('#fcf2dd',9,11,238,234)
+    inscription(g,word,'#223f7a');saveSign(word)
+    continue
+  }
+  if(word==='玉壺樓'){
+    inscription(g,word,'#fff0d8');saveSign(word)
+    continue
+  }
   const chars=[...word].reverse()
   const ivory=word==='神武門'||word==='思政殿'
-  g.fillStyle=word==='秋水芙蓉樓'?'#fff0d8':whiteBoard?'#362c21':ivory?'#f4ead5':'#f3c66b'
+  g.fillStyle=word==='咸和堂'?'#fff3d1':!paleSign(word)?'#fff0d8':whiteBoard?'#362c21':ivory?'#f4ead5':'#f3c66b'
   g.textAlign='center';g.textBaseline='middle'
   g.font='72px Bukgwol'
   g.save();g.translate(0,128);g.scale(1,home?2.03:word==='璿源殿'?2.16:2.38)

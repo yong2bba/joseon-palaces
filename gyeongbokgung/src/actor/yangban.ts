@@ -25,7 +25,7 @@ export class Yangban {
     this.group.traverse(mesh=>mesh.layers.enable(2))
     this.pose(0,0,0)
   }
-  pose(time:number,distance:number,motion:number,surface?:Footing,scale=1){
+  pose(time:number,distance:number,motion:number,surface?:Footing,scale=1,dip=0){
     const theta=distance*tau/stride,weight=clamp(motion)
     const t=theta/tau,c=Math.cos(theta),s=Math.sin(theta)
     const idle=Math.sin(time*1.98)*.0036*(1-weight)
@@ -34,10 +34,10 @@ export class Yangban {
     const settle=Math.max(-.079,Math.min(0,left.ankle-.085,right.ankle-.085)*.563)
     // A nearly straight supporting leg at rest. During double support
     // the hips descend enough to reach the heel without stretching a leg.
-    const bob=-.0235*weight*Math.cos(2*theta)-.035*weight+settle
+    const bob=-.0235*weight*Math.cos(2*theta)-.035*weight+settle-dip
     const l=this.left.pose(left,bob,sway),r=this.right.pose(right,bob,sway)
     this.body.position.set(sway,bob+idle,0)
-    this.body.rotation.set(.037*weight+.0032*Math.sin(time),.057*c*weight,.0104*s*weight)
+    this.body.rotation.set(.037*weight+.0032*Math.sin(time)+1.58*dip,.057*c*weight,.0104*s*weight)
     // Rotation about the waist instead of the soles.
     this.body.position.z=-this.body.rotation.x*1.046
     this.body.position.x+=this.body.rotation.z*1.05
@@ -48,7 +48,7 @@ export class Yangban {
     this.arms[0].animate(c,weight,time,s,this.body,this.coat)
     this.arms[1].animate(-c,weight,time,-s,this.body,this.coat)
     this.hat.rotation.y=-.038*c*weight+.075*Math.sin(time*.73)*(1-weight)
-    this.hat.rotation.x=-.026*weight+.013*Math.sin(time*1.78)
+    this.hat.rotation.x=-.026*weight+.013*Math.sin(time*1.78)+1.15*dip
     this.hat.rotation.z=-this.body.rotation.z*.75
   }
   contacts(points:THREE.Vector3[]){
