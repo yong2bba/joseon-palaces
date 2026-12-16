@@ -1,0 +1,546 @@
+{
+  "railings": [
+    {
+      "side": "서",
+      "posts": 20,
+      "supports": 19,
+      "bars": 19
+    },
+    {
+      "side": "동",
+      "posts": 20,
+      "supports": 19,
+      "bars": 19
+    }
+  ],
+  "stonework": [
+    {
+      "near": false,
+      "haetaeHeight": 3.6312,
+      "carvedCurbHeight": 0.8475
+    },
+    {
+      "near": true,
+      "haetaeHeight": 3.6354,
+      "carvedCurbHeight": 0.8503
+    }
+  ],
+  "buildings": 2350,
+  "checked": 7050,
+  "totals": [
+    {
+      "level": 0,
+      "buildings": 2350,
+      "faces": 188736,
+      "instances": 1191,
+      "vertices": 287395,
+      "roofs": 2310,
+      "panels": 0
+    },
+    {
+      "level": 1,
+      "buildings": 2350,
+      "faces": 2452956,
+      "instances": 110925,
+      "vertices": 929625,
+      "roofs": 2310,
+      "panels": 333
+    },
+    {
+      "level": 2,
+      "buildings": 2350,
+      "faces": 8606542,
+      "instances": 392002,
+      "vertices": 1573530,
+      "roofs": 2310,
+      "panels": 333
+    }
+  ],
+  "joinedRows": 575,
+  "throughGates": 204,
+  "sharedRoofs": 3,
+  "coveredCorners": 60,
+  "seams": 414,
+  "turns": 19,
+  "checks": 3726,
+  "maxSeamErrorMM": 1.0275,
+  "failures": [],
+  "notes": [],
+  "brackets": [
+    {
+      "id": "광화문",
+      "ganpo": [
+        [
+          [
+            5,
+            6,
+            5
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            6,
+            4
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "instances": [
+        58,
+        50
+      ]
+    },
+    {
+      "id": "흥례문",
+      "ganpo": [
+        [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "instances": [
+        44,
+        36
+      ]
+    },
+    {
+      "id": "근정문",
+      "ganpo": [
+        [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "instances": [
+        44,
+        36
+      ]
+    },
+    {
+      "id": "근정전",
+      "ganpo": [
+        [
+          [
+            3,
+            4,
+            4,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            2,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            4,
+            4,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        88,
+        80
+      ]
+    },
+    {
+      "id": "사정전",
+      "ganpo": [
+        [
+          [
+            1,
+            1,
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ]
+        ]
+      ],
+      "instances": [
+        48
+      ]
+    },
+    {
+      "id": "향원정",
+      "ganpo": [
+        [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        12
+      ]
+    },
+    {
+      "id": "집옥재",
+      "ganpo": [
+        [
+          [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          []
+        ]
+      ],
+      "instances": [
+        16
+      ]
+    }
+  ],
+  "tablets": [
+    {
+      "id": "광화문",
+      "boards": 1,
+      "field": [
+        4.276,
+        1.138
+      ],
+      "frame": [
+        4.65,
+        1.532
+      ],
+      "outline": [
+        6.582,
+        2.434
+      ]
+    },
+    {
+      "id": "흥례문",
+      "boards": 1,
+      "field": [
+        2.54,
+        0.882
+      ],
+      "frame": [
+        2.846,
+        1.17
+      ],
+      "outline": [
+        4.112,
+        1.796
+      ]
+    },
+    {
+      "id": "근정문",
+      "boards": 1,
+      "field": [
+        2.3,
+        0.835
+      ],
+      "frame": [
+        2.572,
+        1.118
+      ],
+      "outline": [
+        3.722,
+        1.716
+      ]
+    },
+    {
+      "id": "월화문",
+      "boards": 1,
+      "field": [
+        1.156,
+        0.582
+      ],
+      "frame": [
+        1.315,
+        0.653
+      ],
+      "outline": [
+        1.827,
+        0.9
+      ]
+    },
+    {
+      "id": "일화문",
+      "boards": 1,
+      "field": [
+        1.165,
+        0.576
+      ],
+      "frame": [
+        1.318,
+        0.634
+      ],
+      "outline": [
+        1.825,
+        0.896
+      ]
+    },
+    {
+      "id": "근정전",
+      "boards": 1,
+      "field": [
+        4.309,
+        1.358
+      ],
+      "frame": [
+        4.962,
+        1.93
+      ],
+      "outline": [
+        7.308,
+        3.11
+      ]
+    },
+    {
+      "id": "사정전",
+      "boards": 1,
+      "field": [
+        2.312,
+        0.622
+      ],
+      "frame": [
+        2.532,
+        0.842
+      ],
+      "outline": [
+        3.616,
+        1.384
+      ]
+    },
+    {
+      "id": "천추전",
+      "boards": 1,
+      "field": [
+        1.72,
+        0.55
+      ],
+      "frame": [
+        1.91,
+        0.74
+      ],
+      "outline": [
+        2.68,
+        1.08
+      ]
+    },
+    {
+      "id": "자경전",
+      "boards": 1,
+      "field": [
+        2.287,
+        1.006
+      ],
+      "frame": [
+        2.569,
+        1.294
+      ],
+      "outline": [
+        3.169,
+        1.594
+      ]
+    },
+    {
+      "id": "청연루",
+      "boards": 1,
+      "field": [
+        1.085,
+        0.426
+      ],
+      "frame": [
+        1.325,
+        0.608
+      ],
+      "outline": [
+        1.725,
+        0.808
+      ]
+    },
+    {
+      "id": "협경당",
+      "boards": 1,
+      "field": [
+        0.95,
+        0.373
+      ],
+      "frame": [
+        1.18,
+        0.59
+      ],
+      "outline": [
+        1.57,
+        0.785
+      ]
+    },
+    {
+      "id": "향원정",
+      "boards": 1,
+      "field": [
+        0.802,
+        0.279
+      ],
+      "frame": [
+        0.815,
+        0.29
+      ],
+      "outline": [
+        0.815,
+        0.29
+      ]
+    },
+    {
+      "id": "수정전",
+      "boards": 1,
+      "field": [
+        2.08,
+        0.69
+      ],
+      "frame": [
+        2.33,
+        0.93
+      ],
+      "outline": [
+        3.41,
+        1.49
+      ]
+    },
+    {
+      "id": "경회루",
+      "boards": 1,
+      "field": [
+        2.98,
+        1.17
+      ],
+      "frame": [
+        3.28,
+        1.49
+      ],
+      "outline": [
+        4.27,
+        1.985
+      ]
+    }
+  ],
+  "footings": [
+    {
+      "id": "취향교",
+      "fromNorth": 6.35,
+      "width": 4.3
+    },
+    {
+      "id": "취향교",
+      "fromNorth": 12.35,
+      "width": 4.3
+    },
+    {
+      "id": "취향교",
+      "fromNorth": 18.35,
+      "width": 4.3
+    }
+  ],
+  "residence": [
+    {
+      "id": "장안당",
+      "tablets": 1,
+      "verses": 0,
+      "stairCenters": [
+        0.1425,
+        2.7815,
+        5.24
+      ]
+    },
+    {
+      "id": "정화당",
+      "tablets": 1,
+      "verses": 0,
+      "stairCenters": []
+    },
+    {
+      "id": "추수부용루",
+      "tablets": 1,
+      "verses": 0,
+      "stairCenters": []
+    },
+    {
+      "id": "곤녕합",
+      "tablets": 1,
+      "verses": 5,
+      "stairCenters": []
+    },
+    {
+      "id": "정시합",
+      "tablets": 1,
+      "verses": 0,
+      "stairCenters": []
+    },
+    {
+      "id": "옥호루",
+      "tablets": 2,
+      "verses": 3,
+      "stairCenters": []
+    }
+  ]
+}

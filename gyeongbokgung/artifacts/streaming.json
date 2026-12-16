@@ -1,0 +1,48 @@
+{
+  "note": "Node.js에서 실시간 렌더링을 제외한 건물·수목 전환만 재생. 최대 보폭으로 경로를 따라 전진하고 지도 명소를 왕복했다. 작업 단위 하나와 GC는 목표 시간을 넘길 수 있다. 시간은 ms.",
+  "metres": 1204.915,
+  "maxStride": 0.3473,
+  "walkBudgetMs": 3,
+  "changes": 1430,
+  "prefetch": 520,
+  "misses": [],
+  "reorderedAfterEveryYield": {
+    "target": "내소주방",
+    "rescheduled": 1448
+  },
+  "startup": {
+    "samples": 16,
+    "median": 6.025,
+    "p95": 9.33,
+    "max": 9.969,
+    "above8": 2
+  },
+  "walkJobs": {
+    "samples": 520,
+    "median": 0.575,
+    "p95": 2.678,
+    "max": 5.064,
+    "above8": 0
+  },
+  "walkFrame": {
+    "samples": 3496,
+    "median": 0,
+    "p95": 0.956,
+    "max": 5.12,
+    "above8": 0
+  },
+  "mapJobs": {
+    "samples": 213,
+    "median": 5.029,
+    "p95": 5.48,
+    "max": 7.098,
+    "above8": 0
+  },
+  "mapCpu": {
+    "samples": 50,
+    "median": 18.973,
+    "p95": 35.771,
+    "max": 50.667,
+    "above8": 45
+  }
+}

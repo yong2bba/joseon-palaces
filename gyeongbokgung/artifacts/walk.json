@@ -1,0 +1,193 @@
+{
+  "fps": 24,
+  "frames": 2088,
+  "video": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "2088"
+      }
+    ],
+    "format": {
+      "duration": "87.000000"
+    }
+  },
+  "shots": [
+    {
+      "name": "광화문 월대",
+      "start": 0,
+      "time": 8,
+      "metres": 11.46,
+      "end": [
+        -2.441,
+        0.698,
+        38.38
+      ],
+      "minRange": 5.2,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "광화문"
+      ]
+    },
+    {
+      "name": "광화문 홍예",
+      "start": 8,
+      "time": 12,
+      "metres": 20.62,
+      "end": [
+        -0.022,
+        0.104,
+        -10.142
+      ],
+      "minRange": 4.68,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "광화문"
+      ]
+    },
+    {
+      "name": "영제교",
+      "start": 20,
+      "time": 7,
+      "metres": 11.17,
+      "end": [
+        6.081,
+        0.179,
+        -152.008
+      ],
+      "minRange": 4.48,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "영제교"
+      ]
+    },
+    {
+      "name": "근정전 마당",
+      "start": 27,
+      "time": 8,
+      "metres": 12.54,
+      "end": [
+        3.78,
+        0.052,
+        -235.899
+      ],
+      "minRange": 5.16,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "근정전"
+      ]
+    },
+    {
+      "name": "근정전 월대",
+      "start": 35,
+      "time": 10,
+      "metres": 12.45,
+      "end": [
+        2.25,
+        1.722,
+        -260.648
+      ],
+      "minRange": 4.96,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "근정전"
+      ]
+    },
+    {
+      "name": "강녕전",
+      "start": 45,
+      "time": 8,
+      "metres": 6.56,
+      "end": [
+        0.208,
+        1.162,
+        -388.208
+      ],
+      "minRange": 3.63,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "강녕전",
+        "경성전"
+      ]
+    },
+    {
+      "name": "경회지",
+      "start": 53,
+      "time": 9,
+      "metres": 6.49,
+      "end": [
+        -141.745,
+        0,
+        -363.953
+      ],
+      "minRange": 3.73,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "궁방고",
+        "경회루"
+      ]
+    },
+    {
+      "name": "건청궁",
+      "start": 62,
+      "time": 6,
+      "metres": 7.35,
+      "end": [
+        -2.351,
+        0,
+        -794.106
+      ],
+      "minRange": 3.91,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "장안당"
+      ]
+    },
+    {
+      "name": "취향교",
+      "start": 68,
+      "time": 11,
+      "metres": 15.34,
+      "end": [
+        -0.773,
+        1.475,
+        -741.012
+      ],
+      "minRange": 4.47,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "취향교"
+      ]
+    },
+    {
+      "name": "신무문",
+      "start": 79,
+      "time": 8,
+      "metres": 11.46,
+      "end": [
+        -130.337,
+        0,
+        -844.257
+      ],
+      "minRange": 5.27,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "신무문"
+      ]
+    }
+  ],
+  "source": "문화재청 북궐도형 모사도 · 공공누리 제1유형. 산봉우리 위치 및 높이 © OpenStreetMap 기여자 · ODbL 1.0 · https://www.openstreetmap.org/copyright"
+}

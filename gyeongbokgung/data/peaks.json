@@ -1,0 +1,47 @@
+{
+  "source": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "peaks": {
+    "북악산": {
+      "node": 2668271331,
+      "x": -370,
+      "z": -1881,
+      "elevation": 342
+    },
+    "인왕산": {
+      "node": 6505641385,
+      "x": -1723,
+      "z": -917,
+      "elevation": 338.2
+    },
+    "구진봉": {
+      "node": 10252999108,
+      "x": 471,
+      "z": -3016,
+      "elevation": 335.4
+    },
+    "청운대": {
+      "node": 13682461151,
+      "x": -241,
+      "z": -2091,
+      "elevation": 293
+    },
+    "말바위": {
+      "node": 10252999126,
+      "x": 705,
+      "z": -1982,
+      "elevation": 208
+    },
+    "낙산": {
+      "node": 8910876103,
+      "x": 2776,
+      "z": -662,
+      "elevation": 124.4
+    },
+    "금화산": {
+      "node": 10252999164,
+      "x": -2309,
+      "z": 512,
+      "elevation": 209
+    }
+  }
+}

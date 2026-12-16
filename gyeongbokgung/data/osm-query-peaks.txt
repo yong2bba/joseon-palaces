@@ -1,0 +1,1 @@
+[out:json][timeout:32];node["natural"="peak"]["name"](37.553,126.950,37.610,127.014);out body;

@@ -1,0 +1,90 @@
+{
+  "built": true,
+  "engine": "Playwright Chromium headless",
+  "urlQuery": "",
+  "clock": "requestAnimationFrame",
+  "desktop": {
+    "shape": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "debug": false,
+      "css": [
+        1280,
+        800
+      ],
+      "buffer": [
+        1280,
+        800
+      ],
+      "samples": 4,
+      "ready": "true"
+    },
+    "forward": 1.791,
+    "right": 0.598,
+    "pausedMap": true,
+    "pausedHelp": true
+  },
+  "touchEmulated": {
+    "portrait": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "debug": false,
+      "css": [
+        393,
+        852
+      ],
+      "buffer": [
+        786,
+        1704
+      ],
+      "samples": 4,
+      "ready": "true"
+    },
+    "horizontal": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "debug": false,
+      "css": [
+        852,
+        393
+      ],
+      "buffer": [
+        1704,
+        786
+      ],
+      "samples": 4,
+      "ready": "true"
+    },
+    "forward": 1.193,
+    "diagonal": 1.193,
+    "mapTravel": 434.865,
+    "touchCancel": true,
+    "rotatedWithMap": true,
+    "returnedToPortrait": true,
+    "heldAfterRotationMetres": 1.591,
+    "recovery": {
+      "method": "WEBGL_lose_context",
+      "success": true,
+      "brightness": [
+        120.6,
+        120.6
+      ],
+      "contrast": [
+        45.1,
+        45.1
+      ],
+      "mae": 1.13,
+      "shape": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "debug": false,
+        "css": [
+          852,
+          393
+        ],
+        "buffer": [
+          1704,
+          786
+        ],
+        "samples": 4,
+        "ready": "true"
+      }
+    }
+  }
+}

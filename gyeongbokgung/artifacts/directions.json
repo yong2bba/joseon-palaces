@@ -1,0 +1,60 @@
+{
+  "frameCheck": [
+    {
+      "fov": 54,
+      "targets": 547,
+      "rays": 15316,
+      "hits": 123,
+      "mostBlocked": 5,
+      "top": [
+        "창고"
+      ]
+    },
+    {
+      "fov": 70,
+      "targets": 547,
+      "rays": 15316,
+      "hits": 140,
+      "mostBlocked": 6,
+      "top": [
+        "창고",
+        "복수당"
+      ]
+    }
+  ],
+  "aroundCorner": [
+    "옥호루",
+    "사시향루"
+  ],
+  "records": 568,
+  "stops": 25,
+  "search": 572,
+  "hanja": 515,
+  "tests": [
+    {
+      "base": "광화문 앞",
+      "count": 572,
+      "km": 363.139,
+      "longest": "계무문",
+      "meters": 1052.35,
+      "segmentsBothWays": 26656
+    },
+    {
+      "base": "광화문 안",
+      "count": 572,
+      "km": 331.453,
+      "longest": "계무문",
+      "meters": 995.24,
+      "segmentsBothWays": 25712
+    },
+    {
+      "base": "신무문 안",
+      "count": 572,
+      "km": 287.571,
+      "longest": "동십자각",
+      "meters": 1037.1,
+      "segmentsBothWays": 29608
+    }
+  ],
+  "failures": []
+}

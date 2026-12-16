@@ -1,0 +1,62 @@
+{
+  "method": "Chrome 일반 창에서 로컬 미리보기 ?test=bench를 실행하고 완료 화면의 표를 옮김. 광화문·근정전은 방향키 전진, 경회루·내소주방은 좌우 회전, 향원정은 제자리 대기. 그림자와 반사 포함 프레임당 평균. 각 구간 처음과 끝에 GPU 동기화.",
+  "build": "index-SoBA0GPr.css / index-Bqu3NoEt.js",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "width": 1280,
+  "height": 839,
+  "samples": 4,
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "browser": "Chrome/158.0.0.0 macOS",
+  "runs": [
+    {
+      "name": "광화문",
+      "mode": "보행",
+      "fps": 59.92,
+      "p95Ms": 17.3,
+      "calls": 297,
+      "triangles": 612862,
+      "frames": 420,
+      "seconds": 7.01
+    },
+    {
+      "name": "근정전",
+      "mode": "보행",
+      "fps": 59.92,
+      "p95Ms": 17.2,
+      "calls": 312,
+      "triangles": 883437,
+      "frames": 420,
+      "seconds": 7.01
+    },
+    {
+      "name": "경회루",
+      "mode": "회전",
+      "fps": 59.91,
+      "p95Ms": 17.2,
+      "calls": 373,
+      "triangles": 856227,
+      "frames": 420,
+      "seconds": 7.01
+    },
+    {
+      "name": "향원정",
+      "mode": "정지",
+      "fps": 59.92,
+      "p95Ms": 17.2,
+      "calls": 184,
+      "triangles": 500514,
+      "frames": 420,
+      "seconds": 7.01
+    },
+    {
+      "name": "내소주방",
+      "mode": "회전",
+      "fps": 59.92,
+      "p95Ms": 17.3,
+      "calls": 340,
+      "triangles": 985919,
+      "frames": 420,
+      "seconds": 7.01
+    }
+  ]
+}

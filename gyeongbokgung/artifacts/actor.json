@@ -1,0 +1,72 @@
+[
+  {
+    "name": "마당",
+    "frames": 134,
+    "samples": 147282,
+    "coatMm": -20.6,
+    "hands": 268940,
+    "handMm": 10,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "영제교",
+    "frames": 272,
+    "samples": 344140,
+    "coatMm": -20.6,
+    "hands": 546704,
+    "handMm": 9.2,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "월대 오름",
+    "frames": 418,
+    "samples": 672105,
+    "coatMm": -20.5,
+    "hands": 840581,
+    "handMm": 8.6,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "월대 내림",
+    "frames": 419,
+    "samples": 605975,
+    "coatMm": -14.5,
+    "hands": 842521,
+    "handMm": 7.7,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "답도 오름",
+    "frames": 425,
+    "samples": 659750,
+    "coatMm": -20.9,
+    "hands": 854467,
+    "handMm": 8.5,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "답도 내림",
+    "frames": 425,
+    "samples": 633709,
+    "coatMm": -12.9,
+    "hands": 854656,
+    "handMm": 8.2,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "취향교",
+    "frames": 641,
+    "samples": 1019205,
+    "coatMm": -16.3,
+    "hands": 1289241,
+    "handMm": 7.7,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  }
+]

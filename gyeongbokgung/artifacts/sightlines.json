@@ -1,0 +1,21 @@
+{
+  "destinations": 572,
+  "gates": 403,
+  "openings": 453,
+  "cases": {
+    "visit": 1144,
+    "orbit": 18304,
+    "clearance": 20314,
+    "gate": 18120,
+    "perimeter": 48432,
+    "court": 3968
+  },
+  "cameras": 89968,
+  "tests": 110282,
+  "buildings": 2350,
+  "courts": 39,
+  "buildingTriangles": 8606542,
+  "triangles": 9413764,
+  "rays": 113026,
+  "failures": []
+}

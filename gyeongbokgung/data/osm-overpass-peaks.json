@@ -1,0 +1,137 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-15T16:45:57Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2668271331,
+  "lat": 37.5930264,
+  "lon": 126.9737648,
+  "tags": {
+    "ele": "342",
+    "name": "북악산(백악산)",
+    "name:en": "Bugaksan",
+    "name:ja": "北岳山(白岳山)",
+    "name:ko": "북악산(백악산)",
+    "natural": "peak",
+    "wikidata": "Q625677",
+    "wikipedia": "en:Bugaksan"
+  }
+},
+{
+  "type": "node",
+  "id": 6505641385,
+  "lat": 37.5849993,
+  "lon": 126.9578822,
+  "tags": {
+    "ele": "338.2",
+    "name": "인왕산",
+    "name:en": "Inwangsan (Mt.)",
+    "name:ja": "仁王山",
+    "name:ko": "인왕산",
+    "natural": "peak",
+    "wikidata": "Q625942",
+    "wikipedia": "ko:인왕산"
+  }
+},
+{
+  "type": "node",
+  "id": 7288910987,
+  "lat": 37.5698763,
+  "lon": 127.0053455,
+  "tags": {
+    "description": "1760년 영조시대에 만들어진 인공산",
+    "ele": "20",
+    "name": "청계천 북쪽 가산",
+    "natural": "peak",
+    "source": "https://www.sisul.or.kr/open_content/cheonggye/intro/assets5.jsp"
+  }
+},
+{
+  "type": "node",
+  "id": 8910876103,
+  "lat": 37.5805584,
+  "lon": 127.0086015,
+  "tags": {
+    "ele": "124.4",
+    "name": "낙산",
+    "name:ja": "駱山",
+    "name:ko": "낙산",
+    "name:ko-Hani": "駱山",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10252708343,
+  "lat": 37.5803523,
+  "lon": 127.0073277,
+  "tags": {
+    "name": "낙산",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10252999108,
+  "lat": 37.6028389,
+  "lon": 126.9839528,
+  "tags": {
+    "ele": "335.4",
+    "name": "구진봉",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10252999126,
+  "lat": 37.5934208,
+  "lon": 126.9859803,
+  "tags": {
+    "ele": "208",
+    "name": "말바위",
+    "name:en": "Samcheong Park Malbawi Observatory",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10252999164,
+  "lat": 37.5724254,
+  "lon": 126.9504025,
+  "tags": {
+    "ele": "209",
+    "name": "금화산",
+    "name:en": "Geumhwasan",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13682461151,
+  "lat": 37.5948589,
+  "lon": 126.9753478,
+  "tags": {
+    "ele": "293m",
+    "name": "청운대 293m",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13682541639,
+  "lat": 37.5839068,
+  "lon": 126.9639527,
+  "tags": {
+    "name": "무무대",
+    "natural": "peak"
+  }
+}
+
+  ]
+}

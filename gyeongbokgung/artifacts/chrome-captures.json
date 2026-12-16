@@ -1,0 +1,11 @@
+{
+  "note": "별도 허가문 보기 페이지를 추가하기 전 Chrome 자동 저장 원자료다. 배포용·시험용 진입 JS 해시는 최종 빌드와 각각 일치한다. HTML 해시와 지도 이동 후 GPU 완료 시각은 당시 수집하지 않았다. 이 목록의 SHA-256은 각 레코드를 JSON.stringify로 직렬화한 바이트를 기준으로 한다.",
+  "sha256": {
+    "startup-before": "dc53d9d229af11810bdb1c4c386ad63ea33a4ae234ef4c3a3a644261076d830d",
+    "startup-after": "4c4b5e07c8cf6e3a6f1528eef79570f2c64c6a8441005b992ce879a79719a30b",
+    "perf-chrome-retina": "a46baea3f3234d85417215d672bcf8fdbb3a29769d26a92ba247eef9cfb07f1e",
+    "perf-chrome-phone": "4d960b6ab635240dd3b17d107055e1818293326aa3a840d212aedf5f49906b87",
+    "perf-chrome-walk-retina": "f5cff62e7961e897379c65878d2dfd1567e12761d066e6bbcbb037cd3ef6ecb5",
+    "perf-chrome-walk-phone": "3340c54ede45b71f81610b11956789411f48bc5e1046d2a090140bf892cf7b8a"
+  }
+}
