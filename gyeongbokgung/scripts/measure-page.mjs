@@ -1,6 +1,6 @@
 // Runs in the measured page before its module script. Injected by the
 // loopback runner only. No test or measurement code is copied into dist.
-export async function measurePage({kind,stage,width,height,dpr,framed,quick,precise,route,details}){
+export async function measurePage({kind,stage,width,height,dpr,framed,quick,precise,route,details,places,views,from,slug}){
  const clock=()=>performance.now()
  const ms=v=>Math.round(v*100)/100
  const nativeDpr=devicePixelRatio
@@ -213,13 +213,14 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
     result.memory=memoryStats()
     return result
  }
+ if(document.documentElement.dataset.palace&&document.documentElement.dataset.palace!==slug)throw Error('측정 궁궐 불일치')
  if(kind==='walk'){
    await until(()=>parseFloat(getComputedStyle(el('splash')).opacity)<.001)
    const test=window.palaceTest
-   const start={x:0,z:-8,yaw:0}
+   const start=from??{x:0,z:-8,yaw:0}
    // Calculate every turn first. Route finding isn't part of walking.
    let here=start
-   const paths=(quick?[['광화문 안',0,-11]]:route).map(([name,x,z])=>{
+   const paths=(quick?(from?route.slice(0,1):[['광화문 안',0,-11]]):route).map(([name,x,z])=>{
       test.visit(here,false)
       here={x,z,yaw:0}
       return {name,points:test.path([x,z])}
@@ -278,7 +279,7 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
      over33:sorted.filter(v=>v>33.34).length,over50:sorted.filter(v=>v>50).length,
      renderP95Ms:p(render,.95),renderMaxMs:render.at(-1),calls:mean(trace.calls),triangles:mean(trace.triangles)}
    const unprepared=['palace','groves'].reduce((n,k)=>n+s.synchronous[k]-first.synchronous[k],0)
-   result.walk={method:'광화문 안부터 경로를 미리 계산하고 Shift+ArrowUp으로 전진. 표시 프레임마다 최대 115ms만큼 보행을 진행하는 가속 시험. 실시간 속도 측정과 별도다.',
+   result.walk={method:'출발점부터 경로를 미리 계산하고 Shift+ArrowUp으로 전진. 표시 프레임마다 최대 115ms만큼 보행을 진행하는 가속 시험. 실시간 속도 측정과 별도다.',
      metres:Math.round((s.distance-first.distance)*1000)/1000,frames:sorted.length,turns,elapsedMs,unprepared,summary,checkpoints,trace}
    return result
  }
@@ -287,9 +288,10 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
    const test=window.palaceTest
    result.runs=[]
    result.device=test.device()
-   for(const name of (quick?['광화문']:['광화문','근정전','경회루','향원정','내소주방'])){
-     const moving=['광화문','근정전'].includes(name)
-     const pan=['경회루','내소주방'].includes(name)
+   const samples=views??[['광화문','move'],['근정전','move'],['경회루','pan'],['향원정','idle'],['내소주방','pan']]
+   for(const [name,action] of (quick?samples.slice(0,1):samples)){
+     const moving=action==='move'
+     const pan=action==='pan'
      await test.jump(name)
      const before=test.state().synchronous
      const run=await test.sample(name,quick?2:7,12,moving,pan)
@@ -336,7 +338,7 @@ export async function measurePage({kind,stage,width,height,dpr,framed,quick,prec
  }
  result.startupLongTasks=observerTasks?longTasks.filter(e=>e.startMs<ready):null
  result.jumps=[]
- const places=['근정전','경회루','향원정','내소주방','신무문','광화문','태원전','교태전','집옥재','사정전']
+ places??=['근정전','경회루','향원정','내소주방','신무문','광화문','태원전','교태전','집옥재','사정전']
  for(const id of quick?places.slice(0,2):places){
     el('map').click()
     await next();await next()

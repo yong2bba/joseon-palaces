@@ -83,9 +83,10 @@ function head(small:boolean){
       },([x,y,z],n)=>n[1]<-.196&&z>.128&&y<.297?.696:.968)
    },12)
 }
-const long=head(false),short=head(true)
+export const dragonHead=head(false)
+const long=dragonHead,short=head(true)
 
-const ridgeWires=carving('용두 장식철물',(g,fine)=>{
+export const ridgeWires=carving('용두 장식철물',(g,fine)=>{
    // Thin, forked bird deterrent visible in 5671 and 5674.
    for(let k=-2;k<=2;k++){
       chase(g,t=>[k*t*.038,t*(.196-.038*Math.abs(k)),k*.016*t],.005,2,0x302f2a,fine?6:3,.56,Tex.Iron)
@@ -93,13 +94,14 @@ const ridgeWires=carving('용두 장식철물',(g,fine)=>{
 },9)
 export function yongdu(g:Brush,b:Building,p:V3,angle:number,room:number,where:'top'|'hip'|'slope',fine:boolean,grade=0){
    const full=b.id==='근정전'||b.id==='경회루'||b.id==='광화문'
-   const size=where==='slope'?.811:1
-   const [w,h,d]=full?[.265,.45,.785]:b.id==='사정전'?[.128,.299,.424]:[.169,.296,.434]
+   const dimensions=(where==='slope'?b.survey?.oldDragon:undefined)??b.survey?.dragon
+   const size=!dimensions&&where==='slope'?.811:1
+   const [w,h,d]=dimensions??(full?[.265,.45,.785]:b.id==='사정전'?[.128,.299,.424]:[.169,.296,.434])
    const scale=Math.min(size,room/(d+.026))
    const item=full?long:short
    const x=sin(angle),z=cos(angle),a=Math.atan(grade*.876),u=cos(a)*scale,v=sin(a)*scale
-   g.stamp(fine?item.near:item.far,p,[z*w*scale,0,-x*w*scale],[x*h*v,h*u,z*h*v],[x*d*u,-d*v,z*d*u],0x606260)
-   if(fine&&(b.form==='arch'||b.form==='stacked'&&b.structure==='gate')&&where!=='top'){
+   g.stamp(fine?item.near:item.far,p,[z*w*scale,0,-x*w*scale],[x*h*v,h*u,z*h*v],[x*d*u,-d*v,z*d*u],b.survey?.glaze?0x30575d:0x606260)
+   if(fine&&(b.form==='arch'||b.id==='흥화문'||b.form==='stacked'&&b.structure==='gate')&&where!=='top'){
       g.part(ridgeWires.near,p[0],p[1]+.681*h*scale,p[2],1,1,1,0xffffff,Tex.White,1,1,angle)
    }
 }

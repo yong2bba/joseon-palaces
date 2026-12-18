@@ -1,10 +1,12 @@
-import {bounds,buildings,clamp,inPoly,len,local,mix,random,ring,tau,type Building,type V2} from './plan'
+import {land} from './land'
+import {buk} from './edition'
+import {extent,grounds,bounds,buildings,clamp,inPoly,len,local,mix,random,ring,tau,type Building,type V2} from './plan'
 import {gardenStones,isles,platforms,streams,towerStair,wells} from './sections'
 import {stores} from './jars'
 import {visits} from './stops'
 import type {Estate} from './navigation'
 
-export type Species='pine'|'elm'|'maple'|'ginkgo'|'willow'
+export type Species='pine'|'elm'|'maple'|'ginkgo'|'willow'|'bamboo'|'flower'|'jujube'
 export interface Tree {
   x:number;y:number;z:number;height:number;spread:number;kind:Species;seed:number;diameter:number
 }
@@ -18,6 +20,7 @@ const riverside=['pine','elm','elm','willow'] as const
 const key=(x:number,z:number)=>floor(x/16)+floor(z/16)*100
 const spatial=new Map<number,Building[]>()
 for(const b of buildings){
+  if(!buk&&b.structure==='foundation'&&b.open)continue
   const {l,t,r,b:s}=bounds(b.footprint)
   for(let i=floor((l-9)/16);i<=floor((r+9)/16);i++)for(let j=floor((t-9)/16);j<=floor((s+9)/16);j++){
     const k=i+j*100
@@ -25,7 +28,15 @@ for(const b of buildings){
     spatial.get(k)!.push(b)
   }
 }
+const trails=grounds.filter(q=>q.kind==='path').flatMap(q=>q.points.slice(1).map(([x,z],i)=>{
+   const [a,b]=q.points[i],u=x-a,v=z-b
+   return {a,b,u,v,n:1/(u*u+v*v||1),w:(q.width??1)*.5+.53}
+}))
 function free(x:number,z:number,r:number){
+  for(const {a,b,u,v,n,w} of trails){
+    const t=clamp(((x-a)*u+(z-b)*v)*n)
+    if((x-a-u*t)**2+(z-b-v*t)**2<w*w)return false
+  }
   for(const b of spatial.get(key(x,z))||[]){
     const [u,v]=local(b,x,z)
     const gap=hypot(max(0,abs(u)-b.width*.5),max(0,abs(v)-b.depth*.5))
@@ -50,9 +61,9 @@ export function plant(estate:Estate):Planting{
  const trees:Tree[]=[],shrubs:Shrub[]=[]
  const groves=new Map<number,Tree[]>()
  function tree(x:number,z:number,height:number,kind:Species,soft=false){
-   const spread=height*rng(.69,.958)*(kind==='ginkgo'?.68:kind==='willow'?1.2:1)
+   const spread=height*rng(.69,.958)*(kind==='ginkgo'?.68:kind==='bamboo'?.43:kind==='willow'?1.2:1)
    const y=estate.walkY(x,z,.49)
-   if(!Number.isFinite(y)||y>.02&&!soft||!free(x,z,spread*.41))return
+   if(!Number.isFinite(y)||y-land(x,z)>.02&&!soft||!free(x,z,spread*.41))return
    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)for(const a of groves.get(key(x,z)+i+100*j)||[]){
      if((x-a.x)**2+(z-a.z)**2<((a.spread+spread)*.34+1.62)**2)return
    }
@@ -71,6 +82,52 @@ export function plant(estate:Estate):Planting{
       const k=(i+rand())/n
       tree(mix(a[0],b[0],k)+rng(-toss,toss),mix(a[1],b[1],k)+rng(-toss,toss),rng(6.8,12.47),choose(types))
    }
+ }
+ if(!buk){
+   const species=(s?:string):Species=>s==='garden'?choose(garden):
+      s==='elm'||s==='willow'||s==='ginkgo'||s==='flower'||s==='bamboo'||s==='maple'||s==='jujube'?s:'pine'
+   for(const area of grounds){
+     const {l,t,r,b}=bounds(area.points)
+     if(area.kind==='trees'&&area.style!=='thicket'){
+       const types=area.style==='bank'?riverside:area.style==='garden'?garden:
+           area.style==='pine'||area.style==='maple'||area.style==='bamboo'?[species(area.style)]:grove
+       for(let i=0;i<(area.count??0);i++){
+         const x=rng(l,r),z=rng(t,b)
+         if(inPoly(x,z,area.points))tree(x,z,rng(5.67,area.height??13.78),choose(types))
+       }
+     }
+     if(area.kind==='tree'){
+       if(area.level===undefined)tree(l,t,area.height??8.4,species(area.style),true)
+       else trees.push({x:l,z:t,y:area.level,height:area.height!,kind:species(area.style),spread:area.height!*.697,diameter:.171,seed:37})
+     }
+   }
+   // Most of the rear garden is wooded hillside. A first scatter over
+   // a narrow, irregular grove loses many samples to its bounding box.
+   // Infill the larger stands after the individually placed specimens.
+   // Keep the same clear walking paths and lines of sight to the eaves.
+   for(const area of grounds){
+     if(area.kind!=='trees'||!area.count||area.count<24||!area.height||area.height<9.4||
+        !['pine','forest','grove'].includes(area.style??''))continue
+     const {l,t,r,b}=bounds(area.points)
+     for(let i=0;i<area.count*1.61;i++){
+       const x=rng(l,r),z=rng(t,b)
+       if(inPoly(x,z,area.points))tree(x,z,rng(area.height*.64,area.height),area.style==='pine'?'pine':choose(grove))
+     }
+   }
+   // Underplant the stream banks last, only where there is room
+   // between the taller trees and the walking trails.
+   for(const area of grounds)if(area.kind==='trees'&&area.style==='thicket'){
+     const {l,t,r,b}=bounds(area.points)
+     for(let i=0;i<(area.count??0);i++){
+       const x=rng(l,r),z=rng(t,b)
+       if(inPoly(x,z,area.points))tree(x,z,rng(5.34,area.height??11),choose(grove))
+     }
+   }
+   for(const t of trees){
+     estate.obstacle(t.x,t.z,t.diameter,t.y+t.height*.42,'나무')
+     if(rand()<.29)shrub(t.x+.7,t.z-.8,rng(1.1,2.34),rng(.4,1.21),rand()>.77)
+   }
+   return {trees,shrubs}
  }
  // Pines on the small island near Imsukmun and on the two larger pond groups.
  tree(-149,-431.4,8.76,'pine',true);tree(-145.26,-425.02,7.65,'pine',true)
@@ -156,7 +213,7 @@ export function plant(estate:Estate):Planting{
     [-20.4,-464.186,7,'pine']] as const)tree(x,z,h,kind,true)
  function shrub(x:number,z:number,w:number,h:number,flower=false,wet=false){
     const y=estate.walkY(x,z,.16)
-    if(!Number.isFinite(y)||!wet&&y>.04)return
+    if(!Number.isFinite(y)||!wet&&y-land(x,z)>.04)return
     for(const a of spatial.get(key(x,z))||[]){
       const [u,v]=local(a,x,z)
       if(abs(u)<a.width*.5+.61&&abs(v)<a.depth*.5+.61)return
@@ -240,9 +297,9 @@ export function backdropTrees(){
          for(let i=0;i<19;i++){
             const along=(stretch+rand()-.5)*359
             const dist=rand()**1.2*149
-            const px=side<2?along:side===2?-357-dist:318+dist
-            const pz=side<2?side===0?157+dist:-927-dist:along-416
-            if((side===0&&abs(px)<46)||(side===2&&abs(pz+253)<24)||(side===3&&abs(pz+238)<24))continue
+            const px=buk?(side<2?along:side===2?-357-dist:318+dist):side<2?extent.x+along:side===2?extent.l-67-dist:extent.r+67+dist
+            const pz=buk?(side<2?side===0?157+dist:-927-dist:along-416):side<2?side===0?extent.b+67+dist:extent.t-67-dist:extent.z+along
+            if(buk&&((side===0&&abs(px)<46)||(side===2&&abs(pz+253)<24)||(side===3&&abs(pz+238)<24)))continue
             for(let j=0;j<8;j++){
                const h=6+rand()*13
                const x=px+(rand()-.5)*53,z=pz+(rand()-.5)*42

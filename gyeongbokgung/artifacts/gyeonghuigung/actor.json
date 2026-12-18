@@ -1,0 +1,94 @@
+[
+  {
+    "name": "금천교",
+    "frames": 277,
+    "samples": 370095,
+    "coatMm": -21.5,
+    "hands": 556928,
+    "handMm": 9.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "숭정전 월대 오름",
+    "frames": 315,
+    "samples": 566291,
+    "coatMm": -20.5,
+    "hands": 633238,
+    "handMm": 8.9,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "숭정전 월대 내림",
+    "frames": 315,
+    "samples": 468317,
+    "coatMm": -15.7,
+    "hands": 633153,
+    "handMm": 8.2,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "숭정전 답도 오름",
+    "frames": 308,
+    "samples": 504482,
+    "coatMm": -21.7,
+    "hands": 619289,
+    "handMm": 8.4,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "숭정전 답도 내림",
+    "frames": 309,
+    "samples": 459863,
+    "coatMm": -15.9,
+    "hands": 621246,
+    "handMm": 8,
+    "footMinMm": 0,
+    "footMaxMm": 0.8
+  },
+  {
+    "name": "명덕문 진입",
+    "frames": 83,
+    "samples": 102549,
+    "coatMm": -21.5,
+    "hands": 166576,
+    "handMm": 10.5,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 226.5
+  },
+  {
+    "name": "명덕문 나옴",
+    "frames": 83,
+    "samples": 97907,
+    "coatMm": -22.3,
+    "hands": 166496,
+    "handMm": 9.8,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 303.7
+  },
+  {
+    "name": "자정문 쌍봉 오름",
+    "frames": 186,
+    "samples": 335512,
+    "coatMm": -21.9,
+    "hands": 373717,
+    "handMm": 8.7,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "자정문 쌍봉 내림",
+    "frames": 186,
+    "samples": 284605,
+    "coatMm": -12.7,
+    "hands": 373683,
+    "handMm": 9.2,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  }
+]

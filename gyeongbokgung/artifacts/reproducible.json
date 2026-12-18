@@ -5,39 +5,367 @@
   "platform": "darwin-arm64",
   "candidate": true,
   "added": [
-    "artifacts/before-fix3/build.json",
-    "artifacts/before-fix3/perf-chrome-phone.json",
-    "artifacts/before-fix3/perf-chrome-retina.json",
-    "artifacts/before-fix3/perf-chrome-walk-phone.json",
-    "artifacts/before-fix3/perf-chrome-walk-retina.json",
-    "artifacts/before-fix3/perf-chromium-phone.json",
-    "artifacts/before-fix3/perf-chromium-retina.json",
-    "artifacts/before-fix3/perf-webkit-unavailable.json",
-    "artifacts/before-fix3/resources.json",
-    "artifacts/before-fix3/size.json",
-    "artifacts/before-fix3/startup.json",
-    "artifacts/before-fix3/test.json",
-    "artifacts/before-fix3/tile-normals.json",
-    "artifacts/carving-comparison.json",
-    "artifacts/relief-bake.json",
-    "scripts/compare-carvings.mjs",
-    "scripts/tile-normals.mjs",
-    "src/render/carvings/library-art.ts",
-    "src/render/carvings/twin-dragons.ts"
+    "artifacts/before-fix4/build.json",
+    "artifacts/before-fix4/perf-chrome-phone.json",
+    "artifacts/before-fix4/perf-chrome-retina.json",
+    "artifacts/before-fix4/perf-chrome-walk-phone.json",
+    "artifacts/before-fix4/perf-chrome-walk-retina.json",
+    "artifacts/before-fix4/perf-chromium-phone.json",
+    "artifacts/before-fix4/perf-chromium-retina.json",
+    "artifacts/before-fix4/perf-webkit-unavailable.json",
+    "artifacts/before-fix4/reproducible.json",
+    "artifacts/before-fix4/safe-area.json",
+    "artifacts/before-fix4/size.json",
+    "artifacts/before-fix4/startup.json",
+    "artifacts/before-fix4/stills.json",
+    "artifacts/before-fix4/subpath.json",
+    "artifacts/before-fix4/test.json",
+    "artifacts/changdeokgung/actor.json",
+    "artifacts/changdeokgung/carving-check.json",
+    "artifacts/changdeokgung/directions.json",
+    "artifacts/changdeokgung/font.json",
+    "artifacts/changdeokgung/geometry.json",
+    "artifacts/changdeokgung/perf-chrome-phone.json",
+    "artifacts/changdeokgung/perf-chrome-retina.json",
+    "artifacts/changdeokgung/reach.json",
+    "artifacts/changdeokgung/safe-area.json",
+    "artifacts/changdeokgung/scale.json",
+    "artifacts/changdeokgung/size.json",
+    "artifacts/changdeokgung/startup-phone.json",
+    "artifacts/changdeokgung/startup.json",
+    "artifacts/changdeokgung/stills.json",
+    "artifacts/changdeokgung/subpath.json",
+    "artifacts/changdeokgung/test.json",
+    "artifacts/changdeokgung/walk.json",
+    "artifacts/changgyeonggung/actor.json",
+    "artifacts/changgyeonggung/carving-check.json",
+    "artifacts/changgyeonggung/directions.json",
+    "artifacts/changgyeonggung/font.json",
+    "artifacts/changgyeonggung/geometry.json",
+    "artifacts/changgyeonggung/perf-chrome-phone.json",
+    "artifacts/changgyeonggung/perf-chrome-retina.json",
+    "artifacts/changgyeonggung/reach.json",
+    "artifacts/changgyeonggung/safe-area.json",
+    "artifacts/changgyeonggung/scale.json",
+    "artifacts/changgyeonggung/size.json",
+    "artifacts/changgyeonggung/startup-phone.json",
+    "artifacts/changgyeonggung/startup.json",
+    "artifacts/changgyeonggung/stills.json",
+    "artifacts/changgyeonggung/subpath.json",
+    "artifacts/changgyeonggung/test.json",
+    "artifacts/changgyeonggung/walk.json",
+    "artifacts/deoksugung/actor.json",
+    "artifacts/deoksugung/carving-check.json",
+    "artifacts/deoksugung/directions.json",
+    "artifacts/deoksugung/font.json",
+    "artifacts/deoksugung/geometry.json",
+    "artifacts/deoksugung/perf-chrome-phone.json",
+    "artifacts/deoksugung/perf-chrome-retina.json",
+    "artifacts/deoksugung/reach.json",
+    "artifacts/deoksugung/safe-area.json",
+    "artifacts/deoksugung/scale.json",
+    "artifacts/deoksugung/size.json",
+    "artifacts/deoksugung/startup-phone-first.json",
+    "artifacts/deoksugung/startup-phone.json",
+    "artifacts/deoksugung/startup.json",
+    "artifacts/deoksugung/stills.json",
+    "artifacts/deoksugung/subpath.json",
+    "artifacts/deoksugung/test.json",
+    "artifacts/deoksugung/walk.json",
+    "artifacts/gyeongbokgung/after.json",
+    "artifacts/gyeongbokgung/before-perf-chrome-phone.json",
+    "artifacts/gyeongbokgung/before-perf-chrome-retina.json",
+    "artifacts/gyeongbokgung/before.json",
+    "artifacts/gyeongbokgung/stills.json",
+    "artifacts/gyeonghuigung/actor.json",
+    "artifacts/gyeonghuigung/carving-check.json",
+    "artifacts/gyeonghuigung/directions.json",
+    "artifacts/gyeonghuigung/font.json",
+    "artifacts/gyeonghuigung/geometry.json",
+    "artifacts/gyeonghuigung/perf-chrome-phone.json",
+    "artifacts/gyeonghuigung/perf-chrome-retina.json",
+    "artifacts/gyeonghuigung/reach.json",
+    "artifacts/gyeonghuigung/safe-area.json",
+    "artifacts/gyeonghuigung/scale.json",
+    "artifacts/gyeonghuigung/size.json",
+    "artifacts/gyeonghuigung/startup-phone-first.json",
+    "artifacts/gyeonghuigung/startup-phone.json",
+    "artifacts/gyeonghuigung/startup.json",
+    "artifacts/gyeonghuigung/stills.json",
+    "artifacts/gyeonghuigung/subpath.json",
+    "artifacts/gyeonghuigung/test.json",
+    "artifacts/gyeonghuigung/walk.json",
+    "artifacts/startup-phone.json",
+    "data/changdeokgung/osm-overpass.json",
+    "data/changdeokgung/osm-query.txt",
+    "data/changgyeonggung/osm-overpass.json",
+    "data/changgyeonggung/osm-query.txt",
+    "data/deoksugung/approaches.json",
+    "data/deoksugung/archaeology.json",
+    "data/deoksugung/carvings.json",
+    "data/deoksugung/checks.json",
+    "data/deoksugung/entries.json",
+    "data/deoksugung/grounds.json",
+    "data/deoksugung/inscriptions.subset.json",
+    "data/deoksugung/inscriptions.woff2",
+    "data/deoksugung/osm-context-query.txt",
+    "data/deoksugung/osm-context.json",
+    "data/deoksugung/osm-overpass.json",
+    "data/deoksugung/osm-query.txt",
+    "data/deoksugung/paths.json",
+    "data/deoksugung/peaks.json",
+    "data/deoksugung/rare.subset.json",
+    "data/deoksugung/rare.woff2",
+    "data/deoksugung/references.json",
+    "data/deoksugung/walks.json",
+    "data/donggwol/approaches.json",
+    "data/donggwol/carvings.json",
+    "data/donggwol/checks.json",
+    "data/donggwol/entries.json",
+    "data/donggwol/grounds.json",
+    "data/donggwol/inscriptions.subset.json",
+    "data/donggwol/inscriptions.woff2",
+    "data/donggwol/osm-context-query.txt",
+    "data/donggwol/osm-context.json",
+    "data/donggwol/osm-overpass.json",
+    "data/donggwol/osm-query.txt",
+    "data/donggwol/paths.json",
+    "data/donggwol/peaks.json",
+    "data/donggwol/rare.subset.json",
+    "data/donggwol/rare.woff2",
+    "data/donggwol/references.json",
+    "data/donggwol/walks.json",
+    "data/gyeonghuigung/approaches.json",
+    "data/gyeonghuigung/carvings.json",
+    "data/gyeonghuigung/checks.json",
+    "data/gyeonghuigung/entries.json",
+    "data/gyeonghuigung/grounds.json",
+    "data/gyeonghuigung/inscriptions.subset.json",
+    "data/gyeonghuigung/inscriptions.woff2",
+    "data/gyeonghuigung/osm-context-query.txt",
+    "data/gyeonghuigung/osm-context.json",
+    "data/gyeonghuigung/osm-overpass.json",
+    "data/gyeonghuigung/osm-query.txt",
+    "data/gyeonghuigung/paths.json",
+    "data/gyeonghuigung/peaks.json",
+    "data/gyeonghuigung/rare.subset.json",
+    "data/gyeonghuigung/rare.woff2",
+    "data/gyeonghuigung/references.json",
+    "data/gyeonghuigung/walks.json",
+    "public/fonts/WenKai-OFL.txt",
+    "scripts/compare-palace.mjs",
+    "scripts/estates/actor-routes.mjs",
+    "scripts/estates/checks.mjs",
+    "scripts/estates/deoksugung/audit.mjs",
+    "scripts/estates/deoksugung/chambers.mjs",
+    "scripts/estates/deoksugung/court.mjs",
+    "scripts/estates/deoksugung/east.mjs",
+    "scripts/estates/deoksugung/entry.mjs",
+    "scripts/estates/deoksugung/hongwon.mjs",
+    "scripts/estates/deoksugung/index.mjs",
+    "scripts/estates/deoksugung/land.mjs",
+    "scripts/estates/deoksugung/masters.mjs",
+    "scripts/estates/deoksugung/north.mjs",
+    "scripts/estates/deoksugung/pavilions.mjs",
+    "scripts/estates/deoksugung/porches.mjs",
+    "scripts/estates/deoksugung/residence.mjs",
+    "scripts/estates/deoksugung/west.mjs",
+    "scripts/estates/details.mjs",
+    "scripts/estates/donggwol/altar.mjs",
+    "scripts/estates/donggwol/audit.mjs",
+    "scripts/estates/donggwol/changgyeong-masters.mjs",
+    "scripts/estates/donggwol/changgyeong.mjs",
+    "scripts/estates/donggwol/council.mjs",
+    "scripts/estates/donggwol/east.mjs",
+    "scripts/estates/donggwol/farm.mjs",
+    "scripts/estates/donggwol/garden.mjs",
+    "scripts/estates/donggwol/index.mjs",
+    "scripts/estates/donggwol/inner.mjs",
+    "scripts/estates/donggwol/masters.mjs",
+    "scripts/estates/donggwol/outer.mjs",
+    "scripts/estates/donggwol/pond.mjs",
+    "scripts/estates/donggwol/prince.mjs",
+    "scripts/estates/donggwol/ridges.mjs",
+    "scripts/estates/donggwol/west.mjs",
+    "scripts/estates/gyeonghuigung/audit.mjs",
+    "scripts/estates/gyeonghuigung/bounds.mjs",
+    "scripts/estates/gyeonghuigung/chambers.mjs",
+    "scripts/estates/gyeonghuigung/eastern.mjs",
+    "scripts/estates/gyeonghuigung/entry.mjs",
+    "scripts/estates/gyeonghuigung/galleries.mjs",
+    "scripts/estates/gyeonghuigung/index.mjs",
+    "scripts/estates/gyeonghuigung/land.mjs",
+    "scripts/estates/gyeonghuigung/main.mjs",
+    "scripts/estates/gyeonghuigung/masters.mjs",
+    "scripts/estates/gyeonghuigung/ministries.mjs",
+    "scripts/estates/gyeonghuigung/north.mjs",
+    "scripts/estates/gyeonghuigung/prince.mjs",
+    "scripts/estates/gyeonghuigung/summit.mjs",
+    "scripts/estates/gyeonghuigung/ways.mjs",
+    "scripts/estates/gyeonghuigung/west.mjs",
+    "scripts/estates/kit.mjs",
+    "scripts/estates/measurements.mjs",
+    "scripts/estates/ornaments.mjs",
+    "scripts/estates/overpass.mjs",
+    "scripts/estates/patterns.mjs",
+    "scripts/estates/pictures.mjs",
+    "scripts/estates/survey.mjs",
+    "scripts/estates/visits.mjs",
+    "scripts/estates/walks.mjs",
+    "scripts/film-window.mjs",
+    "scripts/pages.mjs",
+    "scripts/palace.mjs",
+    "scripts/views/changdeokgung.mjs",
+    "scripts/views/changgyeonggung.mjs",
+    "scripts/views/deoksugung.mjs",
+    "scripts/views/gyeonghuigung.mjs",
+    "scripts/views/index.mjs",
+    "src/earthworks.ts",
+    "src/edition.ts",
+    "src/editions/deoksugung.ts",
+    "src/editions/donggwol.ts",
+    "src/editions/gyeongbokgung.ts",
+    "src/editions/gyeonghuigung.ts",
+    "src/inscriptions.css",
+    "src/itinerary.ts",
+    "src/land.ts",
+    "src/render/bridge-deck.ts",
+    "src/render/buyongjeong.ts",
+    "src/render/carvings/brick-seals.ts",
+    "src/render/carvings/cascade.ts",
+    "src/render/carvings/changho.ts",
+    "src/render/carvings/daehan.ts",
+    "src/render/carvings/deoksugung.worker.ts",
+    "src/render/carvings/donggwol-lattice.ts",
+    "src/render/carvings/donggwol-stairs.ts",
+    "src/render/carvings/donggwol.worker.ts",
+    "src/render/carvings/east-crest.ts",
+    "src/render/carvings/east-phoenix.ts",
+    "src/render/carvings/eosu.ts",
+    "src/render/carvings/geumcheon.ts",
+    "src/render/carvings/green-porch.ts",
+    "src/render/carvings/guest-house.ts",
+    "src/render/carvings/gyeonghuigung.worker.ts",
+    "src/render/carvings/honghwa-figures.ts",
+    "src/render/carvings/imperial-beast.ts",
+    "src/render/carvings/imperial-bronze.ts",
+    "src/render/carvings/inscribed-rock.ts",
+    "src/render/carvings/ironwork.ts",
+    "src/render/carvings/junghwa-art.ts",
+    "src/render/carvings/junghwa-guard.ts",
+    "src/render/carvings/library-stone.ts",
+    "src/render/carvings/lotus.ts",
+    "src/render/carvings/moon-pond.ts",
+    "src/render/carvings/moulded-brick.ts",
+    "src/render/carvings/myeong-art.ts",
+    "src/render/carvings/myeong-steps.ts",
+    "src/render/carvings/myeongjeong.ts",
+    "src/render/carvings/neo-stone.ts",
+    "src/render/carvings/okcheon.ts",
+    "src/render/carvings/pearl.ts",
+    "src/render/carvings/pond.ts",
+    "src/render/carvings/rock-art.ts",
+    "src/render/carvings/samtaegeuk.ts",
+    "src/render/carvings/seogeo.ts",
+    "src/render/carvings/stag.ts",
+    "src/render/carvings/stone-plum.ts",
+    "src/render/carvings/threshold.ts",
+    "src/render/carvings/watergate.ts",
+    "src/render/carvings/west-bridge.ts",
+    "src/render/carvings/west-iron.ts",
+    "src/render/carvings/west-joinery.ts",
+    "src/render/carvings/west-phoenix.ts",
+    "src/render/carvings/west-stone.ts",
+    "src/render/carvings/western-gates.ts",
+    "src/render/ceremony.ts",
+    "src/render/courts.ts",
+    "src/render/crossings.ts",
+    "src/render/daejohalls.ts",
+    "src/render/decks.ts",
+    "src/render/deoksugung.ts",
+    "src/render/donggwol.ts",
+    "src/render/east-bridge.ts",
+    "src/render/east-chambers.ts",
+    "src/render/empire/apron.ts",
+    "src/render/empire/arcades.ts",
+    "src/render/empire/balcony.ts",
+    "src/render/empire/canopy.ts",
+    "src/render/empire/daehanmun.ts",
+    "src/render/empire/footbridge.ts",
+    "src/render/empire/french.ts",
+    "src/render/empire/garden-stacks.ts",
+    "src/render/empire/guest-front.ts",
+    "src/render/empire/hotel.ts",
+    "src/render/empire/joinery.ts",
+    "src/render/empire/junghwa.ts",
+    "src/render/empire/jungmyeong.ts",
+    "src/render/empire/library-roof.ts",
+    "src/render/empire/offices.ts",
+    "src/render/empire/rounded.ts",
+    "src/render/empire/sashes.ts",
+    "src/render/empire/script.ts",
+    "src/render/empire/seogeodang.ts",
+    "src/render/empire/shutters.ts",
+    "src/render/empire/stone-rails.ts",
+    "src/render/empire/stone.ts",
+    "src/render/empire/tiles.ts",
+    "src/render/empire/undercroft.ts",
+    "src/render/empire/veranda.ts",
+    "src/render/empire/zinc.ts",
+    "src/render/eosumun.ts",
+    "src/render/gardens.ts",
+    "src/render/grade.ts",
+    "src/render/gyeonghuigung.ts",
+    "src/render/honghwa.ts",
+    "src/render/huijeongdang.ts",
+    "src/render/huwon.ts",
+    "src/render/injeongjeon.ts",
+    "src/render/injeongmun.ts",
+    "src/render/jondeok.ts",
+    "src/render/juhamnu.ts",
+    "src/render/munjeong.ts",
+    "src/render/myeongjeongjeon.ts",
+    "src/render/myeongjeongmun.ts",
+    "src/render/portals.ts",
+    "src/render/rustic.ts",
+    "src/render/sangnim.ts",
+    "src/render/screens.ts",
+    "src/render/seonjeongjeon.ts",
+    "src/render/sungmundang.ts",
+    "src/render/treads.ts",
+    "src/render/vestiges.ts",
+    "src/render/waterside.ts",
+    "src/render/west/approach.ts",
+    "src/render/west/bridge.ts",
+    "src/render/west/east-gates.ts",
+    "src/render/west/gallery.ts",
+    "src/render/west/painted.ts",
+    "src/render/west/portrait.ts",
+    "src/render/west/privy.ts",
+    "src/render/west/royal.ts",
+    "src/render/west/script.ts",
+    "src/render/west/spring.ts",
+    "src/render/west/stairs.ts",
+    "src/render/west/taeryeongmun.ts",
+    "src/render/west/triple.ts",
+    "src/selection.ts"
   ],
   "removed": [],
-  "trackedCount": 333,
-  "copiedCount": 352,
+  "trackedCount": 354,
+  "copiedCount": 698,
   "prefix": "gyeongbokgung-web/",
   "generated": [
     "data/buildings.json",
+    "data/donggwol/buildings.json",
+    "data/deoksugung/buildings.json",
+    "data/gyeonghuigung/buildings.json",
     "public/fonts/OFL.html"
   ],
   "lockSha256": "dc9166791787a58f090df9f7f7db91b55e12708350529e2fae0f2cbd10c41f60",
   "publicLinks": {
-    "README.md": 71,
-    "REPORT.md": 105,
-    "data/carvings.md": 39
+    "README.md": 122,
+    "REPORT.md": 268,
+    "data/carvings.md": 46
   },
   "reference": {
     "dist": {
@@ -45,45 +373,217 @@
         "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
         "bytes": 5542
       },
-      "assets/directions-D3_GCQ43.js": {
-        "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
-        "bytes": 360182
+      "assets/censer-D3lqC1zh.js": {
+        "sha256": "6c446665286583c9e9daa3b2dbc54409da12cc006b480d76201c43b837f55599",
+        "bytes": 14263
       },
-      "assets/index-BD9tMd1a.js": {
-        "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
-        "bytes": 533974
+      "assets/cut-BnQVlFlJ.js": {
+        "sha256": "8f1f67d7bb1f45902031a53365a34198e10f16de3f096091fc690091d2fdd175",
+        "bytes": 5895
       },
-      "assets/index-C5E4a0yv.css": {
-        "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
-        "bytes": 15092
+      "assets/deoksugung-DlbcyeBB.js": {
+        "sha256": "be825cd2b1a5126c2fc37f37a4c72b8fcc436671820f27b0315c20fc46604fbf",
+        "bytes": 95460
+      },
+      "assets/deoksugung-KQPv2PV-.js": {
+        "sha256": "0c34d633392079c30d11a17a288638eb0702585d4fc3bdeb4e87d1f366309694",
+        "bytes": 550038
+      },
+      "assets/deoksugung.worker-D4lXx79m.js": {
+        "sha256": "beea4ed2e4eb5891bc208f37ea91f1092066336133f4c341f7806c15aa1d2888",
+        "bytes": 62
+      },
+      "assets/directions-BoiDnPnw.js": {
+        "sha256": "d8634676af683d4ea6548688d82ff0e548cb753b4013a27d8d1ae7afce3a7c32",
+        "bytes": 2928
+      },
+      "assets/donggwol-BbfpN8j0.js": {
+        "sha256": "baddc05880dc99046219f391b641c1307b3b4f8ab513bb87b7211bd14c9cc100",
+        "bytes": 109208
+      },
+      "assets/donggwol-DPv28KEt.js": {
+        "sha256": "68c5b5a788cdafb65949b2889eb45409ad6f105229d7caaa3123278083e5e06f",
+        "bytes": 1137924
+      },
+      "assets/donggwol.worker-D7yKOi3s.js": {
+        "sha256": "7fc3a1ff9c5a4e99284bec97592468443ed64d70ff915c75baafbd2daf2db206",
+        "bytes": 62
+      },
+      "assets/groves-DE2eycNy.js": {
+        "sha256": "a2cd75d7fca149f9f029baba2732013093ce45c25e191b14097ad93e968a6bb3",
+        "bytes": 103853
+      },
+      "assets/gyeongbokgung-BWqIamfn.js": {
+        "sha256": "35b042ef0f454793d68444c69fa801e721edc5f6d8ce3aab8c279f4cd868cbbf",
+        "bytes": 71777
+      },
+      "assets/gyeonghuigung-BEghwAf7.js": {
+        "sha256": "cad957cfd7292b09ea89869d79c08c6aab7d4d5214b8aabbc11a39bb0696f6f0",
+        "bytes": 691347
+      },
+      "assets/gyeonghuigung-Cib2afQn.js": {
+        "sha256": "94c080245768c9a19998efbaf268adf2189c692cda3aa6399e453c40c6c3030f",
+        "bytes": 41334
+      },
+      "assets/gyeonghuigung.worker-Be4auExK.js": {
+        "sha256": "e1e087b3f771d943f9efd37f7516548a5b5ecb14812d5fa933543e5544d7b24d",
+        "bytes": 69
+      },
+      "assets/index-CUqMh9n8.js": {
+        "sha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b",
+        "bytes": 207394
+      },
+      "assets/index-Dp4ps-oD.css": {
+        "sha256": "db67822d20eb7972df352940c4959a09e2394d4bc0a47f9241b94bda80385014",
+        "bytes": 15558
+      },
+      "assets/inscriptions-3HH2f08V.woff2": {
+        "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+        "bytes": 131888
       },
       "assets/inscriptions-Bb4Q18VK.woff2": {
         "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
         "bytes": 190000
       },
+      "assets/inscriptions-C69siAOz.woff2": {
+        "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+        "bytes": 104704
+      },
+      "assets/inscriptions-D2zwDXhv.woff2": {
+        "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+        "bytes": 217936
+      },
+      "assets/itinerary-C1TNLrrG.js": {
+        "sha256": "20a53082b0d375492cc89fb93f0380a5e556ca80287b545870cd0e78537d5667",
+        "bytes": 206
+      },
+      "assets/lettering-CvIhSRdJ.js": {
+        "sha256": "8fcf9dbcfd0d84adc1fd054d8160f2a25124a8a633882f0a4c3a8b65d5a895ce",
+        "bytes": 14193
+      },
       "assets/measure-DQB7XmrM.js": {
         "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
         "bytes": 221
+      },
+      "assets/paths-B3vNvOAf.js": {
+        "sha256": "94bfdc5c2e45e0599187093b772ff40453ec60a10496d879442fe0f3fa4d2676",
+        "bytes": 419010
+      },
+      "assets/paths-CG0PEAhs.js": {
+        "sha256": "59c935a8830f5ca0a078548de23ca46dbd47b1f46b9a47ea2c2a5b55e9b1daf8",
+        "bytes": 357955
+      },
+      "assets/paths-UVk-i_8h.js": {
+        "sha256": "8bed742bbc258799fc77c6f1ee670ff4aa5c0fd956d1f8c91159ef4f412ea638",
+        "bytes": 152393
+      },
+      "assets/paths-uSn5v8mY.js": {
+        "sha256": "c0c5450d922ae29ef196e91bb0bcb8a3691027e84c29892217bff0ed17d29030",
+        "bytes": 182342
+      },
+      "assets/phoenix-CKFLSNYY.js": {
+        "sha256": "2bed9bf79a348aa5fdb40512e4d52aeaaab483e11d639b3ce4431eac01581e9a",
+        "bytes": 7922
+      },
+      "assets/plan-C4sO87j9.js": {
+        "sha256": "3719e06f0b06d57fa9ad0d621454266b323c6791c0f73bca0243fe0e11748639",
+        "bytes": 4466
+      },
+      "assets/pond-Lx1OqhRr.js": {
+        "sha256": "d12b79f1e453fb968ae60c2fbe48ae0f7c192ccd01d88dfd2796408e1068302f",
+        "bytes": 61901
+      },
+      "assets/preload-helper-DUTjbZNf.js": {
+        "sha256": "e2faa62aa611967c75e29a5cd2cbc3c6d06a9a3086c8aaa99cb2bd8ae3015886",
+        "bytes": 1732
+      },
+      "assets/rare-CmQxb3ud.woff2": {
+        "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+        "bytes": 1648
+      },
+      "assets/rare-CnfUpKT6.woff2": {
+        "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+        "bytes": 1300
+      },
+      "assets/rare-y3TVdpBl.woff2": {
+        "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+        "bytes": 1052
       },
       "assets/records-DrSZSrWR.js": {
         "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
         "bytes": 638409
       },
-      "assets/routes-CGd9fVuG.js": {
-        "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
-        "bytes": 43845
+      "assets/routes-B61FF1_7.js": {
+        "sha256": "6459534c48cf4c31282021758bba55d61079d0b1e726901e0332d74a1d1d1460",
+        "bytes": 715
       },
-      "assets/stone-DtqT7ffm.js": {
-        "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
-        "bytes": 319028
+      "assets/samtaegeuk-ticX1CTV.js": {
+        "sha256": "1cdc3ca0e0c781a8fd66fa1899d745c6b7e04a6b408200d81223b3a68f941981",
+        "bytes": 1855
       },
-      "assets/stone.worker-CgMVBHGu.js": {
-        "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
-        "bytes": 309
+      "assets/stag-D1VVYjCt.js": {
+        "sha256": "be54617acd1a83d8dc2bcd4ef90624542c998a803e69d3e56476a6d31dafcd6e",
+        "bytes": 62405
+      },
+      "assets/stone-DbqwWquH.js": {
+        "sha256": "a295c728b79414d07ce6bd53e318b4c32421ba07904d638abb230e9b2298f5fa",
+        "bytes": 261464
+      },
+      "assets/stone.worker-3na_mL3o.js": {
+        "sha256": "116aea11868f809a074190f7828ae8053ba32191daf6ab0c9b8fc9bd09d5c4a0",
+        "bytes": 35
+      },
+      "assets/stone.worker-DovHkoMm.js": {
+        "sha256": "349f6d92c1bd23e04da8fdbc5b6b88663727c1ba64f8552d4b1a91cfe193b2b0",
+        "bytes": 415
+      },
+      "assets/sundial-CDIptoyi.js": {
+        "sha256": "97c5e5c0c72afbe8353bb891c35974f881a20b9e7b5c223c67838abac4288df0",
+        "bytes": 14137
       },
       "assets/three-B_vQijdj.js": {
         "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
         "bytes": 537244
+      },
+      "assets/tile-art-BfrdaHg2.js": {
+        "sha256": "afaa80a68336d07ed2778220ff0c6ceeed199595bde94e298547a9ae59712b1c",
+        "bytes": 5087
+      },
+      "assets/timber-BaRZ1ICX.js": {
+        "sha256": "7dbe7716215ae992916287b6d5d20f9dc1ad7c07fd80f656c0e589e1b0b24467",
+        "bytes": 221313
+      },
+      "assets/treads-BNt37sCC.js": {
+        "sha256": "ecd34ec24d018e2386116f1d439f601c5d94cad897ab664e55953f0f8d6a0dae",
+        "bytes": 4627
+      },
+      "assets/twin-dragons-BjQ2lsIy.js": {
+        "sha256": "ff580760e32325e91e4a2852c3a22e38dc6bd82559c7f432d08304f9be555dc6",
+        "bytes": 8748
+      },
+      "assets/watergate-CacDCpUK.js": {
+        "sha256": "0637c33e9cd8669060b5fddfa7d9b996248cd92e6626f5b51f3cd9ea2b64b009",
+        "bytes": 5953
+      },
+      "assets/west-bridge-WILIkTKk.js": {
+        "sha256": "9b00718c504de1642708d2b818ab506cfeea03ab62487df992e105ee30bc5192",
+        "bytes": 18167
+      },
+      "assets/wind-oF5RX3Bo.js": {
+        "sha256": "86b65e82edbfa7ac7f9e878f6e0ea87eaaebc56bb7f520ea81b465d5d026a26e",
+        "bytes": 27957
+      },
+      "changdeokgung/index.html": {
+        "sha256": "111913bfef2337632b3c0a99fe78e7cb93cf439cdd5648ab3e17d7593ce352ce",
+        "bytes": 14250
+      },
+      "changgyeonggung/index.html": {
+        "sha256": "bd60c14e3e1cf741f312321336bfc5ef2132d56ad8f49cca6cf8abde26920477",
+        "bytes": 14175
+      },
+      "deoksugung/index.html": {
+        "sha256": "86d67c72bb4277d479d8f67d8cb4bc28052ee7f819e842273cbe8d14a541347f",
+        "bytes": 14215
       },
       "fonts/OFL.html": {
         "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -93,15 +593,39 @@
         "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
         "bytes": 4395
       },
+      "fonts/WenKai-OFL.txt": {
+        "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+        "bytes": 5171
+      },
+      "gyeongbokgung/index.html": {
+        "sha256": "ccb6b48c8598067c818dbdf77ed9c1a399c154b3d65fe8cc952b3daf59112942",
+        "bytes": 15088
+      },
+      "gyeonghuigung/index.html": {
+        "sha256": "5ace41f2b6fd377e0fdd55467605c948256f71fe18761483824c3e4147b78907",
+        "bytes": 14120
+      },
       "index.html": {
-        "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
-        "bytes": 13459
+        "sha256": "3a9abea6101d8b966860ec655447254f9b4ac1c12716121940ba64e01608ad2b",
+        "bytes": 15063
       }
     },
     "inputs": {
       "data/buildings.json": {
         "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
         "bytes": 1667444
+      },
+      "data/donggwol/buildings.json": {
+        "sha256": "e0e10bc3fa43281399088ceab6647d027909ae5f7711c7d587335a439f30fb37",
+        "bytes": 2172258
+      },
+      "data/deoksugung/buildings.json": {
+        "sha256": "1761c06b4c45ede56ae3e925402b961b53908ae81fa080ebb69aad30ff7d489b",
+        "bytes": 1292850
+      },
+      "data/gyeonghuigung/buildings.json": {
+        "sha256": "adff139718f476d954454f46bcd172ddeedc5b989ad59b36d594c3aa5f5be0f7",
+        "bytes": 1594376
       },
       "public/fonts/OFL.html": {
         "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -114,6 +638,94 @@
       "public/fonts/OFL.txt": {
         "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
         "bytes": 4395
+      },
+      "public/fonts/WenKai-OFL.txt": {
+        "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+        "bytes": 5171
+      },
+      "data/donggwol/inscriptions.woff2": {
+        "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+        "bytes": 217936
+      },
+      "data/donggwol/rare.woff2": {
+        "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+        "bytes": 1648
+      },
+      "data/donggwol/entries.json": {
+        "sha256": "711e3e515c0e074054de62a2faa91282191efe4cb8a7b5112a071219a927be09",
+        "bytes": 18991
+      },
+      "data/donggwol/grounds.json": {
+        "sha256": "77806cabb9afeb8b80b7859258fab4402484675713ea53a21c2ded2c742ba0a5",
+        "bytes": 296692
+      },
+      "data/donggwol/paths.json": {
+        "sha256": "d1fa1e25055b54c0b60c8aefc12d123e11d86280e6921d31a3d113533ce0f610",
+        "bytes": 418980
+      },
+      "data/donggwol/walks.json": {
+        "sha256": "866913d4e8ad51e084437772077110458ec8b3f44478f76b37bd9d616fd122e2",
+        "bytes": 11382
+      },
+      "data/donggwol/peaks.json": {
+        "sha256": "03a196f5240e0350bf332cca8efae7c912d100bfb947d55dc182a661c40b6291",
+        "bytes": 964
+      },
+      "data/deoksugung/inscriptions.woff2": {
+        "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+        "bytes": 104704
+      },
+      "data/deoksugung/rare.woff2": {
+        "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+        "bytes": 1052
+      },
+      "data/deoksugung/entries.json": {
+        "sha256": "c2db24481e2f76c7852adae3995f931845517a29dab007787c31bd1d487c47f1",
+        "bytes": 9597
+      },
+      "data/deoksugung/grounds.json": {
+        "sha256": "a0a7f2934523765bd77bd9cd3c1a1866dde135aaf1618496aaf649027e5cffd0",
+        "bytes": 93275
+      },
+      "data/deoksugung/paths.json": {
+        "sha256": "f38455644728b17d4cfd3e31d50dcb3287094e41f82f0476b7fe24319787aaf0",
+        "bytes": 152363
+      },
+      "data/deoksugung/walks.json": {
+        "sha256": "5e66ad89dd978ebd538bc1fcac2d33b2e9fc6f31a576e77407b50e051e2ddf5e",
+        "bytes": 4457
+      },
+      "data/deoksugung/peaks.json": {
+        "sha256": "389a32fc6887fbe8c863bda972d0cf06651dfba5725d49764a357374a608dd5f",
+        "bytes": 966
+      },
+      "data/gyeonghuigung/inscriptions.woff2": {
+        "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+        "bytes": 131888
+      },
+      "data/gyeonghuigung/rare.woff2": {
+        "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+        "bytes": 1300
+      },
+      "data/gyeonghuigung/entries.json": {
+        "sha256": "6a1e1fd80c2dca7a251aefe79946e52f191b56abd255471336b23b6c30719df3",
+        "bytes": 10342
+      },
+      "data/gyeonghuigung/grounds.json": {
+        "sha256": "3de9479c12962a9d2abe0a0dbdcd11b86b62e3b9520fdec0baea33e8d2453493",
+        "bytes": 172005
+      },
+      "data/gyeonghuigung/paths.json": {
+        "sha256": "b2a16fae4840026973f6ece560e56e63433def0bc1804cc3001551286d930c90",
+        "bytes": 182312
+      },
+      "data/gyeonghuigung/walks.json": {
+        "sha256": "204f10d6f84e58cba088dd2f58c6cd2cfd4c7f765f92e2c8d3f965f5e2d21fd6",
+        "bytes": 6020
+      },
+      "data/gyeonghuigung/peaks.json": {
+        "sha256": "9bdf50823641a7695d59c5bfc735584ddbf1ac5253c21f33e102c5c713a6fe37",
+        "bytes": 963
       }
     }
   },
@@ -124,45 +736,217 @@
           "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
           "bytes": 5542
         },
-        "assets/directions-D3_GCQ43.js": {
-          "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
-          "bytes": 360182
+        "assets/censer-D3lqC1zh.js": {
+          "sha256": "6c446665286583c9e9daa3b2dbc54409da12cc006b480d76201c43b837f55599",
+          "bytes": 14263
         },
-        "assets/index-BD9tMd1a.js": {
-          "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
-          "bytes": 533974
+        "assets/cut-BnQVlFlJ.js": {
+          "sha256": "8f1f67d7bb1f45902031a53365a34198e10f16de3f096091fc690091d2fdd175",
+          "bytes": 5895
         },
-        "assets/index-C5E4a0yv.css": {
-          "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
-          "bytes": 15092
+        "assets/deoksugung-DlbcyeBB.js": {
+          "sha256": "be825cd2b1a5126c2fc37f37a4c72b8fcc436671820f27b0315c20fc46604fbf",
+          "bytes": 95460
+        },
+        "assets/deoksugung-KQPv2PV-.js": {
+          "sha256": "0c34d633392079c30d11a17a288638eb0702585d4fc3bdeb4e87d1f366309694",
+          "bytes": 550038
+        },
+        "assets/deoksugung.worker-D4lXx79m.js": {
+          "sha256": "beea4ed2e4eb5891bc208f37ea91f1092066336133f4c341f7806c15aa1d2888",
+          "bytes": 62
+        },
+        "assets/directions-BoiDnPnw.js": {
+          "sha256": "d8634676af683d4ea6548688d82ff0e548cb753b4013a27d8d1ae7afce3a7c32",
+          "bytes": 2928
+        },
+        "assets/donggwol-BbfpN8j0.js": {
+          "sha256": "baddc05880dc99046219f391b641c1307b3b4f8ab513bb87b7211bd14c9cc100",
+          "bytes": 109208
+        },
+        "assets/donggwol-DPv28KEt.js": {
+          "sha256": "68c5b5a788cdafb65949b2889eb45409ad6f105229d7caaa3123278083e5e06f",
+          "bytes": 1137924
+        },
+        "assets/donggwol.worker-D7yKOi3s.js": {
+          "sha256": "7fc3a1ff9c5a4e99284bec97592468443ed64d70ff915c75baafbd2daf2db206",
+          "bytes": 62
+        },
+        "assets/groves-DE2eycNy.js": {
+          "sha256": "a2cd75d7fca149f9f029baba2732013093ce45c25e191b14097ad93e968a6bb3",
+          "bytes": 103853
+        },
+        "assets/gyeongbokgung-BWqIamfn.js": {
+          "sha256": "35b042ef0f454793d68444c69fa801e721edc5f6d8ce3aab8c279f4cd868cbbf",
+          "bytes": 71777
+        },
+        "assets/gyeonghuigung-BEghwAf7.js": {
+          "sha256": "cad957cfd7292b09ea89869d79c08c6aab7d4d5214b8aabbc11a39bb0696f6f0",
+          "bytes": 691347
+        },
+        "assets/gyeonghuigung-Cib2afQn.js": {
+          "sha256": "94c080245768c9a19998efbaf268adf2189c692cda3aa6399e453c40c6c3030f",
+          "bytes": 41334
+        },
+        "assets/gyeonghuigung.worker-Be4auExK.js": {
+          "sha256": "e1e087b3f771d943f9efd37f7516548a5b5ecb14812d5fa933543e5544d7b24d",
+          "bytes": 69
+        },
+        "assets/index-CUqMh9n8.js": {
+          "sha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b",
+          "bytes": 207394
+        },
+        "assets/index-Dp4ps-oD.css": {
+          "sha256": "db67822d20eb7972df352940c4959a09e2394d4bc0a47f9241b94bda80385014",
+          "bytes": 15558
+        },
+        "assets/inscriptions-3HH2f08V.woff2": {
+          "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+          "bytes": 131888
         },
         "assets/inscriptions-Bb4Q18VK.woff2": {
           "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
           "bytes": 190000
         },
+        "assets/inscriptions-C69siAOz.woff2": {
+          "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+          "bytes": 104704
+        },
+        "assets/inscriptions-D2zwDXhv.woff2": {
+          "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+          "bytes": 217936
+        },
+        "assets/itinerary-C1TNLrrG.js": {
+          "sha256": "20a53082b0d375492cc89fb93f0380a5e556ca80287b545870cd0e78537d5667",
+          "bytes": 206
+        },
+        "assets/lettering-CvIhSRdJ.js": {
+          "sha256": "8fcf9dbcfd0d84adc1fd054d8160f2a25124a8a633882f0a4c3a8b65d5a895ce",
+          "bytes": 14193
+        },
         "assets/measure-DQB7XmrM.js": {
           "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
           "bytes": 221
+        },
+        "assets/paths-B3vNvOAf.js": {
+          "sha256": "94bfdc5c2e45e0599187093b772ff40453ec60a10496d879442fe0f3fa4d2676",
+          "bytes": 419010
+        },
+        "assets/paths-CG0PEAhs.js": {
+          "sha256": "59c935a8830f5ca0a078548de23ca46dbd47b1f46b9a47ea2c2a5b55e9b1daf8",
+          "bytes": 357955
+        },
+        "assets/paths-UVk-i_8h.js": {
+          "sha256": "8bed742bbc258799fc77c6f1ee670ff4aa5c0fd956d1f8c91159ef4f412ea638",
+          "bytes": 152393
+        },
+        "assets/paths-uSn5v8mY.js": {
+          "sha256": "c0c5450d922ae29ef196e91bb0bcb8a3691027e84c29892217bff0ed17d29030",
+          "bytes": 182342
+        },
+        "assets/phoenix-CKFLSNYY.js": {
+          "sha256": "2bed9bf79a348aa5fdb40512e4d52aeaaab483e11d639b3ce4431eac01581e9a",
+          "bytes": 7922
+        },
+        "assets/plan-C4sO87j9.js": {
+          "sha256": "3719e06f0b06d57fa9ad0d621454266b323c6791c0f73bca0243fe0e11748639",
+          "bytes": 4466
+        },
+        "assets/pond-Lx1OqhRr.js": {
+          "sha256": "d12b79f1e453fb968ae60c2fbe48ae0f7c192ccd01d88dfd2796408e1068302f",
+          "bytes": 61901
+        },
+        "assets/preload-helper-DUTjbZNf.js": {
+          "sha256": "e2faa62aa611967c75e29a5cd2cbc3c6d06a9a3086c8aaa99cb2bd8ae3015886",
+          "bytes": 1732
+        },
+        "assets/rare-CmQxb3ud.woff2": {
+          "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+          "bytes": 1648
+        },
+        "assets/rare-CnfUpKT6.woff2": {
+          "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+          "bytes": 1300
+        },
+        "assets/rare-y3TVdpBl.woff2": {
+          "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+          "bytes": 1052
         },
         "assets/records-DrSZSrWR.js": {
           "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
           "bytes": 638409
         },
-        "assets/routes-CGd9fVuG.js": {
-          "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
-          "bytes": 43845
+        "assets/routes-B61FF1_7.js": {
+          "sha256": "6459534c48cf4c31282021758bba55d61079d0b1e726901e0332d74a1d1d1460",
+          "bytes": 715
         },
-        "assets/stone-DtqT7ffm.js": {
-          "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
-          "bytes": 319028
+        "assets/samtaegeuk-ticX1CTV.js": {
+          "sha256": "1cdc3ca0e0c781a8fd66fa1899d745c6b7e04a6b408200d81223b3a68f941981",
+          "bytes": 1855
         },
-        "assets/stone.worker-CgMVBHGu.js": {
-          "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
-          "bytes": 309
+        "assets/stag-D1VVYjCt.js": {
+          "sha256": "be54617acd1a83d8dc2bcd4ef90624542c998a803e69d3e56476a6d31dafcd6e",
+          "bytes": 62405
+        },
+        "assets/stone-DbqwWquH.js": {
+          "sha256": "a295c728b79414d07ce6bd53e318b4c32421ba07904d638abb230e9b2298f5fa",
+          "bytes": 261464
+        },
+        "assets/stone.worker-3na_mL3o.js": {
+          "sha256": "116aea11868f809a074190f7828ae8053ba32191daf6ab0c9b8fc9bd09d5c4a0",
+          "bytes": 35
+        },
+        "assets/stone.worker-DovHkoMm.js": {
+          "sha256": "349f6d92c1bd23e04da8fdbc5b6b88663727c1ba64f8552d4b1a91cfe193b2b0",
+          "bytes": 415
+        },
+        "assets/sundial-CDIptoyi.js": {
+          "sha256": "97c5e5c0c72afbe8353bb891c35974f881a20b9e7b5c223c67838abac4288df0",
+          "bytes": 14137
         },
         "assets/three-B_vQijdj.js": {
           "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
           "bytes": 537244
+        },
+        "assets/tile-art-BfrdaHg2.js": {
+          "sha256": "afaa80a68336d07ed2778220ff0c6ceeed199595bde94e298547a9ae59712b1c",
+          "bytes": 5087
+        },
+        "assets/timber-BaRZ1ICX.js": {
+          "sha256": "7dbe7716215ae992916287b6d5d20f9dc1ad7c07fd80f656c0e589e1b0b24467",
+          "bytes": 221313
+        },
+        "assets/treads-BNt37sCC.js": {
+          "sha256": "ecd34ec24d018e2386116f1d439f601c5d94cad897ab664e55953f0f8d6a0dae",
+          "bytes": 4627
+        },
+        "assets/twin-dragons-BjQ2lsIy.js": {
+          "sha256": "ff580760e32325e91e4a2852c3a22e38dc6bd82559c7f432d08304f9be555dc6",
+          "bytes": 8748
+        },
+        "assets/watergate-CacDCpUK.js": {
+          "sha256": "0637c33e9cd8669060b5fddfa7d9b996248cd92e6626f5b51f3cd9ea2b64b009",
+          "bytes": 5953
+        },
+        "assets/west-bridge-WILIkTKk.js": {
+          "sha256": "9b00718c504de1642708d2b818ab506cfeea03ab62487df992e105ee30bc5192",
+          "bytes": 18167
+        },
+        "assets/wind-oF5RX3Bo.js": {
+          "sha256": "86b65e82edbfa7ac7f9e878f6e0ea87eaaebc56bb7f520ea81b465d5d026a26e",
+          "bytes": 27957
+        },
+        "changdeokgung/index.html": {
+          "sha256": "111913bfef2337632b3c0a99fe78e7cb93cf439cdd5648ab3e17d7593ce352ce",
+          "bytes": 14250
+        },
+        "changgyeonggung/index.html": {
+          "sha256": "bd60c14e3e1cf741f312321336bfc5ef2132d56ad8f49cca6cf8abde26920477",
+          "bytes": 14175
+        },
+        "deoksugung/index.html": {
+          "sha256": "86d67c72bb4277d479d8f67d8cb4bc28052ee7f819e842273cbe8d14a541347f",
+          "bytes": 14215
         },
         "fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -172,15 +956,39 @@
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
           "bytes": 4395
         },
+        "fonts/WenKai-OFL.txt": {
+          "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+          "bytes": 5171
+        },
+        "gyeongbokgung/index.html": {
+          "sha256": "ccb6b48c8598067c818dbdf77ed9c1a399c154b3d65fe8cc952b3daf59112942",
+          "bytes": 15088
+        },
+        "gyeonghuigung/index.html": {
+          "sha256": "5ace41f2b6fd377e0fdd55467605c948256f71fe18761483824c3e4147b78907",
+          "bytes": 14120
+        },
         "index.html": {
-          "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
-          "bytes": 13459
+          "sha256": "3a9abea6101d8b966860ec655447254f9b4ac1c12716121940ba64e01608ad2b",
+          "bytes": 15063
         }
       },
       "inputs": {
         "data/buildings.json": {
           "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
           "bytes": 1667444
+        },
+        "data/donggwol/buildings.json": {
+          "sha256": "e0e10bc3fa43281399088ceab6647d027909ae5f7711c7d587335a439f30fb37",
+          "bytes": 2172258
+        },
+        "data/deoksugung/buildings.json": {
+          "sha256": "1761c06b4c45ede56ae3e925402b961b53908ae81fa080ebb69aad30ff7d489b",
+          "bytes": 1292850
+        },
+        "data/gyeonghuigung/buildings.json": {
+          "sha256": "adff139718f476d954454f46bcd172ddeedc5b989ad59b36d594c3aa5f5be0f7",
+          "bytes": 1594376
         },
         "public/fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -193,6 +1001,94 @@
         "public/fonts/OFL.txt": {
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
           "bytes": 4395
+        },
+        "public/fonts/WenKai-OFL.txt": {
+          "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+          "bytes": 5171
+        },
+        "data/donggwol/inscriptions.woff2": {
+          "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+          "bytes": 217936
+        },
+        "data/donggwol/rare.woff2": {
+          "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+          "bytes": 1648
+        },
+        "data/donggwol/entries.json": {
+          "sha256": "711e3e515c0e074054de62a2faa91282191efe4cb8a7b5112a071219a927be09",
+          "bytes": 18991
+        },
+        "data/donggwol/grounds.json": {
+          "sha256": "77806cabb9afeb8b80b7859258fab4402484675713ea53a21c2ded2c742ba0a5",
+          "bytes": 296692
+        },
+        "data/donggwol/paths.json": {
+          "sha256": "d1fa1e25055b54c0b60c8aefc12d123e11d86280e6921d31a3d113533ce0f610",
+          "bytes": 418980
+        },
+        "data/donggwol/walks.json": {
+          "sha256": "866913d4e8ad51e084437772077110458ec8b3f44478f76b37bd9d616fd122e2",
+          "bytes": 11382
+        },
+        "data/donggwol/peaks.json": {
+          "sha256": "03a196f5240e0350bf332cca8efae7c912d100bfb947d55dc182a661c40b6291",
+          "bytes": 964
+        },
+        "data/deoksugung/inscriptions.woff2": {
+          "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+          "bytes": 104704
+        },
+        "data/deoksugung/rare.woff2": {
+          "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+          "bytes": 1052
+        },
+        "data/deoksugung/entries.json": {
+          "sha256": "c2db24481e2f76c7852adae3995f931845517a29dab007787c31bd1d487c47f1",
+          "bytes": 9597
+        },
+        "data/deoksugung/grounds.json": {
+          "sha256": "a0a7f2934523765bd77bd9cd3c1a1866dde135aaf1618496aaf649027e5cffd0",
+          "bytes": 93275
+        },
+        "data/deoksugung/paths.json": {
+          "sha256": "f38455644728b17d4cfd3e31d50dcb3287094e41f82f0476b7fe24319787aaf0",
+          "bytes": 152363
+        },
+        "data/deoksugung/walks.json": {
+          "sha256": "5e66ad89dd978ebd538bc1fcac2d33b2e9fc6f31a576e77407b50e051e2ddf5e",
+          "bytes": 4457
+        },
+        "data/deoksugung/peaks.json": {
+          "sha256": "389a32fc6887fbe8c863bda972d0cf06651dfba5725d49764a357374a608dd5f",
+          "bytes": 966
+        },
+        "data/gyeonghuigung/inscriptions.woff2": {
+          "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+          "bytes": 131888
+        },
+        "data/gyeonghuigung/rare.woff2": {
+          "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+          "bytes": 1300
+        },
+        "data/gyeonghuigung/entries.json": {
+          "sha256": "6a1e1fd80c2dca7a251aefe79946e52f191b56abd255471336b23b6c30719df3",
+          "bytes": 10342
+        },
+        "data/gyeonghuigung/grounds.json": {
+          "sha256": "3de9479c12962a9d2abe0a0dbdcd11b86b62e3b9520fdec0baea33e8d2453493",
+          "bytes": 172005
+        },
+        "data/gyeonghuigung/paths.json": {
+          "sha256": "b2a16fae4840026973f6ece560e56e63433def0bc1804cc3001551286d930c90",
+          "bytes": 182312
+        },
+        "data/gyeonghuigung/walks.json": {
+          "sha256": "204f10d6f84e58cba088dd2f58c6cd2cfd4c7f765f92e2c8d3f965f5e2d21fd6",
+          "bytes": 6020
+        },
+        "data/gyeonghuigung/peaks.json": {
+          "sha256": "9bdf50823641a7695d59c5bfc735584ddbf1ac5253c21f33e102c5c713a6fe37",
+          "bytes": 963
         }
       }
     },
@@ -202,45 +1098,217 @@
           "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541",
           "bytes": 5542
         },
-        "assets/directions-D3_GCQ43.js": {
-          "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93",
-          "bytes": 360182
+        "assets/censer-D3lqC1zh.js": {
+          "sha256": "6c446665286583c9e9daa3b2dbc54409da12cc006b480d76201c43b837f55599",
+          "bytes": 14263
         },
-        "assets/index-BD9tMd1a.js": {
-          "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
-          "bytes": 533974
+        "assets/cut-BnQVlFlJ.js": {
+          "sha256": "8f1f67d7bb1f45902031a53365a34198e10f16de3f096091fc690091d2fdd175",
+          "bytes": 5895
         },
-        "assets/index-C5E4a0yv.css": {
-          "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a",
-          "bytes": 15092
+        "assets/deoksugung-DlbcyeBB.js": {
+          "sha256": "be825cd2b1a5126c2fc37f37a4c72b8fcc436671820f27b0315c20fc46604fbf",
+          "bytes": 95460
+        },
+        "assets/deoksugung-KQPv2PV-.js": {
+          "sha256": "0c34d633392079c30d11a17a288638eb0702585d4fc3bdeb4e87d1f366309694",
+          "bytes": 550038
+        },
+        "assets/deoksugung.worker-D4lXx79m.js": {
+          "sha256": "beea4ed2e4eb5891bc208f37ea91f1092066336133f4c341f7806c15aa1d2888",
+          "bytes": 62
+        },
+        "assets/directions-BoiDnPnw.js": {
+          "sha256": "d8634676af683d4ea6548688d82ff0e548cb753b4013a27d8d1ae7afce3a7c32",
+          "bytes": 2928
+        },
+        "assets/donggwol-BbfpN8j0.js": {
+          "sha256": "baddc05880dc99046219f391b641c1307b3b4f8ab513bb87b7211bd14c9cc100",
+          "bytes": 109208
+        },
+        "assets/donggwol-DPv28KEt.js": {
+          "sha256": "68c5b5a788cdafb65949b2889eb45409ad6f105229d7caaa3123278083e5e06f",
+          "bytes": 1137924
+        },
+        "assets/donggwol.worker-D7yKOi3s.js": {
+          "sha256": "7fc3a1ff9c5a4e99284bec97592468443ed64d70ff915c75baafbd2daf2db206",
+          "bytes": 62
+        },
+        "assets/groves-DE2eycNy.js": {
+          "sha256": "a2cd75d7fca149f9f029baba2732013093ce45c25e191b14097ad93e968a6bb3",
+          "bytes": 103853
+        },
+        "assets/gyeongbokgung-BWqIamfn.js": {
+          "sha256": "35b042ef0f454793d68444c69fa801e721edc5f6d8ce3aab8c279f4cd868cbbf",
+          "bytes": 71777
+        },
+        "assets/gyeonghuigung-BEghwAf7.js": {
+          "sha256": "cad957cfd7292b09ea89869d79c08c6aab7d4d5214b8aabbc11a39bb0696f6f0",
+          "bytes": 691347
+        },
+        "assets/gyeonghuigung-Cib2afQn.js": {
+          "sha256": "94c080245768c9a19998efbaf268adf2189c692cda3aa6399e453c40c6c3030f",
+          "bytes": 41334
+        },
+        "assets/gyeonghuigung.worker-Be4auExK.js": {
+          "sha256": "e1e087b3f771d943f9efd37f7516548a5b5ecb14812d5fa933543e5544d7b24d",
+          "bytes": 69
+        },
+        "assets/index-CUqMh9n8.js": {
+          "sha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b",
+          "bytes": 207394
+        },
+        "assets/index-Dp4ps-oD.css": {
+          "sha256": "db67822d20eb7972df352940c4959a09e2394d4bc0a47f9241b94bda80385014",
+          "bytes": 15558
+        },
+        "assets/inscriptions-3HH2f08V.woff2": {
+          "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+          "bytes": 131888
         },
         "assets/inscriptions-Bb4Q18VK.woff2": {
           "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89",
           "bytes": 190000
         },
+        "assets/inscriptions-C69siAOz.woff2": {
+          "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+          "bytes": 104704
+        },
+        "assets/inscriptions-D2zwDXhv.woff2": {
+          "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+          "bytes": 217936
+        },
+        "assets/itinerary-C1TNLrrG.js": {
+          "sha256": "20a53082b0d375492cc89fb93f0380a5e556ca80287b545870cd0e78537d5667",
+          "bytes": 206
+        },
+        "assets/lettering-CvIhSRdJ.js": {
+          "sha256": "8fcf9dbcfd0d84adc1fd054d8160f2a25124a8a633882f0a4c3a8b65d5a895ce",
+          "bytes": 14193
+        },
         "assets/measure-DQB7XmrM.js": {
           "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31",
           "bytes": 221
+        },
+        "assets/paths-B3vNvOAf.js": {
+          "sha256": "94bfdc5c2e45e0599187093b772ff40453ec60a10496d879442fe0f3fa4d2676",
+          "bytes": 419010
+        },
+        "assets/paths-CG0PEAhs.js": {
+          "sha256": "59c935a8830f5ca0a078548de23ca46dbd47b1f46b9a47ea2c2a5b55e9b1daf8",
+          "bytes": 357955
+        },
+        "assets/paths-UVk-i_8h.js": {
+          "sha256": "8bed742bbc258799fc77c6f1ee670ff4aa5c0fd956d1f8c91159ef4f412ea638",
+          "bytes": 152393
+        },
+        "assets/paths-uSn5v8mY.js": {
+          "sha256": "c0c5450d922ae29ef196e91bb0bcb8a3691027e84c29892217bff0ed17d29030",
+          "bytes": 182342
+        },
+        "assets/phoenix-CKFLSNYY.js": {
+          "sha256": "2bed9bf79a348aa5fdb40512e4d52aeaaab483e11d639b3ce4431eac01581e9a",
+          "bytes": 7922
+        },
+        "assets/plan-C4sO87j9.js": {
+          "sha256": "3719e06f0b06d57fa9ad0d621454266b323c6791c0f73bca0243fe0e11748639",
+          "bytes": 4466
+        },
+        "assets/pond-Lx1OqhRr.js": {
+          "sha256": "d12b79f1e453fb968ae60c2fbe48ae0f7c192ccd01d88dfd2796408e1068302f",
+          "bytes": 61901
+        },
+        "assets/preload-helper-DUTjbZNf.js": {
+          "sha256": "e2faa62aa611967c75e29a5cd2cbc3c6d06a9a3086c8aaa99cb2bd8ae3015886",
+          "bytes": 1732
+        },
+        "assets/rare-CmQxb3ud.woff2": {
+          "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+          "bytes": 1648
+        },
+        "assets/rare-CnfUpKT6.woff2": {
+          "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+          "bytes": 1300
+        },
+        "assets/rare-y3TVdpBl.woff2": {
+          "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+          "bytes": 1052
         },
         "assets/records-DrSZSrWR.js": {
           "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169",
           "bytes": 638409
         },
-        "assets/routes-CGd9fVuG.js": {
-          "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302",
-          "bytes": 43845
+        "assets/routes-B61FF1_7.js": {
+          "sha256": "6459534c48cf4c31282021758bba55d61079d0b1e726901e0332d74a1d1d1460",
+          "bytes": 715
         },
-        "assets/stone-DtqT7ffm.js": {
-          "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9",
-          "bytes": 319028
+        "assets/samtaegeuk-ticX1CTV.js": {
+          "sha256": "1cdc3ca0e0c781a8fd66fa1899d745c6b7e04a6b408200d81223b3a68f941981",
+          "bytes": 1855
         },
-        "assets/stone.worker-CgMVBHGu.js": {
-          "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22",
-          "bytes": 309
+        "assets/stag-D1VVYjCt.js": {
+          "sha256": "be54617acd1a83d8dc2bcd4ef90624542c998a803e69d3e56476a6d31dafcd6e",
+          "bytes": 62405
+        },
+        "assets/stone-DbqwWquH.js": {
+          "sha256": "a295c728b79414d07ce6bd53e318b4c32421ba07904d638abb230e9b2298f5fa",
+          "bytes": 261464
+        },
+        "assets/stone.worker-3na_mL3o.js": {
+          "sha256": "116aea11868f809a074190f7828ae8053ba32191daf6ab0c9b8fc9bd09d5c4a0",
+          "bytes": 35
+        },
+        "assets/stone.worker-DovHkoMm.js": {
+          "sha256": "349f6d92c1bd23e04da8fdbc5b6b88663727c1ba64f8552d4b1a91cfe193b2b0",
+          "bytes": 415
+        },
+        "assets/sundial-CDIptoyi.js": {
+          "sha256": "97c5e5c0c72afbe8353bb891c35974f881a20b9e7b5c223c67838abac4288df0",
+          "bytes": 14137
         },
         "assets/three-B_vQijdj.js": {
           "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11",
           "bytes": 537244
+        },
+        "assets/tile-art-BfrdaHg2.js": {
+          "sha256": "afaa80a68336d07ed2778220ff0c6ceeed199595bde94e298547a9ae59712b1c",
+          "bytes": 5087
+        },
+        "assets/timber-BaRZ1ICX.js": {
+          "sha256": "7dbe7716215ae992916287b6d5d20f9dc1ad7c07fd80f656c0e589e1b0b24467",
+          "bytes": 221313
+        },
+        "assets/treads-BNt37sCC.js": {
+          "sha256": "ecd34ec24d018e2386116f1d439f601c5d94cad897ab664e55953f0f8d6a0dae",
+          "bytes": 4627
+        },
+        "assets/twin-dragons-BjQ2lsIy.js": {
+          "sha256": "ff580760e32325e91e4a2852c3a22e38dc6bd82559c7f432d08304f9be555dc6",
+          "bytes": 8748
+        },
+        "assets/watergate-CacDCpUK.js": {
+          "sha256": "0637c33e9cd8669060b5fddfa7d9b996248cd92e6626f5b51f3cd9ea2b64b009",
+          "bytes": 5953
+        },
+        "assets/west-bridge-WILIkTKk.js": {
+          "sha256": "9b00718c504de1642708d2b818ab506cfeea03ab62487df992e105ee30bc5192",
+          "bytes": 18167
+        },
+        "assets/wind-oF5RX3Bo.js": {
+          "sha256": "86b65e82edbfa7ac7f9e878f6e0ea87eaaebc56bb7f520ea81b465d5d026a26e",
+          "bytes": 27957
+        },
+        "changdeokgung/index.html": {
+          "sha256": "111913bfef2337632b3c0a99fe78e7cb93cf439cdd5648ab3e17d7593ce352ce",
+          "bytes": 14250
+        },
+        "changgyeonggung/index.html": {
+          "sha256": "bd60c14e3e1cf741f312321336bfc5ef2132d56ad8f49cca6cf8abde26920477",
+          "bytes": 14175
+        },
+        "deoksugung/index.html": {
+          "sha256": "86d67c72bb4277d479d8f67d8cb4bc28052ee7f819e842273cbe8d14a541347f",
+          "bytes": 14215
         },
         "fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -250,15 +1318,39 @@
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
           "bytes": 4395
         },
+        "fonts/WenKai-OFL.txt": {
+          "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+          "bytes": 5171
+        },
+        "gyeongbokgung/index.html": {
+          "sha256": "ccb6b48c8598067c818dbdf77ed9c1a399c154b3d65fe8cc952b3daf59112942",
+          "bytes": 15088
+        },
+        "gyeonghuigung/index.html": {
+          "sha256": "5ace41f2b6fd377e0fdd55467605c948256f71fe18761483824c3e4147b78907",
+          "bytes": 14120
+        },
         "index.html": {
-          "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e",
-          "bytes": 13459
+          "sha256": "3a9abea6101d8b966860ec655447254f9b4ac1c12716121940ba64e01608ad2b",
+          "bytes": 15063
         }
       },
       "inputs": {
         "data/buildings.json": {
           "sha256": "9e4dd02dcdde7f4b407d6b231325833c2537dd131b04dc9b150b1a85a94dfbfb",
           "bytes": 1667444
+        },
+        "data/donggwol/buildings.json": {
+          "sha256": "e0e10bc3fa43281399088ceab6647d027909ae5f7711c7d587335a439f30fb37",
+          "bytes": 2172258
+        },
+        "data/deoksugung/buildings.json": {
+          "sha256": "1761c06b4c45ede56ae3e925402b961b53908ae81fa080ebb69aad30ff7d489b",
+          "bytes": 1292850
+        },
+        "data/gyeonghuigung/buildings.json": {
+          "sha256": "adff139718f476d954454f46bcd172ddeedc5b989ad59b36d594c3aa5f5be0f7",
+          "bytes": 1594376
         },
         "public/fonts/OFL.html": {
           "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489",
@@ -271,6 +1363,94 @@
         "public/fonts/OFL.txt": {
           "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b",
           "bytes": 4395
+        },
+        "public/fonts/WenKai-OFL.txt": {
+          "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+          "bytes": 5171
+        },
+        "data/donggwol/inscriptions.woff2": {
+          "sha256": "983f015403725015f1986edb9d37e7d9e8bc2f799e0fdc821b5e4aedbb34bd15",
+          "bytes": 217936
+        },
+        "data/donggwol/rare.woff2": {
+          "sha256": "b8901bdf7a55d266206b95285e4e2b3b034952b0decb8a802cdd4751db982fea",
+          "bytes": 1648
+        },
+        "data/donggwol/entries.json": {
+          "sha256": "711e3e515c0e074054de62a2faa91282191efe4cb8a7b5112a071219a927be09",
+          "bytes": 18991
+        },
+        "data/donggwol/grounds.json": {
+          "sha256": "77806cabb9afeb8b80b7859258fab4402484675713ea53a21c2ded2c742ba0a5",
+          "bytes": 296692
+        },
+        "data/donggwol/paths.json": {
+          "sha256": "d1fa1e25055b54c0b60c8aefc12d123e11d86280e6921d31a3d113533ce0f610",
+          "bytes": 418980
+        },
+        "data/donggwol/walks.json": {
+          "sha256": "866913d4e8ad51e084437772077110458ec8b3f44478f76b37bd9d616fd122e2",
+          "bytes": 11382
+        },
+        "data/donggwol/peaks.json": {
+          "sha256": "03a196f5240e0350bf332cca8efae7c912d100bfb947d55dc182a661c40b6291",
+          "bytes": 964
+        },
+        "data/deoksugung/inscriptions.woff2": {
+          "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab",
+          "bytes": 104704
+        },
+        "data/deoksugung/rare.woff2": {
+          "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b",
+          "bytes": 1052
+        },
+        "data/deoksugung/entries.json": {
+          "sha256": "c2db24481e2f76c7852adae3995f931845517a29dab007787c31bd1d487c47f1",
+          "bytes": 9597
+        },
+        "data/deoksugung/grounds.json": {
+          "sha256": "a0a7f2934523765bd77bd9cd3c1a1866dde135aaf1618496aaf649027e5cffd0",
+          "bytes": 93275
+        },
+        "data/deoksugung/paths.json": {
+          "sha256": "f38455644728b17d4cfd3e31d50dcb3287094e41f82f0476b7fe24319787aaf0",
+          "bytes": 152363
+        },
+        "data/deoksugung/walks.json": {
+          "sha256": "5e66ad89dd978ebd538bc1fcac2d33b2e9fc6f31a576e77407b50e051e2ddf5e",
+          "bytes": 4457
+        },
+        "data/deoksugung/peaks.json": {
+          "sha256": "389a32fc6887fbe8c863bda972d0cf06651dfba5725d49764a357374a608dd5f",
+          "bytes": 966
+        },
+        "data/gyeonghuigung/inscriptions.woff2": {
+          "sha256": "bbd4c034ebde359209749c3c237f94977fec216fb0a681aa2729726044639542",
+          "bytes": 131888
+        },
+        "data/gyeonghuigung/rare.woff2": {
+          "sha256": "364a670fa883ee5d4054321a76db88f670e267f0e3f909fbb69540d3378126ca",
+          "bytes": 1300
+        },
+        "data/gyeonghuigung/entries.json": {
+          "sha256": "6a1e1fd80c2dca7a251aefe79946e52f191b56abd255471336b23b6c30719df3",
+          "bytes": 10342
+        },
+        "data/gyeonghuigung/grounds.json": {
+          "sha256": "3de9479c12962a9d2abe0a0dbdcd11b86b62e3b9520fdec0baea33e8d2453493",
+          "bytes": 172005
+        },
+        "data/gyeonghuigung/paths.json": {
+          "sha256": "b2a16fae4840026973f6ece560e56e63433def0bc1804cc3001551286d930c90",
+          "bytes": 182312
+        },
+        "data/gyeonghuigung/walks.json": {
+          "sha256": "204f10d6f84e58cba088dd2f58c6cd2cfd4c7f765f92e2c8d3f965f5e2d21fd6",
+          "bytes": 6020
+        },
+        "data/gyeonghuigung/peaks.json": {
+          "sha256": "9bdf50823641a7695d59c5bfc735584ddbf1ac5253c21f33e102c5c713a6fe37",
+          "bytes": 963
         }
       }
     }
@@ -279,19 +1459,29 @@
     "dev": {
       "regenerated": [
         "data/buildings.json",
+        "data/donggwol/buildings.json",
+        "data/deoksugung/buildings.json",
+        "data/gyeonghuigung/buildings.json",
         "public/fonts/OFL.html"
       ]
     },
     "test": {
       "regenerated": [
         "data/buildings.json",
+        "data/donggwol/buildings.json",
+        "data/deoksugung/buildings.json",
+        "data/gyeonghuigung/buildings.json",
         "public/fonts/OFL.html"
       ]
     },
     "reports": {
-      "artifacts/size.json": "e117af80c8514192c462b6dcfc096cb1fa3451d0b76187ec0d6738b2b998837d",
-      "README.md": "029c790659189b0082324915dd47f4630c5254665a7c14de29f4cb520413ea37",
-      "REPORT.md": "6348e94a2c3813c2114c6730b5ef8d3e5e60aefaef14bbd760e7c368f73dd49c"
+      "artifacts/size.json": "7aebb1d5f57c06a0644f90bca5b755696bc824ed142ce9f88ecdba6eed7f21f1",
+      "artifacts/changdeokgung/size.json": "d38186c919d36c614717daa2ad180bbf26932f1491ce73198a3607bb177dc64e",
+      "artifacts/changgyeonggung/size.json": "9625773650878cad247ba87a4323423a727914bfc34ba6f285273cb51bf66cdc",
+      "artifacts/deoksugung/size.json": "53e620f57ae3e5a39344c24c73064f7e21abb88218c7967e537ab53e63959445",
+      "artifacts/gyeonghuigung/size.json": "8278c2e40e717613641b5a1e002f2fa61ed41b17c01dd802a0548dfcf079d870",
+      "README.md": "8e7f01343cf68cad5a08c1097b3e1f60abe4cb5bc944242b437350393ff3a0c9",
+      "REPORT.md": "f2c2f657216023f9cc2a1fd5b50eeaf7cb68bd96e081042c175d73fc9c80f4c6"
     }
   },
   "testEngines": [
@@ -301,7 +1491,7 @@
     },
     {
       "engine": "webkit",
-      "skipped": "Abort trap: 6"
+      "skipped": "Executable doesn't exist at ~/Library/Caches/ms-playwright/webkit-2388/pw_run.sh"
     }
   ],
   "identical": true

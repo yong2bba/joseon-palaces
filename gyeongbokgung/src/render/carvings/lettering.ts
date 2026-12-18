@@ -2,7 +2,7 @@
 // when assembled. Each knot stores a position and the width of the nib.
 // The same character may be long and thin on a door, broad on a hall.
 type Stroke=(...knots:number[])=>void
-type Hand=(a:Stroke)=>void
+export type Hand=(a:Stroke)=>void
 const hands:Record<string,Hand>={
   資(a){
      a(11,11,8,28,21,7)
@@ -367,6 +367,20 @@ const hands:Record<string,Hand>={
      a(79,21,12,71,29,12,49,39,10,33,43,4)
      a(51,8,16,52,31,13,51,69,11,55,81,14,66,86,14,85,83,14,91,75,12,90,64,7,86,49,1)
   },
+  不(a){
+     a(11,19,8,42,16,7,81,12,10,89,13,7)
+     a(57,17,12,46,35,11,27,54,9,5,68,1)
+     a(48,40,11,49,74,12,48,94,7)
+     a(61,43,3,78,54,10,90,68,13,94,74,3)
+  },
+  老(a){
+     a(18,24,7,39,21,6,63,19,9)
+     a(43,6,12,42,38,9)
+     a(7,45,9,45,40,7,80,35,9,92,37,6)
+     a(80,9,11,60,34,10,32,56,9,5,69,2)
+     a(69,50,11,55,61,8,36,69,3)
+     a(35,55,8,34,72,10,36,86,10,58,88,11,83,85,12,83,69,1)
+  },
   門(a){
      a(12,12,12,14,28,13,13,70,13,11,88,11,9,93,5)
      a(15,12,11,26,11,12,39,7,12,40,22,11,39,43,11)
@@ -495,8 +509,7 @@ const hands:Record<string,Hand>={
 
 // Use overlapping impressions of a slightly inclined broad nib. Interpolate
 // the pressure continuously through corners and lift the pen at the tails.
-export function write(g:CanvasRenderingContext2D,ch:string,x:number,y:number,w:number,h:number,pressure=1,slant=0){
-   const hand=hands[ch]
+export function write(g:CanvasRenderingContext2D,ch:string,x:number,y:number,w:number,h:number,pressure=1,slant=0,hand=hands[ch]){
    if(!hand)return false
    g.save()
    g.translate(x,y);g.scale(w/100,h/100);g.transform(1,0,slant,1,-50*(1+slant),-50)

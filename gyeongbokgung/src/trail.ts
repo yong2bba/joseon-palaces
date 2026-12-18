@@ -75,10 +75,10 @@ export class Trail {
     let line=this.line
     // Reuse the visible portion of the path as the player walks. Otherwise
     // request a new way out of this court from the reverse direction field.
-    if(line.length>1&&len(p,line[0])<11&&len(p,line[1])<110&&clear(estate,p,line[1],.258)){
+    if(!estate.lowerWalk(x,z,this.walk.ground)&&line.length>1&&len(p,line[0])<11&&len(p,line[1])<110&&clear(estate,p,line[1],.258)){
        if(line.length>2&&len(p,line[1])<7&&clear(estate,p,line[2],.264))line.shift()
        line[0]=p
-    }else line=this.line=this.field!.route(p)
+    }else line=this.line=this.field!.route(p,this.walk.ground)
     let d=0
     for(let j=1;j<line.length;j++)d+=len(line[j-1],line[j])
     const done=!!line.length&&d<=1.36

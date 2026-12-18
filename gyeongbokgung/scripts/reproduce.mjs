@@ -18,8 +18,12 @@ const indexed=run(top,'git',['ls-files','-z','--',prefix?prefix+'/':'.']).split(
 // Before the parent's review the new source files are not in the
 // index yet. Record the exact extra paths; never stage a change here.
 const candidate=process.argv.includes('--candidate')
-const added=candidate?run(root,'git',['ls-files','-z','--others','--exclude-standard','--','src','scripts','data','artifacts'])
-   .split('\0').filter(file=>/^(?:(?:src|scripts)\/.*\.(?:ts|mjs)|data\/carving(?:s|-sources)\.md|artifacts\/(?:before-(?:carvings|fix3)\/)?[a-z0-9-]+\.json)$/.test(file)).sort():[]
+const palaces=['gyeongbokgung','changdeokgung','changgyeonggung','deoksugung','gyeonghuigung']
+const regions=['donggwol','deoksugung','gyeonghuigung']
+const added=candidate?run(root,'git',['ls-files','-z','--others','--exclude-standard','--','src','scripts','data','public/fonts','artifacts'])
+   .split('\0').filter(file=>/^(?:(?:src|scripts)\/.*\.(?:ts|mjs|css|glsl)|data\/carving(?:s|-sources)\.md|public\/fonts\/WenKai-OFL\.txt)$/.test(file)
+      ||/^data\/(?:changdeokgung|changgyeonggung|donggwol|deoksugung|gyeonghuigung)\/[a-z0-9.-]+\.(?:json|txt|woff2|md)$/.test(file)
+      ||/^artifacts\/(?:(?:before-(?:carvings|fix3|fix4)|gyeongbokgung|changdeokgung|changgyeonggung|deoksugung|gyeonghuigung)\/)?[a-z0-9-]+\.json$/.test(file)).sort():[]
 const removed=candidate?indexed.filter(file=>!fs.existsSync(file)):[]
 const tracked=indexed.filter(file=>!removed.includes(file))
 const paths=[...tracked,...added].sort()
@@ -60,10 +64,11 @@ function publicLinks(){
    }
    return counts
 }
-const generate=['data/buildings.json','public/fonts/OFL.html']
+const generate=['data/buildings.json',...regions.map(p=>'data/'+p+'/buildings.json'),'public/fonts/OFL.html']
 const subset='data/inscriptions.woff2'
 const license='public/fonts/OFL.txt'
-const fixtures=[...generate,subset,license]
+const fixtures=[...generate,subset,license,'public/fonts/WenKai-OFL.txt',
+    ...regions.flatMap(p=>['inscriptions.woff2','rare.woff2','entries.json','grounds.json','paths.json','walks.json','peaks.json'].map(f=>'data/'+p+'/'+f))]
 const reports=process.argv.includes('--reports')
 const lifecycle=reports||process.argv.includes('--lifecycle')
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
@@ -97,7 +102,8 @@ async function dev(directory){
          child.on('error',fail)
          child.on('exit',()=>fail(Error(output)))
       })
-      for(const file of ['','src/main.ts','data/buildings.json?raw','data/inscriptions.woff2','fonts/OFL.html','fonts/OFL.txt']){
+      for(const file of ['','src/main.ts','data/buildings.json?raw','data/inscriptions.woff2','fonts/OFL.html','fonts/OFL.txt','fonts/WenKai-OFL.txt',
+        ...palaces.map(p=>p+'/'),...regions.flatMap(p=>['buildings.json?raw','rare.woff2','inscriptions.woff2'].map(f=>'data/'+p+'/'+f))]){
          const response=await fetch(url+file,{signal:AbortSignal.timeout(15000)})
          assert.equal(response.status,200,file)
          await response.arrayBuffer()
@@ -112,7 +118,7 @@ const reference=files(root)
 const data={method:(candidate?'검토 전 상태라 삭제된 파일을 제외하고 아직 추가되지 않은 코드와 조각 대장·출처, 검증 JSON도 포함했다. added·removed 참조. ':'')+'상위 저장소 루트에서 git ls-files -z -- 경로/로 얻은 목록을 기준으로 대상 경로의 현재 내용을 두 새 폴더에 복사. 각각 npm ci 뒤 npm run build. 경로 목록, 바이트 수, SHA-256을 작업 폴더와 대조.',
    node:process.version,npm:run(root,'npm',['--version']).trim(),platform:process.platform+'-'+process.arch,
    candidate,added,removed,trackedCount:tracked.length,copiedCount:paths.length,prefix:prefix?prefix+'/':'./',
-   generated:fixtures.filter(f=>!tracked.includes(f)),lockSha256:digest(bytes(root,'package-lock.json')),
+   generated:fixtures.filter(f=>!paths.includes(f)),lockSha256:digest(bytes(root,'package-lock.json')),
    publicLinks:publicLinks(),reference,clean:[],lifecycle:{}}
 assert(tracked.includes('package-lock.json')&&tracked.includes('vite.config.ts'))
 assert(generate.every(file=>!tracked.includes(file)))
@@ -159,18 +165,21 @@ for(const pass of [1,2]){
          // Recreate both documents from the numeric evidence, with no
          // local reference photos or archived executable builds.
          if(reports){
-            const targets=['artifacts/size.json','README.md','REPORT.md']
+            const sizes=palaces.map((p,i)=>'artifacts/'+(i?p+'/':'')+'size.json')
+            const targets=[...sizes,'README.md','REPORT.md']
             const expected=targets.map(name=>digest(bytes(cwd,name)))
-            const {before}=JSON.parse(bytes(cwd,targets[0]))
-            fs.writeFileSync(join(cwd,targets[0]),JSON.stringify({before}))
-            for(const name of targets.slice(1)){
+            for(const [i,key] of sizes.entries()){
+               const {before}=JSON.parse(bytes(cwd,key))
+               fs.writeFileSync(join(cwd,key),JSON.stringify({before}))
+               run(cwd,'npm',['run','check:size','--','--palace='+palaces[i]])
+            }
+            for(const name of targets.slice(sizes.length)){
                const md=bytes(cwd,name).toString('utf8')
                const empty=md.replace(/<!-- (PERF|BROWSERS):START -->[\s\S]*?<!-- \1:END -->/g,
                   '<!-- $1:START -->\n<!-- $1:END -->')
                assert.notEqual(empty,md,name+' 표 구간 없음')
                fs.writeFileSync(join(cwd,name),empty)
             }
-            run(cwd,'npm',['run','check:size'])
             run(cwd,'npm',['run','report:perf'])
             data.lifecycle.reports=Object.fromEntries(targets.map((name,i)=>{
                const sha=digest(bytes(cwd,name))

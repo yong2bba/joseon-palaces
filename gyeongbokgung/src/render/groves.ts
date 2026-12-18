@@ -10,6 +10,9 @@ import {finish} from './pixels'
 
 const {sin,cos,hypot,max,min,abs,floor}=Math
 const foliage={
+ bamboo:[0x54844f,0x709647,0x74a756],
+ flower:[0x95aa53,0x869c40,0x78a241],
+ jujube:[0x778d36,0x729143,0x739240],
  pine:[0x47713f,0x5f8046,0x486f45,0x3b6842],
  elm:[0x91ad47,0x73933e,0x95ab4c,0x75963e,0x627f39],
  willow:[0x879f3e,0x9aa84c,0x90b14c],
@@ -66,6 +69,22 @@ function grow(g:Brush,item:Tree,lod:Level){
  g.set(x,y,z,a)
  const base=foliage[kind]
  const col=base[floor(rand()*base.length)],tx=pine?Tex.Needles:Tex.Leaves,bark=pine?0x865433:0x68503b
+ if(kind==='bamboo'){
+   const n=lod===2?11:lod?6:3
+   for(let j=0;j<n;j++){
+      const t=j*2.399,cs=cos(t),sn=sin(t),r=w*.182*(.4+rand()*.6)
+      const size=h*(.783+.234*rand()),start:V3=[cs*r,-.1,sn*r]
+      const end:V3=[cs*r*1.68,size,sn*r*1.68]
+      bough(g,start,end,.049,.016,tint(0x779348,.865+rand()*.245),lod===2?6:4)
+      if(lod===2)for(let i=1;i<=8;i++){
+         const y=i*.103
+         const point=(v:number)=>vadd(mul(start,1-v),mul(end,v))
+         g.beam(point(y),point(y+.004),.102-.045*y,.104-.047*y,0x526b33,'oct')
+      }
+      for(const m of lod?[.52,.7,.91]:[.76])spray(g,detail,lod,end[0]*m,size*m,end[2]*m,w*.688,size*.288,col,Tex.Willow)
+   }
+   return
+ }
  const lean=(pine?.158:.078)*h*(.11+rand()*.89)
  if(!lod){
    g.quad([-d*.5,-.04,0],[d*.5,-.04,0],[lean+d*.18,h*.696,0],[lean-d*.177,h*.696,0],bark,Tex.Bark)
@@ -105,6 +124,10 @@ function grow(g:Brush,item:Tree,lod:Level){
    const width=w*(.267+.14*rand())*(1-.143*v)
    const height=h*(pine?.18:tall?.366:.324)*(.86+rand()*.363)
    spray(g,detail,lod,...target,width,height,col1,tx)
+   if(kind==='flower'&&j%3===0)spray(g,detail,lod,target[0]*1.09,elev+.153,target[2]*1.09,
+      width*.79,height*.501,0xffb5b1,Tex.Bloom)
+   if(kind==='jujube'&&lod===2)for(let i=-1;i<=1;i++)
+     g.ball(target[0]+i*.051,elev-.17+.095*cos(i+j),target[2],.052,.082,.056,0x9a4929)
    if(lod===2||j%2){
      const side=j%2?1:-1
      const point:V3=[knee[0]+u*w*.136*side+t*w*.061,elev+h*(detail()-.682)*.156,knee[2]-t*w*.151*side+u*w*.08]

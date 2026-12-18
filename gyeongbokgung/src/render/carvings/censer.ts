@@ -12,7 +12,7 @@ const rim=1.332,stone=.382
 
 // B004604 and Gogung Culture 13, pp. 10–11. The cylindrical support under
 // the bowl is a stone laid on a flat octagon. Both stay fixed to the dais.
-const dais=carving('용향로 받침돌',(g,fine)=>{
+export const dais=carving('용향로 받침돌',(g,fine)=>{
    const at=(k:number,r:number,y:number)=>roundPoint((k+.5)*PI/4,r,y)
    const levels=[[.538,0],[.549,.009],[.549,.182],[.539,.195]]
    for(let i=0;i<8;i++){
@@ -72,19 +72,19 @@ function annulus(g:Surface,a:number,b:number,r0:number,r1:number,y:number,h:numb
    g.quad(p(a,r0,y),p(a,r1,y),p(a,r1,h),p(a,r0,h),old,Tex.Bronze)
    g.quad(p(b,r0,y),p(b,r0,h),p(b,r1,h),p(b,r1,y),old,Tex.Bronze)
 }
-function trigrams(g:Surface){
+export function trigrams(g:Surface,height=rim){
    const holes=[7,3,5,1,0,4,2,6]
    for(const [i,mask] of holes.entries()){
       const a=i*PI/4+PI/8
       for(let j=0;j<3;j++){
          const r=.264+j*.024,b=r+.012
-         const put=(p:number,q:number)=>annulus(g,a+p,a+q,r,b,rim-.021,rim,bronze)
+         const put=(p:number,q:number)=>annulus(g,a+p,a+q,r,b,height-.021,height,bronze)
          put(-PI/8,-.24);put(-.24,-.147);put(.147,.24);put(.24,PI/8)
          if(!(mask&(1<<j)))put(-.032,.032)
       }
    }
    for(const [r,b] of [[.245,.264],[.276,.288],[.3,.312],[.324,.35]]){
-      g.lathe(0,0,0,[[r,rim],[b,rim],[b,rim-.021],[r,rim-.021],[r,rim]],64,bronze,Tex.Bronze)
+      g.lathe(0,0,0,[[r,height],[b,height],[b,height-.021],[r,height-.021],[r,height]],64,bronze,Tex.Bronze)
    }
 }
 
@@ -180,7 +180,7 @@ const ear=carving('용향로 봉황 손잡이',(g,fine)=>{
    chase(g,t=>p(-.023*t,.723+.076*sin(t*PI),.016),.005,6)
 },6)
 
-const leg=carving('용향로 수면문 다리',(g,fine)=>{
+export const leg=carving('용향로 수면문 다리',(g,fine)=>{
    const n=fine?18:9
    g.lathe(0,0,0,[[.063,stone-.005],[.061,.42],[.054,.434],[.041,.461],[.042,.539],
       [.046,.597],[.061,.646],[.086,.676],[.092,.717],[.112,.76],[.088,.816],[0,.831]],n,bronze,Tex.Bronze)

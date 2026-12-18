@@ -43,7 +43,9 @@ export function gateTower(g:Brush,b:Building,xs:number[],side:number,y:number,to
 export function passageLintels(g:Brush,b:Building,xs:number[],y:number,top:number,c:number,lod:Level){
  const d=b.depth*.5
  for(let i=1;i<xs.length;i++){
-    const x=(xs[i]+xs[i-1])*.5,dx=xs[i]-xs[i-1]-c*.68,main=i===2
+    const pass=b.survey?.passages
+    if(pass&&(i<=pass[0]||i>pass[0]+pass[1]))continue
+    const x=(xs[i]+xs[i-1])*.5,dx=xs[i]-xs[i-1]-c*.68,main=i===xs.length/2
     const h=top-(main?.617:1.081)
     g.box(x,h+.176,0,dx,.362,.502,main?white:p.rust,main?Tex.HeadBeam:Tex.Wood)
     if(!main)ventBand(g,x,(h+top)*.5+.18,dx,top-h-.354,lod)

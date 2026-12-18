@@ -1,0 +1,374 @@
+[
+  {
+    "file": "artifacts/gyeonghuigung/heunghwamun.png",
+    "title": "흥화문 진입로",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "흥화문",
+    "pos": [
+      269.868,
+      0,
+      290.023
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/sungjeongjeon.png",
+    "title": "숭정전 마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "숭정전",
+    "pos": [
+      2.358,
+      10.488,
+      34.493
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/geumcheongyo.png",
+    "title": "금천교",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "금천교",
+    "pos": [
+      222.962,
+      0,
+      260.039
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/geonmyeongmun.png",
+    "title": "건명문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "건명문",
+    "pos": [
+      187.455,
+      0.138,
+      259.532
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/sungjeongmun.png",
+    "title": "숭정문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "숭정문",
+    "pos": [
+      -0.921,
+      6.092,
+      81.915
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/jajeongjeon.png",
+    "title": "자정전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "자정전",
+    "pos": [
+      2.093,
+      15.036,
+      -28.298
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/taeryeongjeon.png",
+    "title": "태령전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "태령전",
+    "pos": [
+      -43.986,
+      14.605,
+      -23.986
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/경현당.png",
+    "title": "경현당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "경현당",
+    "pos": [
+      163.853,
+      1.235,
+      217.876
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/회상전.png",
+    "title": "회상전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "회상전",
+    "pos": [
+      96.978,
+      8.138,
+      18.386
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/흥정당.png",
+    "title": "흥정당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "흥정당",
+    "pos": [
+      83.177,
+      7.278,
+      72.951
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/존현각.png",
+    "title": "존현각",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "존현각",
+    "pos": [
+      99.26,
+      6.014,
+      111.697
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/융무당.png",
+    "title": "융무당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "융무당",
+    "pos": [
+      151.35,
+      9.45,
+      9.18
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/장락전.png",
+    "title": "장락전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "장락전",
+    "pos": [
+      248.79,
+      9.165,
+      3.26
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/영취정.png",
+    "title": "영취정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "영취정",
+    "pos": [
+      257.218,
+      17.948,
+      -123.725
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/map.png",
+    "title": "전체 지도",
+    "mode": "지도",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/map-route.png",
+    "title": "흥화문에서 장락전까지 도보 안내",
+    "mode": "경로",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/overview.png",
+    "title": "경희궁 전경",
+    "mode": "기록용 평행 투영",
+    "width": 2210,
+    "height": 1313,
+    "viewport": [
+      1473,
+      875
+    ],
+    "eye": [
+      545.4043494828097,
+      755.5500000000001,
+      1268.3392763081001
+    ],
+    "look": [
+      48,
+      18,
+      23
+    ],
+    "widthMetres": 677
+  },
+  {
+    "file": "artifacts/gyeonghuigung/district.png",
+    "title": "두 겹 석축과 숭정전, 자정전, 태령전",
+    "mode": "기록용 평행 투영",
+    "width": 2087,
+    "height": 1391,
+    "viewport": [
+      1391,
+      927
+    ],
+    "eye": [
+      672.9202105556998,
+      1116.302,
+      1160.0242815602946
+    ],
+    "look": [
+      -5,
+      14,
+      3
+    ],
+    "widthMetres": 206
+  },
+  {
+    "file": "artifacts/gyeonghuigung/iphone-portrait.png",
+    "title": "숭정전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "숭정전",
+    "pos": [
+      2.358,
+      10.488,
+      34.493
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/iphone-landscape.png",
+    "title": "숭정전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "숭정전",
+    "pos": [
+      2.358,
+      10.488,
+      34.493
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/iphone-other-portrait.png",
+    "title": "자정전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "자정전",
+    "pos": [
+      2.093,
+      15.036,
+      -28.298
+    ]
+  },
+  {
+    "file": "artifacts/gyeonghuigung/iphone-other-landscape.png",
+    "title": "자정전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "자정전",
+    "pos": [
+      2.093,
+      15.036,
+      -28.298
+    ]
+  }
+]

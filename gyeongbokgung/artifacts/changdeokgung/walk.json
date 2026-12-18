@@ -1,0 +1,169 @@
+{
+  "fps": 24,
+  "frames": 1344,
+  "video": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "1344"
+      }
+    ],
+    "format": {
+      "duration": "56.000000"
+    }
+  },
+  "device": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "width": 1920,
+    "height": 1080,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+  },
+  "ui": false,
+  "shots": [
+    {
+      "name": "돈화문",
+      "start": 0,
+      "time": 6,
+      "metres": 7.66,
+      "end": [
+        -113.25,
+        0.333,
+        191.437
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "돈화문"
+      ]
+    },
+    {
+      "name": "돈화문 통로",
+      "start": 6,
+      "time": 10,
+      "metres": 13.67,
+      "end": [
+        -114.965,
+        1.538,
+        162.417
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "돈화문"
+      ]
+    },
+    {
+      "name": "진선문",
+      "start": 16,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        -74.77,
+        0,
+        99.219
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "진선문"
+      ]
+    },
+    {
+      "name": "인정문",
+      "start": 22,
+      "time": 6,
+      "metres": 7.32,
+      "end": [
+        0.924,
+        0.225,
+        82.28
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "인정문"
+      ]
+    },
+    {
+      "name": "인정전",
+      "start": 28,
+      "time": 8,
+      "metres": 12.11,
+      "end": [
+        -1.25,
+        0.677,
+        32.199
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "인정전"
+      ]
+    },
+    {
+      "name": "선정전",
+      "start": 36,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        47.809,
+        0,
+        -4.496
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "선정전",
+        "향명문"
+      ]
+    },
+    {
+      "name": "부용정",
+      "start": 42,
+      "time": 8,
+      "metres": 3.68,
+      "end": [
+        199.186,
+        9.9,
+        -238.217
+      ],
+      "minRange": 4.68,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "부용정",
+        "술성각"
+      ]
+    },
+    {
+      "name": "청의정",
+      "start": 50,
+      "time": 6,
+      "metres": 2.9,
+      "end": [
+        152.38,
+        34.929,
+        -784.374
+      ],
+      "minRange": 4.12,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "청의정"
+      ]
+    }
+  ],
+  "palace": "changdeokgung",
+  "source": "산봉우리 위치 및 높이 © OpenStreetMap 기여자 · ODbL 1.0 · https://www.openstreetmap.org/copyright"
+}

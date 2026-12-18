@@ -5,13 +5,15 @@ import assert from 'node:assert/strict'
 import {PerspectiveCamera} from 'three'
 import {framing} from './view-cone.mjs'
 
-export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,index,east,south,clear}){
+export async function guide({server,dataDir='data/',estate,visits,h,hit,step,ox,oz,cols,rows,index,east,south,clear}){
   const {buildings,at,span,clamp}=await server.ssrLoadModule('/src/plan.ts')
+  const {gradeAt}=await server.ssrLoadModule("/src/land.ts")
   const {Walk}=await server.ssrLoadModule('/src/walk.ts')
   const {terraceBase}=await server.ssrLoadModule('/src/sections.ts')
   const {stores}=await server.ssrLoadModule('/src/jars.ts')
   const {abs,min,max,hypot,atan2}=Math
   const walk=new Walk(estate),camera=new PerspectiveCamera(54,1.6,.081,3740)
+  const legacy=dataDir==='data/'
   const entries={},skip=new Set(visits.map(v=>v.id))
   const trouble=[],close=[],indirect=[]
   function approach(b,parent=b.id){
@@ -19,7 +21,7 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
     if(skip.has(id)||name==='미상')return
     const bridge=structure==='bridge',gate=structure==='gate'
     const neck=structure==='chimney',low=bridge||height<3.3
-    const yAim=neck?terraceBase(b)+height*.47:bridge?.65:clamp(height*.52,1.4,4.337)
+    const yAim=(b.survey?.datum??gradeAt(center))+(neck?terraceBase(b)+height*.47:bridge?.65:clamp(height*.52,1.4,4.337))
     const options=[],used=new Set()
     // Prefer looking along an axis. In a service court allow a diagonal or a
     // view across the narrow strip between walls. Check camera and head height.
@@ -30,7 +32,7 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
       const local=(u,v)=>short?at(b,v*n,u):at(b,u,v*n)
       const goal=clamp(max(height*1.423,w*.607)-3.3,bridge?4.265:3.718,24)
       const offsets=[0,.152,-.152,.309,-.309,.47,-.47,.677,-.677,.229,-.229,.398,-.398]
-      for(const margin of [goal,goal*.779,goal*1.423,goal*.51,1.062,2.692,4.059,6.15,8.521,11.682,16,22,29]){
+      for(const margin of [goal,goal*.779,goal*1.423,goal*.51,1.062,2.692,4.059,6.15,8.521,11.682,16,22,29,...(legacy?[]:[.65,1.63,2.23])]){
        for(const u of offsets){
         const k=index(...local(u*max(4.15,w),margin+d*.5))
         if(hit[k]!==1||used.has(k))continue
@@ -68,8 +70,7 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
     // to the camera should lose to an unobstructed, slightly shorter view.
     let first=Infinity
     const shortlist=[]
-    for(const v of options){
-      if(v.cost>first+4.645)break
+    const frame=v=>{
       // Back the zoom off a little in a narrow passage, so that
       // neither the doorway nor the neighbouring wall frames the view.
       let pick,score=Infinity
@@ -97,7 +98,12 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
          }
          if(hit===0&&!crossed)break
       }
-      first=min(first,score)
+      return pick
+    }
+    for(const v of options){
+      if(v.cost>first+4.645)break
+      const pick=frame(v)
+      first=min(first,pick.cost)
       shortlist.push(pick)
     }
     shortlist.sort((a,b)=>a.cost-b.cost)
@@ -106,6 +112,19 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
       if(v.cost>shortlist[0].cost+4.645)break
       const seen=estate.sight(v.x,estate.walkY(v.x,v.z),v.z,v.yaw)
       if(seen.id===id){best=v;break}
+    }
+    // In narrow courts the best visual framing can point to the back of
+    // another building. Prefer a visible name and room for the camera, even
+    // at an oblique angle. Only expand the expensive checks for these cases.
+    if(!legacy&&(best.range<1.65||estate.sight(best.x,estate.walkY(best.x,best.z),best.z,best.yaw).id!==id)){
+       let fallback=Infinity
+       for(const v of options){
+         if(v.cost>=fallback)break
+         if(estate.sight(v.x,estate.walkY(v.x,v.z),v.z,v.yaw).id!==id)continue
+         const pick=frame(v)
+         const score=pick.cost+max(0,1.68-pick.range)*46
+         if(score<fallback){fallback=score;best=pick}
+       }
     }
     const {x,z,yaw,tilt,zoom,range}=best
     const seen=estate.sight(x,estate.walkY(x,z),z,yaw)
@@ -124,19 +143,32 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
      }
   }
   for(const s of stores){
-     if(s.name!=='동장고 남단')continue
+     if(dataDir==='data/'&&s.name!=='동장고 남단')continue
      approach({...s.place,center:[s.x,s.z],width:s.w,depth:s.d,structure:'service',height:1.28,orientation:0})
   }
-  writeFileSync('data/approaches.json','{\n'+Object.entries(entries).map(([key,pose])=>'  '+JSON.stringify(key)+':'+JSON.stringify(pose)).join(',\n')+'\n}\n')
+  writeFileSync(dataDir+'approaches.json','{\n'+Object.entries(entries).map(([key,pose])=>'  '+JSON.stringify(key)+':'+JSON.stringify(pose)).join(',\n')+'\n}\n')
   console.log({stops:Object.keys(entries).length+visits.length,close,indirect,trouble})
   assert.deepEqual(trouble,[],'다음 장소의 산책 지점 확인')
+  if(!legacy){
+     assert.deepEqual(indirect,[],'도착 직후 지명 확인')
+     assert.deepEqual(close,[],'도착 직후 시야 확인')
+  }
   // Run-length encode connected samples, with separate barriers for
   // drop-offs. Step transitions are verified in both directions.
   const runs=[],lips=[]
   let last=0
   const edge=(k,j,bit)=>{
-     if(hit[j]!==1||abs(h[k]-h[j])<.0001)return
-     if(!clear(estate,[east(k),south(k)],[east(j),south(j)],.284))lips.push(2*k+bit)
+     if(hit[j]!==1)return
+     const a=[east(k),south(k)],b=[east(j),south(j)]
+     if(abs(h[k]-h[j])<.0001){
+       if(legacy)return
+       // Both ends may be on the same level with a sliver of plinth,
+       // a tree or an oblique pond edge between them. The broad phase
+       // includes nearby shapes for at least 1.09 m past the cell.
+       const cell=estate.cell(...a)
+       if(!cell.solids.length&&!cell.floors.length&&!cell.water.length)return
+     }
+     if(!clear(estate,a,b,.284)||(!legacy&&!clear(estate,b,a,.284)))lips.push(2*k+bit)
   }
   for(let i=0;i<hit.length;){
     if(hit[i]!==1){i++;continue}
@@ -150,6 +182,6 @@ export async function guide({server,estate,visits,h,hit,step,ox,oz,cols,rows,ind
     last=i
   }
   const layout={step,ox,oz,cols,rows,runs,lips}
-  writeFileSync('data/paths.json',JSON.stringify(layout)+'\n')
+  writeFileSync(dataDir+'paths.json',JSON.stringify(layout)+'\n')
   console.log('산책로',runs.length/2,'구간 ·',lips.length,'턱')
 }

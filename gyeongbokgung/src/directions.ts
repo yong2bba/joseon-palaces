@@ -1,4 +1,5 @@
-import raster from '../data/paths.json?raw'
+import {edition} from './edition'
+const raster=(await edition.routes()).default
 import type {Estate} from './navigation'
 import {clear} from './routes'
 import {len,type V2} from './plan'
@@ -100,8 +101,41 @@ export class Directions {
     }
     return true
   }
-  route(start:V2):V2[]{
+  // The ground-level arcade underneath a raised portico shares its x,z
+  // coordinates with the upper gallery in the map raster. Search only
+  // as far as the next open bay, then rejoin the outdoor direction field.
+  private fromArcade(start:V2,level:number):V2[]{
+    const q=[start],prev=[-1],indices=[0],seen=new Set([0])
+    const stride=.246
+    const allowed=(a:V2,b:V2)=>clear(this.estate,a,b,.258,level)
+    for(let i=0;i<q.length&&i<4096;i++){
+       const a=q[i]
+       if(!this.estate.lowerWalk(...a,level)){
+          const path=this.route(a)
+          if(path.length){
+             const tail:V2[]=[]
+             while(i>0){
+                let k=prev[i]
+                while(prev[k]>=0&&allowed(q[prev[k]],q[i]))k=prev[k]
+                tail.push(q[k])
+                i=k
+             }
+             return tail.reverse().concat(path)
+          }
+       }
+       for(const d of [-1,1,-1024,1024]){
+          const j=indices[i]+d
+          if(seen.has(j))continue
+          const p:V2=[a[0]+(Math.abs(d)===1?d:0)*stride,a[1]+(Math.abs(d)===1?0:d/1024)*stride]
+          if(!allowed(a,p))continue
+          seen.add(j);q.push(p);prev.push(i);indices.push(j)
+       }
+    }
+    return []
+  }
+  route(start:V2,level=Infinity):V2[]{
     if(this.goal===-1)return []
+    if(level!==Infinity&&this.estate.lowerWalk(...start,level))return this.fromArcade(start,level)
     if(len(start,this.end)<56&&clear(this.estate,start,this.end,.258))return [start,this.end]
     let i=this.join(start,true)
     if(i===-1)return []

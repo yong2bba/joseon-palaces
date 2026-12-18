@@ -57,8 +57,10 @@ import './wood-bird'
 import './library-wood'
 
 const send=self as unknown as {postMessage:(message:unknown,transfer:Transferable[])=>void}
-const models=new Map(templates.map(item=>[item.name,item]))
+// Evaluate the registry only after the selected worker's imports are ready.
+const models=new Map<string,typeof templates[number]>()
 self.onmessage=({data:name}:MessageEvent<string>)=>{
+   if(!models.size)for(const t of templates)models.set(t.name,t)
    const item=models.get(name)
    if(!item)throw Error(name)
    const g=new Surface(false)

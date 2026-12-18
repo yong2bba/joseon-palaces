@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import type {Pixels} from './pixels'
 import {clamp,mix,random,smoothstep} from '../plan'
-import points from '../../data/peaks.json?raw'
+import {edition,buk} from '../edition'
+import {extent} from '../plan'
 
 const {abs,sqrt,floor,max,min,exp}=Math
 function hash(u:number,v:number){
@@ -17,10 +18,10 @@ function noise(x:number,z:number){
 // Seven real summit positions projected onto the palace grid. The land within
 // the walls is levelled and taken here to be approximately 36 m above the sea.
 type Knot=[number,number,number]
-const peaks=JSON.parse(points).peaks
+const peaks=JSON.parse(edition.peaks).peaks
 function peak(name:string):Knot{
    const {x,z,elevation}=peaks[name]
-   return [x,z,elevation-36]
+   return [x,z,elevation-(edition.datum??36)]
 }
 const bugak=peak('북악산'),inwang=peak('인왕산'),cheong=peak('청운대'),mal=peak('말바위')
 const gujin=peak('구진봉'),gold=peak('금화산'),nak=peak('낙산')
@@ -28,7 +29,19 @@ const fixed=[bugak,inwang,cheong,mal,gujin,gold,nak]
 // Only the backdrop is shaped here. Interpolate along broad descending
 // ridges. Smaller spurs, valleys, outcrops and wooded slopes are inferred.
 const ranges:{x:number;z:number;h:number;u:number;v:number;dh:number;k:number;r:number}[]=[]
+// Project the hand-shaped intermediate ridges, too. The two anchors
+// are the same Bukaksan and Inwangsan nodes in the original survey.
+// Measured summit coordinates always take precedence over fitted knots.
+const du=inwang[0]-bugak[0],dv=inwang[1]-bugak[1]
+const norm=Math.hypot(1353,964)*Math.hypot(du,dv)
+const cosine=(-1353*du+964*dv)/norm,sine=(-1353*dv-964*du)/norm
+function projectKnot(q:Knot):Knot{
+   if(fixed.includes(q))return q
+   const x=q[0]+370,z=q[1]+1881
+   return [bugak[0]+cosine*x-sine*z,bugak[1]+sine*x+cosine*z,q[2]+36-(edition.datum??36)]
+}
 function ridge(halfWidth:number,...line:Knot[]){
+   if(!buk)line=line.map(projectKnot)
    for(let i=1;i<line.length;i++){
       const [x,z,h]=line[i-1],[a,b,c]=line[i]
       const u=a-x,v=b-z
@@ -50,9 +63,12 @@ ridge(359,[-2160,-2818,336],[-1494,-2824,226],[-906,-2887,235],[-650,-3496,323])
 ridge(376,[912,-3123,177],[1941,-2999,266],[2484,-2559,123],[2881,-2137,142])
 ridge(372,[2643,-1749,74],[2539,-1024,59],nak,[3064,70,70])
 ridge(424,[361,2996,137],[1037,2744,206],[1425,2796,163],[2109,3102,98])
+// Some mountain patches extend underneath the mapped estate. The
+// inner, flat portion must clear the lowest point of every waterway.
+export const underlay=buk?-1.7:-4.5
 function altitude(x:number,z:number){
-   const d=max(-z-884,-x-344,x-303,z-218)
-   if(d<=0)return -1.7
+   const d=buk?max(-z-884,-x-344,x-303,z-218):max(extent.t-z,extent.l-x,x-extent.r,z-extent.b)-40
+   if(d<=0)return underlay
    let nearest=1e10,top=0
    for(const k of fixed){
       const dist=(x-k[0])**2+(z-k[1])**2
@@ -70,7 +86,7 @@ function altitude(x:number,z:number){
    const g=1-abs(noise(x/132,z/107))
    const rough=detail*((g-.56)*37+noise(x/81,z/67)*13+noise(x/37,z/48)*6.1)+noise(x/16,z/15)*3.4
    const h=high+rough*(.42+.58*smoothstep(17,108,high))
-   return -1.7+smoothstep(0,323,d)*max(0,mix(top+1.7,h,smoothstep(0,86,sqrt(nearest))))
+   return underlay+smoothstep(0,323,d)*max(0,mix(top-underlay,buk?h:h-1.7-underlay,smoothstep(0,86,sqrt(nearest))))
 }
 // A repeating canopy height map. Different crown diameters and overlap give
 // the distant woods a sunlit and shaded edge instead of flat colour noise.

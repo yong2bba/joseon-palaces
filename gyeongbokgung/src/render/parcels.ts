@@ -1,3 +1,4 @@
+import {edition} from '../edition'
 import type {Groves} from './groves'
 import * as THREE from 'three'
 import {buildings,type Building} from '../plan'
@@ -88,16 +89,16 @@ export class Palace {
   private z=Infinity
   private overview=false
   constructor(private light:Daylight){
-    this.group.name='북궐'
+    this.group.name=edition.name
   }
   private *generate(cell:Parcel,level:Level,reserved=true){
     if(cell.versions.has(level))return
     const g=new Brush(level!==0)
     const ids:string[]=[]
     for(const b of cell.items){
-       const before=g.count
+       const before=g.parts
        yield* buildParts(g,b,level)
-       if(g.count===before)throw Error('누락된 부재 '+b.id)
+       if(g.parts===before)throw Error('누락된 부재 '+b.id)
        ids.push(b.id)
        yield
     }

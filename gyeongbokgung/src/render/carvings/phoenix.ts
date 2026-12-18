@@ -7,7 +7,7 @@ export type Panel='gate'|'upper'|'lower'
 const {cos,sin,PI}=Math
 
 // Four lobes, a tiny cusp on each axis, and a plum spray in each corner.
-function frame(p:Cut,variant:Panel){
+export function frame(p:Cut,variant:Panel|'injeong'){
    const {g}=p
    g.fillStyle=p.ink(220)
    g.fillRect(0,0,512,512)
@@ -17,6 +17,15 @@ function frame(p:Cut,variant:Panel){
       g.save()
       g.translate(a<0?512:0,b<0?512:0);g.scale(a,b)
       p.plate('M10 10H211Q127 17 99 84Q25 108 10 214Z',115)
+      if(variant==='injeong'){
+         p.plate('M80 9Q54 28 75 56Q77 19 111 11Q88 6 85 9M12 122C17 84 60 106 68 71Q57 80 53 67Q34 84 12 72Q28 93 12 122',196,2)
+         p.scroll(49,41,35,-.72,9,10,205)
+         p.scroll(88,20,12,0,6.7,6,193)
+         p.scroll(23,104,12,.66,-6,6,183)
+         p.line('M28 103 C18 143 51 127 16 178 Q18 129 8 120',180,6)
+         g.restore()
+         continue
+      }
       const whole=variant==='gate'
       p.line('M92 18 Q65 25 39 14 C80 51 80 72 39 84 Q14 91 19 121',197,7)
       p.plate('M69 48Q98 49 104 25Q85 24 69 48Z M53 81Q73 93 83 74Q60 70 53 81Z M25 93Q6 78 19 62Q30 78 25 93Z',186,1.7)
@@ -34,7 +43,7 @@ function frame(p:Cut,variant:Panel){
    return new Path2D(contour)
 }
 
-function cloud(p:Cut,x:number,y:number,w:number,flip=1){
+export function cloud(p:Cut,x:number,y:number,w:number,flip=1){
   const {g}=p
   g.save();g.translate(x,y);g.scale(w*flip,w)
   p.plate('M-8 9Q-23 15 -31 7Q-42 -7 -24 -14Q-21 -28 -5 -29Q11 -31 15 -15Q36 -16 34 0Q33 14 17 11C-4 6 -3 27 16 30 Q-29 35 -8 9Z',157,3,81)

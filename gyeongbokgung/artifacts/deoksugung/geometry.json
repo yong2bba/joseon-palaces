@@ -1,0 +1,333 @@
+{
+  "railings": [],
+  "stonework": [],
+  "buildings": 1296,
+  "checked": 3888,
+  "totals": [
+    {
+      "level": 0,
+      "buildings": 1296,
+      "faces": 247916,
+      "instances": 4541,
+      "vertices": 233785,
+      "roofs": 1266,
+      "panels": 0
+    },
+    {
+      "level": 1,
+      "buildings": 1296,
+      "faces": 2184538,
+      "instances": 73019,
+      "vertices": 657652,
+      "roofs": 1266,
+      "panels": 87
+    },
+    {
+      "level": 2,
+      "buildings": 1296,
+      "faces": 29216679,
+      "instances": 368255,
+      "vertices": 5239392,
+      "roofs": 1266,
+      "panels": 87
+    }
+  ],
+  "joinedRows": 437,
+  "throughGates": 155,
+  "sharedRoofs": 1,
+  "coveredCorners": 12,
+  "seams": 308,
+  "turns": 2,
+  "checks": 2772,
+  "stepFaces": 28,
+  "courses": [
+    {
+      "name": "금천",
+      "samples": 394,
+      "low": 0.973,
+      "high": 1.191
+    }
+  ],
+  "water": {
+    "samples": 627,
+    "clearance": 3.309,
+    "lowest": -1.191
+  },
+  "trusses": [
+    {
+      "id": "석어당",
+      "level": 0,
+      "checked": 248,
+      "clearanceMM": 31.0001
+    },
+    {
+      "id": "중화문",
+      "level": 1,
+      "checked": 528,
+      "clearanceMM": 353.3332
+    },
+    {
+      "id": "석어당",
+      "level": 1,
+      "checked": 668,
+      "clearanceMM": 16.3882
+    },
+    {
+      "id": "대한문",
+      "level": 1,
+      "checked": 424,
+      "clearanceMM": 1208.5853
+    },
+    {
+      "id": "조원문",
+      "level": 1,
+      "checked": 656,
+      "clearanceMM": 559.2703
+    },
+    {
+      "id": "중화문",
+      "level": 2,
+      "checked": 1608,
+      "clearanceMM": 339.8815
+    },
+    {
+      "id": "석어당",
+      "level": 2,
+      "checked": 988,
+      "clearanceMM": 13.459
+    },
+    {
+      "id": "대한문",
+      "level": 2,
+      "checked": 1268,
+      "clearanceMM": 880.0193
+    },
+    {
+      "id": "조원문",
+      "level": 2,
+      "checked": 1832,
+      "clearanceMM": 552.0004
+    }
+  ],
+  "valleys": 0,
+  "maxSeamErrorMM": 1.389,
+  "failures": [],
+  "notes": [],
+  "brackets": [
+    {
+      "id": "중화전",
+      "ganpo": [
+        [
+          [
+            2,
+            2,
+            3,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        64
+      ]
+    },
+    {
+      "id": "중화문",
+      "ganpo": [
+        [
+          [
+            3,
+            4,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        46
+      ],
+      "inside": 20
+    },
+    {
+      "id": "대한문",
+      "ganpo": [
+        [
+          [
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "instances": [
+        50
+      ],
+      "inside": 20
+    },
+    {
+      "id": "조원문",
+      "ganpo": [
+        [
+          [
+            3,
+            4,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        46
+      ],
+      "inside": 20
+    }
+  ],
+  "tablets": [
+    {
+      "id": "중화전",
+      "boards": 1,
+      "field": [
+        3.372,
+        1.225
+      ],
+      "frame": [
+        3.878,
+        1.654
+      ],
+      "outline": [
+        5.058,
+        2.082
+      ]
+    },
+    {
+      "id": "중화문",
+      "boards": 1,
+      "field": [
+        2.9,
+        1.16
+      ],
+      "frame": [
+        3.457,
+        1.628
+      ],
+      "outline": [
+        4.686,
+        2.17
+      ]
+    },
+    {
+      "id": "석어당",
+      "boards": 2,
+      "field": [
+        0.929,
+        0.329
+      ],
+      "frame": [
+        0.997,
+        0.397
+      ],
+      "outline": [
+        0.997,
+        0.397
+      ]
+    },
+    {
+      "id": "대한문",
+      "boards": 1,
+      "field": [
+        3.498,
+        1.231
+      ],
+      "frame": [
+        3.78,
+        1.513
+      ],
+      "outline": [
+        5.132,
+        2.163
+      ]
+    },
+    {
+      "id": "정관헌",
+      "boards": 1,
+      "field": [
+        0.858,
+        0.329
+      ],
+      "frame": [
+        0.894,
+        0.365
+      ],
+      "outline": [
+        0.894,
+        0.365
+      ]
+    },
+    {
+      "id": "돈덕전",
+      "boards": 1,
+      "field": [
+        0.892,
+        0.29
+      ],
+      "frame": [
+        0.962,
+        0.36
+      ],
+      "outline": [
+        0.962,
+        0.36
+      ]
+    },
+    {
+      "id": "구성헌",
+      "boards": 1,
+      "field": [
+        1.156,
+        0.346
+      ],
+      "frame": [
+        1.23,
+        0.42
+      ],
+      "outline": [
+        1.23,
+        0.42
+      ]
+    },
+    {
+      "id": "중명전",
+      "boards": 1,
+      "field": [
+        1.447,
+        0.47
+      ],
+      "frame": [
+        1.563,
+        0.586
+      ],
+      "outline": [
+        1.563,
+        0.586
+      ]
+    }
+  ],
+  "footings": [],
+  "residence": []
+}

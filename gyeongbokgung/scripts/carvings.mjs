@@ -6,17 +6,15 @@ import {createServer} from 'vite'
 import {MeshBasicMaterial,Vector3,Matrix4} from 'three'
 import {tileNormals} from './tile-normals.mjs'
 import {launch,server} from './browser.mjs'
+import {select,artifacts,buk} from './palace.mjs'
 
-const v=await createServer({appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,preTransformRequests:false}})
+const v=await createServer({appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,ws:false,preTransformRequests:false}})
 const read=file=>v.ssrLoadModule('/src/'+file+'.ts')
 const near=(u,t,eps=.0001)=>assert.ok(Math.abs(u-t)<eps,u+' ≠ '+t)
 const round=x=>+x.toFixed(4)
-try{
+async function run(){
+ await select(v)
  const {Brush,carvingDistance,repeatGroup}=await read('render/brush')
- const {stair,stoneGate}=await read('render/masonry')
- const {terraceFigures,terraceRail}=await read('render/terrace')
- const {platforms,stepsById,rails}=await read('sections')
- const {known}=await read('plan')
  const material=new MeshBasicMaterial()
  const meshes=new Map(),pairs=new Set()
  function render(name,make){
@@ -60,6 +58,27 @@ try{
    }
    return all
  }
+ function save(report){
+    for(const [id,g] of meshes){
+       const p=g.getAttribute('position')
+       for(const k of p.array)assert.ok(Number.isFinite(k),id)
+       for(const k of g.index.array)assert.ok(k<p.count,id)
+    }
+    report.sharedLevels=[...pairs].sort()
+    mkdirSync(artifacts,{recursive:true})
+    writeFileSync(artifacts+'carving-check.json',JSON.stringify(report,null,2)+'\n')
+ }
+ if(!buk){
+    const {ornaments}=await import('./estates/ornaments.mjs')
+    const report=await ornaments({read,render,meshes,pairs})
+    save(report)
+    console.log(report.palace,'A',report.heroes,'조각 배치',report.instances,'거리별 공유 원형',pairs.size,'쌍')
+    return
+ }
+ const {stair,stoneGate}=await read('render/masonry')
+ const {terraceFigures,terraceRail}=await read('render/terrace')
+ const {platforms,stepsById,rails}=await read('sections')
+ const {known}=await read('plan')
  const report={posts:[],stairs:[],gates:{}}
  for(const name of ['광화문','건춘문','신무문','영추문']){
     const gate=known(name)
@@ -936,7 +955,7 @@ try{
     const dev=await server()
     try{
        await page.goto(dev.url+'fonts/OFL.html')
-       await page.addStyleTag({url:dev.url+'src/style.css'})
+       await page.addStyleTag({url:dev.url+'src/inscriptions.css'})
        const stats=await page.evaluate(async({dragon,band})=>{
           // Two other reliefs include inscriptions. Match the renderer's
           // font barrier before hashing the complete array of 28 pages.
@@ -1146,13 +1165,7 @@ try{
  report.sashes=checks
  report.eaves=courses
  report.roofFigures=roofFigures
- for(const [id,g] of meshes){
-    const p=g.getAttribute('position')
-    for(const k of p.array)assert.ok(Number.isFinite(k),id)
-    for(const k of g.index.array)assert.ok(k<p.count,id)
- }
- report.sharedLevels=[...pairs].sort()
- mkdirSync('artifacts',{recursive:true})
- writeFileSync('artifacts/carving-check.json',JSON.stringify(report,null,2)+'\n')
+ save(report)
  console.log('봉황 답도',report.stairs.length,'개, 쌍룡 답도',report.library.twinDragons,'개, 월대 계단 옆 석수',report.posts.length*2,'기, 거리별 공유 원형',pairs.size,'쌍')
-}finally{await v.close()}
+}
+try{await run()}finally{await v.close()}

@@ -1,0 +1,96 @@
+[
+  {
+    "name": "금천교",
+    "frames": 274,
+    "samples": 404962,
+    "coatMm": -19.4,
+    "hands": 550904,
+    "handMm": 8.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "인정전 월대 오름",
+    "frames": 318,
+    "samples": 529057,
+    "coatMm": -21.2,
+    "hands": 639274,
+    "handMm": 7.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "인정전 월대 내림",
+    "frames": 318,
+    "samples": 479015,
+    "coatMm": -15.8,
+    "hands": 639199,
+    "handMm": 8.2,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "인정전 답도 오름",
+    "frames": 310,
+    "samples": 523160,
+    "coatMm": -19.4,
+    "hands": 623321,
+    "handMm": 8.5,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "인정전 답도 내림",
+    "frames": 310,
+    "samples": 455525,
+    "coatMm": -15.7,
+    "hands": 623248,
+    "handMm": 8.5,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "불로문 진입",
+    "frames": 85,
+    "samples": 171016,
+    "coatMm": -9.5,
+    "hands": 170564,
+    "handMm": 6.8,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 116.3
+  },
+  {
+    "name": "불로문 나옴",
+    "frames": 85,
+    "samples": 171060,
+    "coatMm": -8.8,
+    "hands": 170566,
+    "handMm": 6.7,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 114.5
+  },
+  {
+    "name": "주합루와 어수문-어수문협문-001 진입",
+    "frames": 119,
+    "samples": 295001,
+    "coatMm": -17.6,
+    "hands": 238878,
+    "handMm": 9,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 611.4
+  },
+  {
+    "name": "주합루와 어수문-어수문협문-001 나옴",
+    "frames": 119,
+    "samples": 279752,
+    "coatMm": -18.2,
+    "hands": 238913,
+    "handMm": 10,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 610.1
+  }
+]

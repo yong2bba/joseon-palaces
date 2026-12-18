@@ -37,7 +37,7 @@ export function windHole(g:Surface,w:number,h:number,d:number,a:number,b:number,
       g.box(x,0,0,l-a,h,d,col,Tex.Wood,.177,.25,.843,1,3)
    }
 }
-const board=carving('경회루 궁판 풍혈',(g,fine)=>{
+export const board=carving('경회루 궁판 풍혈',(g,fine)=>{
    windHole(g,.59,.277,.023,.167,.047,fine,0x537565)
 },13)
 

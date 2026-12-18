@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import {extent} from './plan'
+import {entrance,buk} from './edition'
 import {get} from './input'
 import {Interface} from './ui'
 import {Estate} from './navigation'
@@ -67,8 +69,9 @@ async function buildScene(){
   })
   // The workers only build geometry. Make progress on the stone while
   // the font loads, but keep every painted glyph behind the font barrier.
-  const faces=await document.fonts.load('30px Bukgwol','光化門경복궁')
-  if(!faces.length)throw new Error('현판 글꼴을 찾을 수 없습니다.')
+  const supplement=document.documentElement.dataset.rare??''
+  const faces=await document.fonts.load('30px Bukgwol',entrance.gate+supplement)
+  if(faces.length<(supplement?2:1))throw new Error('현판 글꼴을 찾을 수 없습니다.')
   loading('궁궐의 길을 읽고 있습니다',2)
   await yieldTask()
   const renderer=makeRenderer()
@@ -103,7 +106,7 @@ async function buildScene(){
     await yieldTask()
     work.spend(6)
   }
-  loading('광화문 앞에 도착했습니다',99)
+  loading(entrance.gate+' 앞에 도착했습니다',99)
   await nextFrame()
   tasks.port1.close()
   tasks.port2.close()
@@ -265,7 +268,7 @@ export class PalaceWalk{
     const start=performance.now()
     const {scene,renderer,light,walk:w}=this
     const fixed=camera!==this.camera&&!this.actor.group.visible
-    const x=overview?0:fixed?camera.position.x:w.x,z=overview?-416:fixed?camera.position.z:w.z
+    const x=overview?(buk?0:extent.x):fixed?camera.position.x:w.x,z=overview?(buk?-416:extent.z):fixed?camera.position.z:w.z
     renderer.info.reset()
     this.exterior.visible=this.sky.group.visible=!overview
     ;(scene.background as THREE.Color).set(overview?0xfaf9f3:0xd4dbcb)

@@ -84,15 +84,15 @@ const pan=carving('암막새 드림새',(g,fine)=>{
 
 // One set of shared meshes. Face variants only move the origin in the
 // relief atlas. Do not mirror the bird's head at the opposite eave.
-export function eaveTiles(g:Brush,base:V3,x:V3,pitch:number,z:V3,kind:number,last=false){
+export function eaveTiles(g:Brush,base:V3,x:V3,pitch:number,z:V3,kind:number,last=false,glazed=false){
    const y:V3=[0,pitch,0]
-   const colour=kind===2?0xece0c4:0xffffff
+   const colour=glazed?0x85e8f0:kind===2?0xece0c4:0xffffff
    g.stamp(roll.near,base,x,y,z,colour,Tex.White,kind%2*.5,kind<2?.5:0)
    if(!last)g.stamp(pan.near,base,x,y,z,colour,Tex.White,0,kind===2?0:.5)
 }
 export function tilePattern(b:Building){
-   if(b.id==='향원정')return 2
-   if(b.area==='자경전'&&b.structure==='gate')return 3
+   if(b.id==='향원정'||b.id==='부용정'||b.form==='canopyGate')return 2
+   if(b.id==='숭정문'||b.area==='자경전'&&b.structure==='gate')return 3
    if(b.id==='광화문'||b.id==='만춘전'||b.id==='천추전')return 1
    return 0
 }

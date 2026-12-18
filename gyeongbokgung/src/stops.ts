@@ -1,3 +1,4 @@
+import {entrance} from './edition'
 import {known,type V2} from './plan'
 import {stores} from './jars'
 import {start,type Visit} from './walk'
@@ -8,7 +9,7 @@ function stop(id:string,x:number,z:number,tilt=0,zoom=4.86,title?:string,hanja?:
  return {id,title:title||b.name,hanja:hanja||b.hanja,yaw:Math.atan2(u-x,z-v),tilt,zoom,x,z,pin:b.center}
 }
 const westStore=stores.find(s=>s.name==='서장고 북단')!
-export const visits:Stop[]=[
+export const visits:Stop[]=entrance.visits??[
   {...stop('광화문',start.x,start.z),...start},
   stop('흥례문',2,-81,-.038),
   stop('영제교',10.56,-145.418,.209,3.744),

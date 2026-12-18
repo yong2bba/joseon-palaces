@@ -1,3 +1,4 @@
+import {buk} from '../edition'
 import {windowPull} from './carvings/fittings'
 import {doorRing} from './carvings/hardware'
 import {hash,random,type Building} from '../plan'
@@ -136,7 +137,7 @@ export function officeFace(g:Brush,b:Building,xs:number[],side:number,y:number,t
   const head=side===0,back=side===2,end=side%2===1,n=xs.length-1,h=top-y
   const step=y+.257,high=top-h*.182
   const exposed=plain?pine:p.red,wood=plain?walnut:p.red2
-  const inner=b.id==='내사복'||b.id==='당후'||b.id==='선전관청'
+  const inner=buk&&(b.id==='내사복'||b.id==='당후'||b.id==='선전관청')
   const dx=head?-Math.min(b.depth-.394,3.616):-.081
   if(head)for(const i of [first,first+count]){
      g.box(xs[i],(y+top)*.5,dx/2,.119,h,-dx+.064,0xc3af92,Tex.Plaster,1,1,.748,.523)

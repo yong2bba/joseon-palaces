@@ -30,8 +30,17 @@ function save(path,source){
   renameSync(temp,path)
 }
 
+import {itineraries} from './estates/walks.mjs'
+import {entrances} from './estates/visits.mjs'
+import {pages,fontFile,rare,fontsFor} from './pages.mjs'
+const estates=['donggwol','deoksugung','gyeonghuigung']
+for(const key of estates){
+  const module=await import('./estates/'+key+'/index.mjs')
+  itineraries(entrances(module[key]())).save()
+}
+
 if(process.argv.includes('--prepare')||process.argv.includes('--check-font')){
-  await prepareFont(process.argv.includes('--check-font'))
+  for(const key of ['gyeongbokgung',...estates])await prepareFont(process.argv.includes('--check-font'),key)
 }else{
   console.log([...new Set(buildings.map(b=>b.structure))].map(s=>[s,buildings.filter(b=>b.structure===s).length]))
   console.log('전체',buildings.length,'칸',buildings.reduce((s,b)=>s+(['wall','bridge','chimney'].includes(b.structure)?0:b.kan??b.bays[0]*b.bays[1]),0),'부지',grounds.length)
@@ -39,16 +48,30 @@ if(process.argv.includes('--prepare')||process.argv.includes('--check-font')){
 
 // Use the same lists as the renderer. In particular, a search result can
 // become a map caption even if the building has no physical name board.
-async function lettering(){
+async function lettering(scene){
+  const [palace]=Object.keys(pages).filter(key=>pages[key].scene===scene)
   const {createServer}=await import('vite')
-  const v=await createServer({configFile:false,appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,preTransformRequests:false}})
+  const v=await createServer({configFile:false,appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,ws:false,preTransformRequests:false}})
   try{
+    ;(await v.ssrLoadModule('/src/selection.ts')).selectPalace(palace)
     const {inscriptions}=await v.ssrLoadModule('/src/render/paint.ts')
-    const {destinations}=await v.ssrLoadModule('/src/destinations.ts')
-    const labels=destinations.map(d=>d.title+d.hanja).join('')
+    // Entry poses and search aliases have independent regeneration
+    // schedules. The inscription set must work on a clean checkout.
+    let labels=''
+    if(scene==='gyeongbokgung'){
+      const {destinations}=await v.ssrLoadModule('/src/destinations.ts')
+      labels=destinations.map(d=>d.title+d.hanja).join('')
+    }else{
+      const {buildings}=await v.ssrLoadModule('/src/plan.ts')
+      const {visits}=await v.ssrLoadModule('/src/stops.ts')
+      const {stores}=await v.ssrLoadModule('/src/jars.ts')
+      labels=buildings.filter(b=>b.name!=='미상').map(b=>b.name+b.hanja).join('')+
+        visits.map(s=>s.title+s.hanja).join('')+stores.map(s=>s.place.name+s.place.hanja).join('')
+    }
+    const letters=Object.values(pages).filter(p=>p.scene===scene).map(p=>p.letters).join('')
     const unique=s=>[...new Set(s)].sort().join('')
     const atlas=unique(inscriptions())
-    return {atlas,glyphs:unique(atlas+labels+'北闕景福宮')}
+    return {atlas,glyphs:unique(atlas+labels+letters)}
   }finally{await v.close()}
 }
 
@@ -101,21 +124,44 @@ function licensePage(original,version){
 `
 }
 
-async function prepareFont(checkOnly){
-  const {create}=await import('fontkit')
-  const {atlas,glyphs}=await lettering()
+async function prepareFont(checkOnly,scene){
+  const {atlas,glyphs:all}=await lettering(scene)
+  const extra=rare[scene]??''
+  const glyphs=[...all].filter(ch=>!extra.includes(ch)).join('')
   const version='v0.902',name='LXGWWenKaiKR-Medium.ttf'
   const url='https://github.com/lxgw/LxgwWenkaiKR/releases/download/'+version+'/'+name
   const source='3966813554d5a24574f7d90da480835a5a3018b72d41f24c39566d0154edec34'
   const license='e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b'
-  const font='data/inscriptions.woff2',ofl='public/fonts/OFL.txt'
+  const font=fontFile(scene),ofl='public/fonts/OFL.txt'
+  const main=await subsetFace(checkOnly,{name,source,url,license,version,ofl,font,glyphs,atlas,project:'LxgwWenkaiKR'})
+  const record={...main,atlasCount:[...atlas].length,count:[...all].length,atlas,glyphs:all,missing:[]}
+  if(extra){
+    assert([...extra].every(c=>all.includes(c)))
+    record.rare=await subsetFace(checkOnly,{
+      name:'LXGWWenKai-Medium.ttf',version:'v1.530',project:'LxgwWenKai',
+      url:'https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Medium.ttf',
+      source:'f4b8a34d1f838fe411540cb7c97b1c384ac9738a876c4104500bc42508b2312a',
+      license:'1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0',
+      ofl:'public/fonts/WenKai-OFL.txt',font:fontsFor(scene)[scene+'-rare'],glyphs:extra
+    })
+    record.rare.glyphs=extra
+  }
+  for(const key in pages)if(pages[key].scene===scene){
+    const out=key==='gyeongbokgung'?'artifacts/':'artifacts/'+key+'/'
+    mkdirSync(out,{recursive:true})
+    save(out+'font.json',JSON.stringify(record,null,2)+'\n')
+  }
+  console.log(scene,record.name,record.count+'자 (건축 무늬 '+record.atlasCount+'자)',record.bytes+(record.rare?.bytes??0)+' bytes · 누락 없음')
+}
+async function subsetFace(checkOnly,{name,source,url,license,version,ofl,font,glyphs,project}){
+  const {create}=await import('fontkit')
   // Tracked with the woff2 so a fresh clone (CI) does not download the 14 MB source font.
-  const stamp='data/inscriptions.subset.json'
+  const stamp=font.replace('.woff2','.subset.json')
   const input=sha(glyphs+source+readFileSync('package-lock.json'))
   if(!checkOnly){
     mkdirSync('.work/fonts',{recursive:true})
     mkdirSync('public/fonts',{recursive:true})
-    await fetchPinned(ofl,'https://raw.githubusercontent.com/lxgw/LxgwWenkaiKR/'+version+'/OFL.txt',license)
+    await fetchPinned(ofl,'https://raw.githubusercontent.com/lxgw/'+project+'/'+version+'/OFL.txt',license)
     const cache=existsSync(stamp)&&JSON.parse(readFileSync(stamp))
     if(!existsSync(font)||cache.input!==input||cache.output!==sha(readFileSync(font))){
       const {default:subset}=await import('subset-font')
@@ -130,18 +176,16 @@ async function prepareFont(checkOnly){
   const bytes=readFileSync(font)
   const face=create(bytes)
   assert.equal(sha(readFileSync(ofl)),license,'OFL 저작권·이용 조건')
-  const page=licensePage(readFileSync(ofl,'utf8'),version)
-  if(!checkOnly)save('public/fonts/OFL.html',page)
-  assert.equal(readFileSync('public/fonts/OFL.html','utf8'),page,'허가문 페이지를 다시 생성하세요.')
+  if(project==='LxgwWenkaiKR'){
+    const page=licensePage(readFileSync(ofl,'utf8'),version)
+    if(!checkOnly)save('public/fonts/OFL.html',page)
+    assert.equal(readFileSync('public/fonts/OFL.html','utf8'),page,'허가문 페이지를 다시 생성하세요.')
+  }
   const missing=[...glyphs].filter(ch=>{
     const glyph=face.glyphForCodePoint(ch.codePointAt(0))
     return !glyph.id||ch.trim()&&!glyph.path.commands.length
   })
   assert.deepEqual(missing,[],'글리프 누락 '+missing.join(''))
   assert.equal(face.characterSet.length,[...glyphs].length,'글꼴을 현재 명단으로 다시 만드세요.')
-  const record={name:face.fullName,version,url,sourceSha256:source,license:'SIL OFL 1.1',bytes:bytes.length,
-    sha256:sha(bytes),atlasCount:[...atlas].length,count:[...glyphs].length,atlas,glyphs,missing}
-  mkdirSync('artifacts',{recursive:true})
-  save('artifacts/font.json',JSON.stringify(record,null,2)+'\n')
-  console.log(record.name,record.count+'자 (건축 무늬 '+record.atlasCount+'자)',bytes.length+' bytes · 누락 없음')
+  return {name:face.fullName,version,url,sourceSha256:source,license:'SIL OFL 1.1',bytes:bytes.length,sha256:sha(bytes)}
 }

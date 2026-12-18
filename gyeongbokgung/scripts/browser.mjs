@@ -49,7 +49,8 @@ export async function launch(engine='chromium',headless=true,precise=false){
  return chromium.launch({headless,args,channel:engine==='chrome'?'chrome':undefined,timeout:18000})
 }
 export function summary(err){
- const raw=String(err?.message||err)
+ // The skip reason goes into the public test record.
+ const raw=String(err?.message||err).replaceAll(os.homedir()+'/', '~/')
  if(raw.includes('sandbox denied the right to lookup com.apple.coreservices.launchservicesd'))
    return 'macOS 샌드박스에서 LaunchServices 등록 차단 · 페이지 생성 전 종료'
  const sig=raw.match(/Abort trap: \d+|bootstrap_check_in[^\n]*|signal=SIG\w+|No usable sandbox|Executable doesn't exist[^\n]*/)?.[0]

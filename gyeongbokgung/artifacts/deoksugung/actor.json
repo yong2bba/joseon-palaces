@@ -1,0 +1,74 @@
+[
+  {
+    "name": "금천교",
+    "frames": 175,
+    "samples": 226923,
+    "coatMm": -21.2,
+    "hands": 351596,
+    "handMm": 10.3,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "중화전 월대 오름",
+    "frames": 318,
+    "samples": 521039,
+    "coatMm": -20.6,
+    "hands": 639244,
+    "handMm": 8.4,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "중화전 월대 내림",
+    "frames": 318,
+    "samples": 463598,
+    "coatMm": -16.8,
+    "hands": 639321,
+    "handMm": 8.3,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "중화전 답도 오름",
+    "frames": 307,
+    "samples": 511079,
+    "coatMm": -20.1,
+    "hands": 617175,
+    "handMm": 8.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "중화전 답도 내림",
+    "frames": 307,
+    "samples": 455104,
+    "coatMm": -13.7,
+    "hands": 617232,
+    "handMm": 7.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "강입문 진입",
+    "frames": 82,
+    "samples": 100227,
+    "coatMm": -22.4,
+    "hands": 164511,
+    "handMm": 9.6,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 107
+  },
+  {
+    "name": "강입문 나옴",
+    "frames": 82,
+    "samples": 100515,
+    "coatMm": -19.6,
+    "hands": 164553,
+    "handMm": 10.4,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 106.2
+  }
+]

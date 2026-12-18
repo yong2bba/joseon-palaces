@@ -20,6 +20,12 @@ export function boss(g:Surface,x:number,y:number,z:number,r:number,h:number,n:nu
    const end=g.vertex([x,y,z+h],[0,0,1],bright,Tex.Iron,0,0)
    for(let i=0;i<n;i++)g.face(end-n+i,i===n-1?end-n:end-n+i+1,end)
 }
+// A horizontal row repeated on each of the rails of a gate leaf.
+export function studRow(where:string,n:number,r=.059,h=.053){
+ return carving(where+' 문정 '+n,(g,fine)=>{
+    for(let i=0;i<n;i++)boss(g,((i+.5)/n-.5)*2,0,-.003,r,h,fine?10:5)
+ },7)
+}
 const studs=carving('궁문 문정 열',(g,fine)=>{
    for(let i=0;i<12;i++)boss(g,(i-5.5)*.182,0,-.002,.056,.05,fine?9:5)
 },6)
@@ -90,10 +96,10 @@ export function gatePull(g:Brush,x:number,y:number,z:number,angle:number,k:numbe
    g.part(fine?plate.near:plate.far,x,y,z,k,m,k,0xffffff,Tex.White,1,1,angle)
    doorRing(g,x+.017*k*sin(angle),y-.164*m,z+.017*k*cos(angle),k,angle,fine)
 }
-export function leafIron(g:Brush,side:number,x:number,y:number,z:number,w:number,h:number,angle:number,fine:boolean){
+export function leafIron(g:Brush,side:number,x:number,y:number,z:number,w:number,h:number,angle:number,fine:boolean,rows=5){
    const c=cos(angle),s=sin(angle),u=-side*(w/2-.137),p=x+c*u,q=z-s*u
-   for(let i=0;i<5;i++){
-      g.part(fine?studs.near:studs.far,x+.007*s,y+h*(.102+.204*i),z+.007*c,w/2.184,1,1,0xffffff,Tex.White,1,1,angle)
+   for(let i=0;i<rows;i++){
+      g.part(fine?studs.near:studs.far,x+.007*s,y+h*(.102+.816*i/(rows-1)),z+.007*c,w/2.184,1,1,0xffffff,Tex.White,1,1,angle)
    }
    const a=y+h*.306,m=sqrt(h/3.85)
    gatePull(g,p,a,q,angle,1,m,fine)

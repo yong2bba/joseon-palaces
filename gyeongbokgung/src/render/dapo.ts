@@ -9,6 +9,7 @@ const white=0xffffff
 const {abs,min,max}=Math
 
 export function reaches(b:Building){
+   if(b.survey?.reach)return b.survey.reach
    return b.id==='근정전'?1.003:b.id==='집옥재'?.396:b.id==='사정전'?.695:.719
 }
 function head(g:Brush,l:number,r:number,y:number,z:number,h:number){
@@ -27,7 +28,7 @@ export function interlocked(g:Brush,b:Building,xs:number[],w:number,hi:number,ea
    const upper=hi===b.survey?.upperCrown
    const count=(upper?b.survey?.upperGanpo:b.survey?.ganpo)?.[lateral?1:0]
    const throne=b.id==='근정전',library=b.id==='집옥재',bay=xs.length-1
-   const group=orders[library?0:throne?2:1]
+   const group=orders[b.survey?.dapo?b.survey.dapo-1:library?0:throne?2:1]
    const module=lod===2?group.near:group.far
    const reach=reaches(b)
    const H=eave-hi,scale=clamp(c/.559,.732,1.184)
@@ -58,6 +59,13 @@ export function interlocked(g:Brush,b:Building,xs:number[],w:number,hi:number,ea
      const width=(throne?1.037:library?.656:.98)*(upper?.936:1)
      const tone=post?white:0xf1f3eb
      g.part(module,x,y,0,width,rise,reach,tone)
+     // Honghwamun, lower-storey inner arms above the open passages.
+     // The outer projection has two steps, the inner has three.
+     const inside=b.survey?.innerDapo
+     if(!post&&inside&&!upper&&!lateral){
+        const inward=orders[inside-1]
+        g.part(lod===2?inward.near:inward.far,x,y+.006,-.054,width*.96,rise,reach*inside/b.survey!.dapo!,white,Tex.White,1,1,Math.PI)
+     }
      if(!post)return
      // At the returned end there is a third, diagonal bearing line.
      if(corner&&!lateral&&!library){

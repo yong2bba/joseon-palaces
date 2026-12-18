@@ -1,0 +1,185 @@
+{
+  "fps": 24,
+  "frames": 1464,
+  "video": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "1464"
+      }
+    ],
+    "format": {
+      "duration": "61.000000"
+    }
+  },
+  "device": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "width": 1920,
+    "height": 1080,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+  },
+  "ui": false,
+  "shots": [
+    {
+      "name": "흥화문",
+      "start": 0,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        262.486,
+        0,
+        285.515
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "흥화문"
+      ]
+    },
+    {
+      "name": "흥화문 통로",
+      "start": 6,
+      "time": 10,
+      "metres": 15.57,
+      "end": [
+        243.955,
+        0.238,
+        274.384
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "흥화문",
+        "금천교"
+      ]
+    },
+    {
+      "name": "금천교",
+      "start": 16,
+      "time": 7,
+      "metres": 10.11,
+      "end": [
+        213.826,
+        0.222,
+        255.774
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "금천교"
+      ]
+    },
+    {
+      "name": "건명문",
+      "start": 23,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        179.758,
+        0.616,
+        255.585
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "건명문"
+      ]
+    },
+    {
+      "name": "숭정문",
+      "start": 29,
+      "time": 6,
+      "metres": 6.39,
+      "end": [
+        -0.683,
+        7.198,
+        75.533
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "숭정문"
+      ]
+    },
+    {
+      "name": "숭정전",
+      "start": 35,
+      "time": 8,
+      "metres": 9.83,
+      "end": [
+        1.639,
+        10.951,
+        24.743
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "숭정전"
+      ]
+    },
+    {
+      "name": "자정전",
+      "start": 43,
+      "time": 6,
+      "metres": 2.36,
+      "end": [
+        1.825,
+        15.631,
+        -30.638
+      ],
+      "minRange": 4.09,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "자정전"
+      ]
+    },
+    {
+      "name": "경현당",
+      "start": 49,
+      "time": 6,
+      "metres": 3.09,
+      "end": [
+        164.923,
+        1.335,
+        215.153
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "경현당"
+      ]
+    },
+    {
+      "name": "영취정",
+      "start": 55,
+      "time": 6,
+      "metres": 3.42,
+      "end": [
+        260.482,
+        18.486,
+        -122.716
+      ],
+      "minRange": 4.37,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "영취정"
+      ]
+    }
+  ],
+  "palace": "gyeonghuigung",
+  "source": "산봉우리 위치 및 높이 © OpenStreetMap 기여자 · ODbL 1.0 · https://www.openstreetmap.org/copyright"
+}

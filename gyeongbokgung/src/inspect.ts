@@ -162,8 +162,8 @@ export function install(world:PalaceWalk){
     get ids(){return palace.ids()},
     aim:(yaw:number,tilt?:number,zoom?:number)=>w.aim(yaw,tilt,zoom),
     path:(target:V2)=>path(estate,[w.x,w.z],target),
-    blocked:(x:number,z:number)=>estate.blockedBy(x,z),
-    ground:(x:number,z:number)=>estate.walkY(x,z),
+    blocked:(x:number,z:number,height?:number)=>estate.blockedBy(x,z,undefined,height),
+    ground:(x:number,z:number,height?:number)=>estate.walkY(x,z,undefined,height),
     hud:(on=true)=>get('hud').classList.toggle('off',!on),
     jpeg:()=>world.renderer.domElement.toDataURL('image/jpeg',.942),
     png:()=>world.renderer.domElement.toDataURL('image/png')

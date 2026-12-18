@@ -3,6 +3,11 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
+import {buk} from './palace.mjs'
+if(!buk){
+   const {album,folder}=await import('./estates/pictures.mjs')
+   await album(JSON.parse(fs.readFileSync(folder+'stills.json')))
+}else{
 
 const dir='artifacts/'
 const shots=JSON.parse(fs.readFileSync(dir+'stills.json','utf8'))
@@ -105,3 +110,4 @@ const summary=local
    .replaceAll('| 원본 링크 |','| 제목과 파일명 |')
 fs.writeFileSync(dir+'README.md',summary)
 console.log('산책 화면',shots.length,'장 · artifacts/README.md · artifacts/highlights.jpg')
+}

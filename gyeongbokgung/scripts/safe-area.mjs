@@ -2,6 +2,7 @@
 // viewport-fit cover, not WebKit, a physical notch, or the Safari toolbar.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {artifacts,entry} from './palace.mjs'
 import {app,launch,phone,server} from './browser.mjs'
 const samples=[
   [393,852,59,0,34,0],[852,393,0,59,21,59],
@@ -25,11 +26,16 @@ async function read(page,selectors){
    })
  },selectors)
 }
-const s=await server(process.argv.includes('--built'),true)
+// The optional layout pass keeps the live input handlers, real CDP
+// taps and device insets, but only repaints 3D when the screen changes.
+const paused=process.argv.includes('--layout')
+if(paused)result.method+=' · 검사 중 3D 연속 재생 정지'
+const s=await server(process.argv.includes('--built'),!paused)
 try{
  const browser=await launch()
  try{
-   const {page,check}=await app(browser,s.url,phone,'')
+   const {page,check}=await app(browser,s.url+entry,phone,paused?'?test':'')
+   page.setDefaultTimeout(95000)
    const cdp=await page.context().newCDPSession(page)
    for(const [width,height,top,right,bottom,left] of samples){
       const insets={top,right,bottom,left}
@@ -90,7 +96,7 @@ try{
       assert(accessible,'출처 링크 도달 불가 '+width+'×'+height)
       await page.locator('#credits li:last-child').scrollIntoViewIfNeeded()
       await inspect(['#credits li:last-child','#help .close','#return'])
-      if(width===320||height===320)await page.screenshot({path:'artifacts/credits-'+width+'x'+height+'.png'})
+      if(width===320||height===320)await page.screenshot({path:artifacts+'credits-'+width+'x'+height+'.png'})
       await sources.tap()
       await page.locator('#credits[open]').waitFor({state:'detached'})
       await page.locator('#return').tap()
@@ -104,4 +110,4 @@ try{
 }finally{await s.close()}
 if(errors.length)console.table(errors.map(([w,h,s,e,b])=>({w,h,s,e,x:b?.left,y:b?.top,p:b?.right,q:b?.bottom})))
 assert.equal(errors.length,0,'화면 가장자리와 터치 검사')
-fs.writeFileSync('artifacts/safe-area.json',JSON.stringify(result,null,2)+'\n')
+fs.writeFileSync(artifacts+'safe-area.json',JSON.stringify(result,null,2)+'\n')

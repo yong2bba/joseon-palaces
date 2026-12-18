@@ -22,16 +22,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Build gyeongbokgung
+      - name: Build five palaces (one shared project in gyeongbokgung/)
         working-directory: gyeongbokgung
         run: |
           npm ci --no-audit --no-fund
           npm run build
       - name: Assemble site
+        # dist/ already holds <palace>/ folders plus shared assets/ and fonts/;
+        # it goes to the site root, then the root palace chooser replaces dist/index.html.
         run: |
-          mkdir -p _site/gyeongbokgung
-          cp index.html _site/
-          cp -R gyeongbokgung/dist/. _site/gyeongbokgung/
+          mkdir -p _site
+          cp -R gyeongbokgung/dist/. _site/
+          cp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

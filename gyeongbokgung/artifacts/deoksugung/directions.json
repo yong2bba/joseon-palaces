@@ -1,0 +1,57 @@
+{
+  "frameCheck": [
+    {
+      "fov": 54,
+      "targets": 105,
+      "rays": 2940,
+      "hits": 52,
+      "mostBlocked": 12,
+      "top": [
+        "수강문"
+      ]
+    },
+    {
+      "fov": 70,
+      "targets": 105,
+      "rays": 2940,
+      "hits": 67,
+      "mostBlocked": 12,
+      "top": [
+        "수강문"
+      ]
+    }
+  ],
+  "aroundCorner": [],
+  "records": 122,
+  "stops": 20,
+  "search": 125,
+  "hanja": 121,
+  "tests": [
+    {
+      "base": "대한문 앞",
+      "count": 125,
+      "km": 39.45,
+      "longest": "양화당",
+      "meters": 765.24,
+      "segmentsBothWays": 5748
+    },
+    {
+      "base": "중명전 앞",
+      "count": 125,
+      "km": 43.274,
+      "longest": "궁내부",
+      "meters": 534.14,
+      "segmentsBothWays": 11722
+    },
+    {
+      "base": "선원전 앞",
+      "count": 125,
+      "km": 42.5,
+      "longest": "대한문",
+      "meters": 597.94,
+      "segmentsBothWays": 17428
+    }
+  ],
+  "arcadeExits": 8,
+  "failures": []
+}

@@ -1,0 +1,391 @@
+[
+  {
+    "file": "artifacts/deoksugung/daehanmun.png",
+    "title": "대한문 진입로",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "대한문",
+    "pos": [
+      226.165,
+      0,
+      53.65
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/junghwajeon.png",
+    "title": "중화전 마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "중화전",
+    "pos": [
+      -2.47,
+      0.431,
+      35.61
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/geumcheongyo.png",
+    "title": "금천교",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "금천교",
+    "pos": [
+      148.42,
+      0,
+      56.155
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/junghwamun.png",
+    "title": "중화문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "중화문",
+    "pos": [
+      1.46,
+      0,
+      83.502
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/seogeodang.png",
+    "title": "석어당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "석어당",
+    "pos": [
+      23.579,
+      0.126,
+      -30.083
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/즉조당.png",
+    "title": "즉조당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "즉조당",
+    "pos": [
+      3.267,
+      0.693,
+      -42.313
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/함녕전.png",
+    "title": "함녕전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "함녕전",
+    "pos": [
+      94.804,
+      0.173,
+      -21.26
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/seokjojeon.png",
+    "title": "석조전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "석조전",
+    "pos": [
+      -61.247,
+      0,
+      -3.923
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/jeonggwanheon.png",
+    "title": "정관헌",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "정관헌",
+    "pos": [
+      44.584,
+      2.181,
+      -73.393
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/dondeokjeon.png",
+    "title": "돈덕전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "돈덕전",
+    "pos": [
+      -129.214,
+      4.727,
+      -103.953
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/구성헌.png",
+    "title": "구성헌",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "구성헌",
+    "pos": [
+      -46.441,
+      1.863,
+      -83.503
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/jungmyeongjeon.png",
+    "title": "중명전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "중명전",
+    "pos": [
+      -215.622,
+      4.856,
+      -41.263
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/선원전.png",
+    "title": "선원전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "선원전",
+    "pos": [
+      -190.362,
+      11.286,
+      -214.458
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/의효전.png",
+    "title": "의효전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "의효전",
+    "pos": [
+      -97.787,
+      6.625,
+      -318.455
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/양이재.png",
+    "title": "양이재",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "양이재",
+    "pos": [
+      16.585,
+      4.052,
+      -172.016
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/map.png",
+    "title": "전체 지도",
+    "mode": "지도",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/map-route.png",
+    "title": "대한문에서 선원전까지 도보 안내",
+    "mode": "경로",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/overview.png",
+    "title": "덕수궁 전경",
+    "mode": "기록용 평행 투영",
+    "width": 1796,
+    "height": 1614,
+    "viewport": [
+      1197,
+      1076
+    ],
+    "eye": [
+      -25.683601491201742,
+      1320.2,
+      24.876814614935057
+    ],
+    "look": [
+      -32,
+      8,
+      -137
+    ],
+    "widthMetres": 647
+  },
+  {
+    "file": "artifacts/deoksugung/district.png",
+    "title": "중화전 조정과 석조전, 돈덕전, 대한문",
+    "mode": "기록용 평행 투영",
+    "width": 2004,
+    "height": 1448,
+    "viewport": [
+      1336,
+      965
+    ],
+    "eye": [
+      465.52174418928803,
+      1305.77,
+      1255.9821819453339
+    ],
+    "look": [
+      12,
+      5,
+      -6
+    ],
+    "widthMetres": 413
+  },
+  {
+    "file": "artifacts/deoksugung/iphone-portrait.png",
+    "title": "중화전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "중화전",
+    "pos": [
+      -2.47,
+      0.431,
+      35.61
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/iphone-landscape.png",
+    "title": "중화전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "중화전",
+    "pos": [
+      -2.47,
+      0.431,
+      35.61
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/iphone-other-portrait.png",
+    "title": "석조전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "석조전",
+    "pos": [
+      -61.247,
+      0,
+      -3.923
+    ]
+  },
+  {
+    "file": "artifacts/deoksugung/iphone-other-landscape.png",
+    "title": "석조전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "석조전",
+    "pos": [
+      -61.247,
+      0,
+      -3.923
+    ]
+  }
+]

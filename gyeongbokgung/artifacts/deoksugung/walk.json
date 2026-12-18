@@ -1,0 +1,184 @@
+{
+  "fps": 24,
+  "frames": 1464,
+  "video": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "1464"
+      }
+    ],
+    "format": {
+      "duration": "61.000000"
+    }
+  },
+  "device": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "width": 1920,
+    "height": 1080,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+  },
+  "ui": false,
+  "shots": [
+    {
+      "name": "대한문",
+      "start": 0,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        217.523,
+        0,
+        53.273
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "대한문"
+      ]
+    },
+    {
+      "name": "대한문 통로",
+      "start": 6,
+      "time": 10,
+      "metres": 15.57,
+      "end": [
+        194.295,
+        0.618,
+        52.366
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "대한문"
+      ]
+    },
+    {
+      "name": "중화문",
+      "start": 16,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        0.766,
+        0,
+        74.88
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "중화문"
+      ]
+    },
+    {
+      "name": "중화전",
+      "start": 22,
+      "time": 8,
+      "metres": 8.79,
+      "end": [
+        -1.862,
+        1.66,
+        26.842
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "중화전"
+      ]
+    },
+    {
+      "name": "석어당",
+      "start": 30,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        23.253,
+        0.388,
+        -33.745
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "석어당"
+      ]
+    },
+    {
+      "name": "석조전",
+      "start": 36,
+      "time": 7,
+      "metres": 10.38,
+      "end": [
+        -61.79,
+        0.081,
+        -14.289
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "석조전"
+      ]
+    },
+    {
+      "name": "정관헌",
+      "start": 43,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        47.214,
+        2.181,
+        -75.961
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "정관헌"
+      ]
+    },
+    {
+      "name": "돈덕전",
+      "start": 49,
+      "time": 6,
+      "metres": 2.29,
+      "end": [
+        -129.415,
+        4.727,
+        -106.173
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "돈덕전"
+      ]
+    },
+    {
+      "name": "중명전",
+      "start": 55,
+      "time": 6,
+      "metres": 2.86,
+      "end": [
+        -215.898,
+        5.061,
+        -44.108
+      ],
+      "minRange": 4.6,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "중명전"
+      ]
+    }
+  ],
+  "palace": "deoksugung",
+  "source": "산봉우리 위치 및 높이 © OpenStreetMap 기여자 · ODbL 1.0 · https://www.openstreetmap.org/copyright"
+}

@@ -1,5 +1,25 @@
 {
-  "prefix": "/joseon-palaces/gyeongbokgung/",
+  "prefix": "/joseon-palaces/",
+  "entry": "gyeongbokgung/",
+  "scene": "gyeongbokgung",
+  "links": [
+    [
+      "창덕궁",
+      "/joseon-palaces/changdeokgung/"
+    ],
+    [
+      "창경궁",
+      "/joseon-palaces/changgyeonggung/"
+    ],
+    [
+      "덕수궁",
+      "/joseon-palaces/deoksugung/"
+    ],
+    [
+      "경희궁",
+      "/joseon-palaces/gyeonghuigung/"
+    ]
+  ],
   "query": "?test=bench",
   "metadata": {
     "title": "경복궁 산책 · 고종 시대의 궁궐을 걷다",
@@ -18,8 +38,8 @@
   "distance": "955 m",
   "arrived": "신무문",
   "ofl": {
-    "page": "/joseon-palaces/gyeongbokgung/fonts/OFL.html",
-    "path": "/joseon-palaces/gyeongbokgung/fonts/OFL.txt",
+    "page": "/joseon-palaces/fonts/OFL.html",
+    "path": "/joseon-palaces/fonts/OFL.txt",
     "status": 200,
     "license": true,
     "exact": true,
@@ -40,29 +60,28 @@
       "progress": [
         0,
         6,
-        7,
-        12,
-        23,
+        14,
+        16,
+        17,
         26,
+        27,
+        28,
         30,
-        31,
-        32,
-        35,
         36,
+        45,
         46,
         47,
         48,
         49,
-        51,
-        54,
+        50,
+        52,
         56,
-        58,
-        60,
+        68,
         69,
-        71,
-        77,
-        85,
+        72,
+        80,
         87,
+        89,
         99,
         100
       ],
@@ -78,73 +97,177 @@
   "assets": [
     {
       "name": "THIRD_PARTY_LICENSES.txt",
+      "initial": false,
       "bytes": 5542,
       "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541"
     },
     {
-      "name": "assets/directions-D3_GCQ43.js",
-      "bytes": 360182,
-      "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93"
+      "name": "assets/censer-D3lqC1zh.js",
+      "initial": true,
+      "bytes": 14263,
+      "sha256": "6c446665286583c9e9daa3b2dbc54409da12cc006b480d76201c43b837f55599"
     },
     {
-      "name": "assets/index-BD9tMd1a.js",
-      "bytes": 533974,
-      "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5"
+      "name": "assets/cut-BnQVlFlJ.js",
+      "initial": true,
+      "bytes": 5895,
+      "sha256": "8f1f67d7bb1f45902031a53365a34198e10f16de3f096091fc690091d2fdd175"
     },
     {
-      "name": "assets/index-C5E4a0yv.css",
-      "bytes": 15092,
-      "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a"
+      "name": "assets/directions-BoiDnPnw.js",
+      "initial": false,
+      "bytes": 2928,
+      "sha256": "d8634676af683d4ea6548688d82ff0e548cb753b4013a27d8d1ae7afce3a7c32"
+    },
+    {
+      "name": "assets/groves-DE2eycNy.js",
+      "initial": true,
+      "bytes": 103853,
+      "sha256": "a2cd75d7fca149f9f029baba2732013093ce45c25e191b14097ad93e968a6bb3"
+    },
+    {
+      "name": "assets/gyeongbokgung-BWqIamfn.js",
+      "initial": true,
+      "bytes": 71777,
+      "sha256": "35b042ef0f454793d68444c69fa801e721edc5f6d8ce3aab8c279f4cd868cbbf"
+    },
+    {
+      "name": "assets/index-CUqMh9n8.js",
+      "initial": true,
+      "bytes": 207394,
+      "sha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b"
+    },
+    {
+      "name": "assets/index-Dp4ps-oD.css",
+      "initial": true,
+      "bytes": 15558,
+      "sha256": "db67822d20eb7972df352940c4959a09e2394d4bc0a47f9241b94bda80385014"
     },
     {
       "name": "assets/inscriptions-Bb4Q18VK.woff2",
+      "initial": true,
       "bytes": 190000,
       "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89"
     },
     {
+      "name": "assets/lettering-CvIhSRdJ.js",
+      "initial": true,
+      "bytes": 14193,
+      "sha256": "8fcf9dbcfd0d84adc1fd054d8160f2a25124a8a633882f0a4c3a8b65d5a895ce"
+    },
+    {
       "name": "assets/measure-DQB7XmrM.js",
+      "initial": true,
       "bytes": 221,
       "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31"
     },
     {
+      "name": "assets/paths-CG0PEAhs.js",
+      "initial": false,
+      "bytes": 357955,
+      "sha256": "59c935a8830f5ca0a078548de23ca46dbd47b1f46b9a47ea2c2a5b55e9b1daf8"
+    },
+    {
+      "name": "assets/phoenix-CKFLSNYY.js",
+      "initial": true,
+      "bytes": 7922,
+      "sha256": "2bed9bf79a348aa5fdb40512e4d52aeaaab483e11d639b3ce4431eac01581e9a"
+    },
+    {
+      "name": "assets/plan-C4sO87j9.js",
+      "initial": true,
+      "bytes": 4466,
+      "sha256": "3719e06f0b06d57fa9ad0d621454266b323c6791c0f73bca0243fe0e11748639"
+    },
+    {
+      "name": "assets/preload-helper-DUTjbZNf.js",
+      "initial": true,
+      "bytes": 1732,
+      "sha256": "e2faa62aa611967c75e29a5cd2cbc3c6d06a9a3086c8aaa99cb2bd8ae3015886"
+    },
+    {
       "name": "assets/records-DrSZSrWR.js",
+      "initial": true,
       "bytes": 638409,
       "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169"
     },
     {
-      "name": "assets/routes-CGd9fVuG.js",
-      "bytes": 43845,
-      "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302"
+      "name": "assets/routes-B61FF1_7.js",
+      "initial": true,
+      "bytes": 715,
+      "sha256": "6459534c48cf4c31282021758bba55d61079d0b1e726901e0332d74a1d1d1460"
     },
     {
-      "name": "assets/stone-DtqT7ffm.js",
-      "bytes": 319028,
-      "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9"
+      "name": "assets/stone-DbqwWquH.js",
+      "initial": true,
+      "bytes": 261464,
+      "sha256": "a295c728b79414d07ce6bd53e318b4c32421ba07904d638abb230e9b2298f5fa"
     },
     {
-      "name": "assets/stone.worker-CgMVBHGu.js",
-      "bytes": 309,
-      "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22"
+      "name": "assets/stone.worker-3na_mL3o.js",
+      "initial": true,
+      "bytes": 35,
+      "sha256": "116aea11868f809a074190f7828ae8053ba32191daf6ab0c9b8fc9bd09d5c4a0"
+    },
+    {
+      "name": "assets/stone.worker-DovHkoMm.js",
+      "initial": true,
+      "bytes": 415,
+      "sha256": "349f6d92c1bd23e04da8fdbc5b6b88663727c1ba64f8552d4b1a91cfe193b2b0"
+    },
+    {
+      "name": "assets/sundial-CDIptoyi.js",
+      "initial": true,
+      "bytes": 14137,
+      "sha256": "97c5e5c0c72afbe8353bb891c35974f881a20b9e7b5c223c67838abac4288df0"
     },
     {
       "name": "assets/three-B_vQijdj.js",
+      "initial": true,
       "bytes": 537244,
       "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11"
     },
     {
+      "name": "assets/tile-art-BfrdaHg2.js",
+      "initial": true,
+      "bytes": 5087,
+      "sha256": "afaa80a68336d07ed2778220ff0c6ceeed199595bde94e298547a9ae59712b1c"
+    },
+    {
+      "name": "assets/timber-BaRZ1ICX.js",
+      "initial": true,
+      "bytes": 221313,
+      "sha256": "7dbe7716215ae992916287b6d5d20f9dc1ad7c07fd80f656c0e589e1b0b24467"
+    },
+    {
+      "name": "assets/twin-dragons-BjQ2lsIy.js",
+      "initial": true,
+      "bytes": 8748,
+      "sha256": "ff580760e32325e91e4a2852c3a22e38dc6bd82559c7f432d08304f9be555dc6"
+    },
+    {
+      "name": "assets/wind-oF5RX3Bo.js",
+      "initial": true,
+      "bytes": 27957,
+      "sha256": "86b65e82edbfa7ac7f9e878f6e0ea87eaaebc56bb7f520ea81b465d5d026a26e"
+    },
+    {
       "name": "fonts/OFL.html",
+      "initial": false,
       "bytes": 6225,
       "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489"
     },
     {
       "name": "fonts/OFL.txt",
+      "initial": false,
       "bytes": 4395,
       "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b"
     },
     {
-      "name": "index.html",
-      "bytes": 13802,
-      "sha256": "f01455671132282dcc238d9a82d69266f4e3b7e9753184310fe67b71c4bf28ec"
+      "name": "gyeongbokgung/index.html",
+      "initial": true,
+      "bytes": 15088,
+      "sha256": "ccb6b48c8598067c818dbdf77ed9c1a399c154b3d65fe8cc952b3daf59112942"
     }
   ],
   "rejected": [],

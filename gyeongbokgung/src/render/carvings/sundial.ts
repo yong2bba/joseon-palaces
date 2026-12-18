@@ -136,6 +136,10 @@ export function sundial(g:Brush,b:Building,near:boolean){
    g.set(x,h,z)
    dial(g,{x,y:h,z,w:.395},near,true)
    g.set(x,h,z)
+   dialBowl(g,near)
+}
+
+export function dialBowl(g:Brush,near:boolean){
    g.part(near?bowl.near:bowl.far,0,1.19,0,1,1,1,0xffffff)
    for(let i=0;i<4;i++)g.part(near?leg.near:leg.far,0,1.19,0,1,1,1,0xffffff,Tex.White,1,1,PI*(i+.5)/2)
 }

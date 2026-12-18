@@ -8,7 +8,7 @@ import {carving,curl,frame,ridge} from './chisel'
 import {fluting} from './stone-bands'
 
 const {cos,sin,PI,sqrt,abs}=Math
-type Style='guardian'|'taegeuk'|'plain'|'council'
+type Style='guardian'|'taegeuk'|'plain'|'council'|'myeong'
 
 // The inner flights on the south part of the upper terrace
 // end in carved heads (sheets 329 and 332). Dry plate 008670 gives the front,
@@ -88,7 +88,7 @@ function endFace(g:Surface,fine:boolean){
 
 // A stone fillet turns continuously over the stair and returns
 // across the crown. On the north flights the end disk is plain.
-function scroll(g:Surface,style:Style,fine:boolean){
+export function scroll(g:Surface,style:Style,fine:boolean,carve?:(g:Surface,side:number,width:number)=>void){
    const guard=style==='guardian',hall=style==='council',r=hall?.198:.162
    const width=hall?.172:.15,H=.935,base=guard?.24:hall?.091:.257
    const zc=1.37-r,yc=hall?.194:guard?.378:style==='plain'?.161:.16
@@ -133,6 +133,7 @@ function scroll(g:Surface,style:Style,fine:boolean){
    }else endFace(g,fine)
    if(fine)for(const d of [-1,1]){
       g.set(width*d,0,0,d*PI/2)
+      if(carve)carve(g,d,width)
       if(style==='taegeuk'){
          // Three interlocking lobes return to the same central point.
          for(let n=0;n<3;n++){
@@ -149,7 +150,7 @@ function scroll(g:Surface,style:Style,fine:boolean){
       }
       if(hall)continue
       for(let k=0;k<2;k++){
-         const level=k?.155:.037
+         const level=k?(style==='myeong'?.217:.155):.037
          fluting(g,t=>{
             const x=.016+(guard?.995:.994)*t
             const h=height(x/end)-level
@@ -182,6 +183,7 @@ const pieces={
    plain:carving('월대 북쪽 소맷돌',(g,fine)=>scroll(g,'plain',fine),10),
    council:carving('사정전 소맷돌',(g,fine)=>scroll(g,'council',fine),10)
 }
+export const plainCheek=pieces.plain
 export function sideCheek(g:Brush,s:Ramp,x:number,fine:boolean){
    const council=s.kind==='council',shape=pieces[council?'council':s.ending??'plain']
    const rises=council?1:2

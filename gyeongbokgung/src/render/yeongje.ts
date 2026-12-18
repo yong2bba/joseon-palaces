@@ -9,34 +9,66 @@ const {PI,cos,sin}=Math
 
 // Two barrel vaults. The arch stones stand slightly proud of the spandrels.
 // Below the springing, the pier and abutments continue into the water.
-function vaults(g:Brush,w:number,top:number,lod:Level){
- const c=1.645,y=-1.665,r=1.353,end=w/2-.09
- const n=lod===2?17:9
+export function vaults(g:Brush,w:number,top:number,lod:Level,
+                       c=1.645,y=-1.665,r=1.353,bearing=3.636,course=false,
+                       ring?:{stones:number;overrun:number;thickness:number;bottom?:number}){
+ const end=w/2-.09
+ const low=ring?.bottom??-2.04,mid=ring?.bottom??-2.03
+ const pieces=ring?lod===2?4:2:1
+ const n=ring?pieces*ring.stones:lod===2?17:9
+ // For over-semicircular arches the springing lies below the centre.
+ const advance=ring?.overrun??0
+ const angle=(j:number)=>(PI+2*advance)*j/n-advance
+ const h0=y-r*sin(advance)
+ // Shallow segmental vaults stop before the equator. Continue the
+ // abutments to the chord end, not the edge of the construction circle.
+ const half=advance<0?r*cos(advance):r
  for(const s of [-1,1]){
-   for(let j=0;j<n;j++){
-     const a=PI*j/n,b=PI*(j+1)/n
+   // Zero offset means a single opening at the centre. Retain both
+   // outer abutments in that case and cut the arch just once.
+   if(c||s>0)for(let j=0;j<n;j++){
+     const a=angle(j),b=angle(j+1),slab=Math.floor(j/pieces)
      const u=s*c-r*cos(a),v=s*c-r*cos(b),h=y+r*sin(a),k=y+r*sin(b)
-     const f=tint(0xcac0ab,.975+.039*cos(j*9.735))
+     const f=tint(0xcac0ab,.975+(advance<0?.064:.039)*cos(slab*9.735))
      g.quad([-end,h,u],[end,h,u],[end,k,v],[-end,k,v],f,Tex.Blocks,w/2.47,.296,.715,.718,0,j*.296)
      for(const t of [-1,1]){
        const x=end*t
-       g.quad([x,h,u],[x,k,v],[x,top,v],[x,top,u],p.slab,Tex.Blocks,(v-u)/3.312,(top-h)/1.819,.691,1,u/3.312)
-       const ring=(x:number,angle:number,radius:number):V3=>[x,y+radius*sin(angle),s*c-radius*cos(angle)]
-       const edge=x+t*(.062+.012*cos(j*1.7)),R=r+(j===(n-1)/2?.331:.279)
-       const a0=a+.003,b0=b-.003
-       const p1=ring(edge,a0,r),p2=ring(edge,b0,r),p3=ring(edge,b0,R),p4=ring(edge,a0,R)
+       if(course){
+          // The wedge stones turn with the opening. The joints in the
+          // ashlar behind them continue level right across both arches.
+          const face=(z:number,H:number)=>g.vertex([x,H,z],[t,0,0],p.slab,
+              Tex.Blocks,z/3.312,(H-top)/1.819,1-(top-H)*.146)
+          const i=face(u,h)
+          face(v,k);face(v,top);face(u,top)
+          if(t<0)g.face(i,i+1,i+2,i+3)
+          else g.face(i+3,i+2,i+1,i)
+       }else g.quad([x,h,u],[x,k,v],[x,top,v],[x,top,u],p.slab,Tex.Blocks,(v-u)/3.312,(top-h)/1.819,.691,1,u/3.312)
+       const arc=(x:number,angle:number,radius:number):V3=>[x,y+radius*sin(angle),s*c-radius*cos(angle)]
+       const edge=x+t*(.062+.012*cos(slab*1.7)),R=r+(ring?.thickness??(course?.341:j===(n-1)/2?.331:.279))
+       const joint=advance<0?.0075:.003
+       const a0=a+(j%pieces?0:joint),b0=b-((j+1)%pieces?0:joint)
+       const p1=arc(edge,a0,r),p2=arc(edge,b0,r),p3=arc(edge,b0,R),p4=arc(edge,a0,R)
        g.quad(p1,p2,p3,p4,f,Tex.Granite,.33,.282)
-       g.quad(p1,ring(x,a,r),ring(x,b,r),p2,p.granite,Tex.Granite)
-       g.quad(p3,ring(x,b,R),ring(x,a,R),p4,p.slab,Tex.Granite)
-       g.quad(p1,p4,ring(x,a,R),ring(x,a,r),p.slab,Tex.Granite)
-       g.quad(p2,p3,ring(x,b,R),ring(x,b,r),p.granite,Tex.Granite)
+       if(advance<0&&!(j%pieces)&&j){
+          // Recess of the open mortar joint between adjacent voussoirs.
+          const x0=x+t*.042
+          g.quad(arc(x0,a-joint,r),arc(x0,a+joint,r),arc(x0,a+joint,R),arc(x0,a-joint,R),0x5c5449,Tex.Granite)
+       }
+       g.quad(p1,arc(x,a,r),arc(x,b,r),p2,p.granite,Tex.Granite)
+       g.quad(p3,arc(x,b,R),arc(x,a,R),p4,p.slab,Tex.Granite)
+       if(!(j%pieces))g.quad(p1,p4,arc(x,a,R),arc(x,a,r),p.slab,Tex.Granite)
+       if(!((j+1)%pieces))g.quad(p2,p3,arc(x,b,R),arc(x,b,r),p.granite,Tex.Granite)
      }
    }
-   const length=3.636-(c+r)
-   g.box(0,(top-2.04)/2,s*(c+r+length*.5),2*end,top+2.04,length,0xb8ad98,Tex.Blocks,w/3.312,(top+2.04)/1.8,.674,.979)
+   if(course&&(c||s>0))for(const t of [-1,1]){
+      g.pin(0,h0-.134,s*c+t*(half+.151),w-.044,.268,.303,p.slab,Tex.Granite)
+   }
+   const length=bearing-(c+half)
+   g.box(0,(top+low)/2,s*(c+half+length*.5),2*end,top-low,length,0xb8ad98,Tex.Blocks,w/3.312,(top+2.04)/1.8,.674,.979)
  }
- g.box(0,(top-2.03)/2,0,2*end,top+2.03,(c-r)*2,0xbab09c,Tex.Blocks,w/3.22,1.07,.678,.996)
- g.pin(0,y-.11,0,w,.246,.812,p.granite,Tex.Granite,w*.58)
+ if(!c)return
+ g.box(0,(top+mid)/2,0,2*end,top-mid,(c-half)*2,0xbab09c,Tex.Blocks,w/3.22,1.07,.678,.996)
+ g.pin(0,h0-.11,0,w,.246,.812,p.granite,Tex.Granite,w*.58)
 }
 
 export function yeongjegyo(g:Brush,b:Building,lod:Level){

@@ -1,6 +1,6 @@
 // 2003 Geunjeongjeon window details 105 and 107. One leaf has a
 // three-way lattice, whereas the short transom has a diagonal weave.
-export function hallWindows(g:CanvasRenderingContext2D,save:()=>void){
+export function hallWindows(g:CanvasRenderingContext2D,save:()=>void,red=false){
  function line(x:number,y:number,u:number,v:number,width:number,tone:string){
    g.beginPath();g.moveTo(x,y);g.lineTo(u,v)
    g.strokeStyle=tone;g.lineWidth=width;g.stroke()
@@ -19,11 +19,11 @@ export function hallWindows(g:CanvasRenderingContext2D,save:()=>void){
     line(x-k*.74,y-k*.54,u-k*.74,v-k*.54,d*.323,palette[2])
  }
  const green=['#283f38','#4a8d77','#9fb59a'],sage=['#33342a','#859469','#bbc4a7']
- const old=['#4c4032','#907959','#c6ae7a']
+ const old=red?['#7a2e21','#aa4332','#cd724d']:['#4c4032','#907959','#c6ae7a']
  // Two columns and one full vertical interval. Match the pitch and
  // shoulders of the near geometry even on a three-leaf corner light.
  wash(paper)
- for(const [offset,c] of [[.904,'#4a5443'],[0,'#73935e']] as const){
+ for(const [offset,c] of [[.904,red?'#782d23':'#4a5443'],[0,red?'#bb513c':'#73935e']] as const){
    for(let i=-1;i<=3;i++)for(let j=-2;j<=2;j++){
       const x=i*128,y=(j+Math.abs(i%2)*.5)*256
       for(const [dx,dy] of [[0,256],[128,128],[128,-128]]){
@@ -34,24 +34,24 @@ export function hallWindows(g:CanvasRenderingContext2D,save:()=>void){
          for(let k=0;k<cut.length;k++)g.lineTo(k*256/18,cut[k])
          for(let k=cut.length-1;k>=0;k--)g.lineTo(k*256/18,-cut[k])
          g.fillStyle=c;g.fill()
-         if(!offset)line(0,0,256,0,6,'#789357')
+         if(!offset)line(0,0,256,0,6,red?'#d57850':'#789357')
          g.restore()
       }
       if(!offset){
-         g.beginPath();g.ellipse(x,y,9,16,0,0,Math.PI*2);g.fillStyle='#979363';g.fill()
+         g.beginPath();g.ellipse(x,y,9,16,0,0,Math.PI*2);g.fillStyle=red?'#ed9a62':'#979363';g.fill()
       }
    }
  }
  save()
  for(const upper of [false,true]){
-    wash(upper?'#172a25':'#77705b')
-    const frame=upper?green:sage
+    wash(red?'#e2d3ae':upper?'#172a25':'#77705b')
+    const frame=red?['#52271d','#8d3729','#ce654a']:upper?green:sage
     for(const s of [-1,1])for(let i=-10;i<21;i++){
        const m=upper?12:37,step=upper?41:69
        chisel(-28,i*step-28*m*s/14,284,i*step+284*m*s/14,upper?5:7,2,frame)
     }
     if(upper){
-       for(let i=0;i<=8;i++)chisel(i*32,0,i*32,256,3.8,1,green)
+       for(let i=0;i<=8;i++)chisel(i*32,0,i*32,256,3.8,1,frame)
     }
     save()
  }

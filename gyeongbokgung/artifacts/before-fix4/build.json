@@ -1,0 +1,11 @@
+{
+  "note": "4차를 시작할 때 저장한 경복궁 단일 페이지 배포본과 같은 원본으로 다시 만든 시험용 빌드의 SHA-256이다. 이전 버전의 측정 JSON은 이 폴더에 보존했다. 같은 Mac에서 4차 직전 본을 다시 잰 프레임은 artifacts/gyeongbokgung/before-perf-chrome-*.json에 있다.",
+  "dist": {
+    "entrySha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5",
+    "htmlSha256": "f01455671132282dcc238d9a82d69266f4e3b7e9753184310fe67b71c4bf28ec"
+  },
+  "test": {
+    "entrySha256": "efb57929aa9693ff3a2e6006827126938dd1946786002eabf8a321c127a9f3b1",
+    "htmlSha256": "dcdb50957746a02562e6187db5c0170c0619f1aa88e87fddf69acb2e5c6e3752"
+  }
+}

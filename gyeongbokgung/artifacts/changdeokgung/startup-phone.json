@@ -1,0 +1,1698 @@
+{
+  "notes": {
+    "timing": "탐색 시작 기준 ms. ready는 첫 장면 제출과 입력 허용, firstFrame은 바로 뒤에 넣은 WebGL 동기화 신호를 다음 프레임부터 확인한 상한, interactive는 ArrowUp에 작은 지도가 처음 움직인 시점, splashGone은 초기 화면 전환 종료다. frameGap은 rAF 간격이다. longtask를 지원하는 엔진은 50ms 이상 작업도 기록한다.",
+    "jumps": "지도의 실제 이동 단추를 누른다. handler는 클릭 동기 실행 시간, maxCallback은 각 rAF 콜백 시작부터 이어지는 마이크로태스크가 끝나고 같은 프레임의 다음 관측 콜백이 시작할 때까지의 최장 시간, maxBlocking은 둘 중 큰 값이다. progressCallbacksMs는 준비 진행률 글자를 갱신한 콜백의 시간이다. frameGap은 최장 rAF 간격이다. ready는 지도를 닫고 목적지 장면을 제출해 지명이 바뀌었을 때, gpuReady는 그 직후 넣은 WebGL 신호의 완료를 화면 갱신 때 확인한 상한이다.",
+    "memory": "속도와 분리한 별도 로드. peakUsedJSHeapBytes는 준비 도중 큰 배열 생성·Canvas 픽셀 추출·GL 할당을 포함한 표본 최대값이다. 엔진이 값을 제공하지 않으면 null이다. arrays는 임시 배열 포함 4 KiB 이상 관측한 backing store의 누적량과 최종화 알림 전 상한이다. arrays에 페이지로 넘어온 워커의 배열을 포함한다. workers는 메모리 시험에서만 워커의 첫 의존성으로 측정기를 넣어 집계한 임시 배열과 전송량이다. allocatedIncludingWorkers는 4 KiB 이상 관측한 양쪽 할당량에서 전송분 중복을 뺀 값이다. 스레드별 최대 시점은 다르며 힙에 합산하지 않는다.",
+    "webgl": "버퍼·텍스처(배열·밉 포함)·렌더버퍼의 할당 및 삭제와 캔버스 RGBA8·깊이·MSAA·해상도에서 추정한 바이트다. 드라이버 내부 캐시, 컴포지터, 실제 GPU 상주량은 웹 API로 확인할 수 없다."
+  },
+  "measurements": [
+    {
+      "palace": "changdeokgung",
+      "engine": "chrome",
+      "entrySha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b",
+      "htmlSha256": "111913bfef2337632b3c0a99fe78e7cb93cf439cdd5648ab3e17d7593ce352ce",
+      "stage": "after",
+      "measuredAt": "2026-12-18T08:46:44.969Z",
+      "headless": false,
+      "emulation": "macOS Chrome · Apple GPU",
+      "trials": [
+        {
+          "kind": "startup",
+          "stage": "after",
+          "css": [
+            393,
+            852
+          ],
+          "dpr": 3,
+          "nativeDpr": 3,
+          "framed": true,
+          "dprMethod": "Chrome site zoom, native window.devicePixelRatio",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+          "buffer": [
+            786,
+            1704
+          ],
+          "samples": 4,
+          "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "firstFrameMs": 1912.6,
+          "readyMs": 1906.5,
+          "startupFrames": 103,
+          "largestStartupFrameGapMs": 80.2,
+          "largestStartupCallbackMs": 73.2,
+          "progress": [
+            {
+              "value": 0,
+              "ms": 16.5
+            },
+            {
+              "value": 6,
+              "ms": 174
+            },
+            {
+              "value": 7,
+              "ms": 182.6
+            },
+            {
+              "value": 9,
+              "ms": 207.1
+            },
+            {
+              "value": 11,
+              "ms": 222.9
+            },
+            {
+              "value": 12,
+              "ms": 236.2
+            },
+            {
+              "value": 13,
+              "ms": 255.7
+            },
+            {
+              "value": 15,
+              "ms": 274.2
+            },
+            {
+              "value": 17,
+              "ms": 293.3
+            },
+            {
+              "value": 19,
+              "ms": 305.6
+            },
+            {
+              "value": 20,
+              "ms": 321.7
+            },
+            {
+              "value": 21,
+              "ms": 338.5
+            },
+            {
+              "value": 23,
+              "ms": 353.9
+            },
+            {
+              "value": 26,
+              "ms": 374.7
+            },
+            {
+              "value": 27,
+              "ms": 385.7
+            },
+            {
+              "value": 28,
+              "ms": 406.9
+            },
+            {
+              "value": 29,
+              "ms": 437.5
+            },
+            {
+              "value": 31,
+              "ms": 474.3
+            },
+            {
+              "value": 33,
+              "ms": 491
+            },
+            {
+              "value": 35,
+              "ms": 506.7
+            },
+            {
+              "value": 37,
+              "ms": 521.8
+            },
+            {
+              "value": 40,
+              "ms": 538.8
+            },
+            {
+              "value": 42,
+              "ms": 554.1
+            },
+            {
+              "value": 44,
+              "ms": 571.2
+            },
+            {
+              "value": 46,
+              "ms": 597.8
+            },
+            {
+              "value": 47,
+              "ms": 657.7
+            },
+            {
+              "value": 48,
+              "ms": 742.8
+            },
+            {
+              "value": 49,
+              "ms": 786.2
+            },
+            {
+              "value": 50,
+              "ms": 862
+            },
+            {
+              "value": 51,
+              "ms": 903.6
+            },
+            {
+              "value": 52,
+              "ms": 950.7
+            },
+            {
+              "value": 53,
+              "ms": 989.7
+            },
+            {
+              "value": 54,
+              "ms": 1005.6
+            },
+            {
+              "value": 55,
+              "ms": 1037.6
+            },
+            {
+              "value": 56,
+              "ms": 1141.6
+            },
+            {
+              "value": 57,
+              "ms": 1160.3
+            },
+            {
+              "value": 58,
+              "ms": 1177.4
+            },
+            {
+              "value": 59,
+              "ms": 1187.4
+            },
+            {
+              "value": 60,
+              "ms": 1202.6
+            },
+            {
+              "value": 61,
+              "ms": 1234.7
+            },
+            {
+              "value": 69,
+              "ms": 1251
+            },
+            {
+              "value": 70,
+              "ms": 1600.3
+            },
+            {
+              "value": 71,
+              "ms": 1621.2
+            },
+            {
+              "value": 80,
+              "ms": 1642.2
+            },
+            {
+              "value": 85,
+              "ms": 1706.4
+            },
+            {
+              "value": 87,
+              "ms": 1752.9
+            },
+            {
+              "value": 88,
+              "ms": 1771.3
+            },
+            {
+              "value": 89,
+              "ms": 1783.8
+            },
+            {
+              "value": 93,
+              "ms": 1802.5
+            },
+            {
+              "value": 96,
+              "ms": 1821
+            },
+            {
+              "value": 99,
+              "ms": 1833.3
+            },
+            {
+              "value": 100,
+              "ms": 1908.5
+            }
+          ],
+          "interactiveMs": 1966.7,
+          "splashGoneMs": 2266.5,
+          "startupLongTasks": [
+            {
+              "startMs": 28.3,
+              "durationMs": 68
+            },
+            {
+              "startMs": 120.1,
+              "durationMs": 53
+            },
+            {
+              "startMs": 1037.8,
+              "durationMs": 52
+            },
+            {
+              "startMs": 1090.1,
+              "durationMs": 51
+            },
+            {
+              "startMs": 1642.5,
+              "durationMs": 63
+            },
+            {
+              "startMs": 1833.3,
+              "durationMs": 75
+            }
+          ],
+          "jumps": [
+            {
+              "id": "인정전",
+              "handlerMs": 0.6,
+              "maxCallbackMs": 16.7,
+              "maxBlockingMs": 16.7,
+              "frameGapMs": 25.8,
+              "readyMs": 316.4,
+              "gpuReadyMs": 333.2,
+              "progressCallbacksMs": [
+                5.1,
+                5.8,
+                6.3,
+                5.1,
+                7.7,
+                5.6,
+                12.7,
+                5,
+                5.1,
+                5,
+                5,
+                5.1,
+                5,
+                5,
+                5,
+                5.2,
+                3.5
+              ],
+              "frames": 20
+            },
+            {
+              "id": "주합루",
+              "handlerMs": 0.4,
+              "maxCallbackMs": 54.6,
+              "maxBlockingMs": 54.6,
+              "frameGapMs": 62.2,
+              "readyMs": 304.5,
+              "gpuReadyMs": 312,
+              "progressCallbacksMs": [
+                6.9,
+                6.2,
+                5.1,
+                5.7,
+                5.1,
+                5.1,
+                5.3,
+                5.9,
+                5,
+                5.1,
+                5.1,
+                5.4,
+                5.1,
+                1.1
+              ],
+              "frames": 16
+            },
+            {
+              "id": "홍화문",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 17.5,
+              "maxBlockingMs": 17.5,
+              "frameGapMs": 26.7,
+              "readyMs": 167.5,
+              "gpuReadyMs": 200.1,
+              "progressCallbacksMs": [
+                5.6,
+                5.7,
+                5,
+                5.5,
+                5,
+                5.3,
+                7.6,
+                4
+              ],
+              "frames": 12
+            },
+            {
+              "id": "이문원",
+              "handlerMs": 0.4,
+              "maxCallbackMs": 12.2,
+              "maxBlockingMs": 12.2,
+              "frameGapMs": 20.3,
+              "readyMs": 162.1,
+              "gpuReadyMs": 183.3,
+              "progressCallbacksMs": [
+                5.4,
+                5.1,
+                5.7,
+                5.3,
+                5,
+                5.1,
+                5.6,
+                4.4
+              ],
+              "frames": 11
+            },
+            {
+              "id": "존덕정",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 16.9,
+              "maxBlockingMs": 16.9,
+              "frameGapMs": 25.6,
+              "readyMs": 250.3,
+              "gpuReadyMs": 266.7,
+              "progressCallbacksMs": [
+                7.1,
+                6,
+                5,
+                5.1,
+                5,
+                5,
+                5.2,
+                5,
+                5.1,
+                5,
+                5,
+                5.1,
+                0
+              ],
+              "frames": 16
+            },
+            {
+              "id": "명정전",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 16.5,
+              "maxBlockingMs": 16.5,
+              "frameGapMs": 25.1,
+              "readyMs": 299.9,
+              "gpuReadyMs": 316.8,
+              "progressCallbacksMs": [
+                5,
+                5.3,
+                5,
+                6.8,
+                10.8,
+                7,
+                5,
+                5.7,
+                7,
+                5,
+                5.2,
+                5,
+                5,
+                5.1,
+                5.1,
+                2.7
+              ],
+              "frames": 19
+            },
+            {
+              "id": "금천교",
+              "handlerMs": 0.1,
+              "maxCallbackMs": 25.6,
+              "maxBlockingMs": 25.6,
+              "frameGapMs": 33.1,
+              "readyMs": 192.2,
+              "gpuReadyMs": 216.6,
+              "progressCallbacksMs": [
+                5.2,
+                5.2,
+                5.1,
+                5.2,
+                5.1,
+                5,
+                5,
+                5.1,
+                4.6
+              ],
+              "frames": 13
+            },
+            {
+              "id": "청의정",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 14.4,
+              "maxBlockingMs": 14.4,
+              "frameGapMs": 19.3,
+              "readyMs": 264.3,
+              "gpuReadyMs": 283.4,
+              "progressCallbacksMs": [
+                5,
+                5,
+                5.1,
+                5.1,
+                5.1,
+                5,
+                5,
+                5.1,
+                5.1,
+                5,
+                5.1,
+                5.2,
+                5,
+                1.4
+              ],
+              "frames": 17
+            },
+            {
+              "id": "대조전",
+              "handlerMs": 0.1,
+              "maxCallbackMs": 20,
+              "maxBlockingMs": 20,
+              "frameGapMs": 29.6,
+              "readyMs": 353.3,
+              "gpuReadyMs": 383.3,
+              "progressCallbacksMs": [
+                7.6,
+                5.3,
+                5.2,
+                5.8,
+                8.2,
+                5,
+                7.4,
+                5.1,
+                5,
+                5.3,
+                6.2,
+                6.2,
+                5,
+                5.3,
+                5,
+                5.5,
+                5.1,
+                5.5,
+                4.2
+              ],
+              "frames": 23
+            },
+            {
+              "id": "돈화문",
+              "handlerMs": 0.1,
+              "maxCallbackMs": 35.6,
+              "maxBlockingMs": 35.6,
+              "frameGapMs": 41.9,
+              "readyMs": 135.5,
+              "gpuReadyMs": 166.7,
+              "progressCallbacksMs": [
+                10.4,
+                5,
+                5,
+                5,
+                1
+              ],
+              "frames": 9
+            }
+          ]
+        },
+        {
+          "kind": "startup",
+          "stage": "after",
+          "css": [
+            393,
+            852
+          ],
+          "dpr": 3,
+          "nativeDpr": 3,
+          "framed": true,
+          "dprMethod": "Chrome site zoom, native window.devicePixelRatio",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+          "buffer": [
+            786,
+            1704
+          ],
+          "samples": 4,
+          "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "firstFrameMs": 1929.6,
+          "readyMs": 1923.7,
+          "startupFrames": 103,
+          "largestStartupFrameGapMs": 84.7,
+          "largestStartupCallbackMs": 73.9,
+          "progress": [
+            {
+              "value": 0,
+              "ms": 16.5
+            },
+            {
+              "value": 6,
+              "ms": 174.6
+            },
+            {
+              "value": 7,
+              "ms": 183.6
+            },
+            {
+              "value": 9,
+              "ms": 207.5
+            },
+            {
+              "value": 11,
+              "ms": 223.2
+            },
+            {
+              "value": 12,
+              "ms": 238
+            },
+            {
+              "value": 13,
+              "ms": 257.6
+            },
+            {
+              "value": 14,
+              "ms": 268.5
+            },
+            {
+              "value": 16,
+              "ms": 284.6
+            },
+            {
+              "value": 19,
+              "ms": 307.5
+            },
+            {
+              "value": 20,
+              "ms": 324.5
+            },
+            {
+              "value": 21,
+              "ms": 333.7
+            },
+            {
+              "value": 25,
+              "ms": 371.4
+            },
+            {
+              "value": 27,
+              "ms": 392.1
+            },
+            {
+              "value": 28,
+              "ms": 425
+            },
+            {
+              "value": 29,
+              "ms": 454.5
+            },
+            {
+              "value": 30,
+              "ms": 471.2
+            },
+            {
+              "value": 32,
+              "ms": 485.9
+            },
+            {
+              "value": 34,
+              "ms": 501.7
+            },
+            {
+              "value": 36,
+              "ms": 517.8
+            },
+            {
+              "value": 39,
+              "ms": 534
+            },
+            {
+              "value": 41,
+              "ms": 549.9
+            },
+            {
+              "value": 44,
+              "ms": 574
+            },
+            {
+              "value": 45,
+              "ms": 586.1
+            },
+            {
+              "value": 46,
+              "ms": 602.4
+            },
+            {
+              "value": 47,
+              "ms": 680
+            },
+            {
+              "value": 48,
+              "ms": 737.2
+            },
+            {
+              "value": 49,
+              "ms": 791.3
+            },
+            {
+              "value": 50,
+              "ms": 852.5
+            },
+            {
+              "value": 51,
+              "ms": 900.2
+            },
+            {
+              "value": 52,
+              "ms": 956.9
+            },
+            {
+              "value": 53,
+              "ms": 987.4
+            },
+            {
+              "value": 54,
+              "ms": 1019.9
+            },
+            {
+              "value": 55,
+              "ms": 1095.9
+            },
+            {
+              "value": 56,
+              "ms": 1147.8
+            },
+            {
+              "value": 57,
+              "ms": 1166
+            },
+            {
+              "value": 58,
+              "ms": 1183.5
+            },
+            {
+              "value": 59,
+              "ms": 1193.6
+            },
+            {
+              "value": 60,
+              "ms": 1218.2
+            },
+            {
+              "value": 61,
+              "ms": 1233.7
+            },
+            {
+              "value": 69,
+              "ms": 1257.1
+            },
+            {
+              "value": 70,
+              "ms": 1606.1
+            },
+            {
+              "value": 76,
+              "ms": 1636.1
+            },
+            {
+              "value": 80,
+              "ms": 1650.1
+            },
+            {
+              "value": 85,
+              "ms": 1714.7
+            },
+            {
+              "value": 86,
+              "ms": 1754.7
+            },
+            {
+              "value": 87,
+              "ms": 1767.2
+            },
+            {
+              "value": 88,
+              "ms": 1785.9
+            },
+            {
+              "value": 91,
+              "ms": 1804.4
+            },
+            {
+              "value": 93,
+              "ms": 1817
+            },
+            {
+              "value": 96,
+              "ms": 1835.5
+            },
+            {
+              "value": 99,
+              "ms": 1849.8
+            },
+            {
+              "value": 100,
+              "ms": 1925.7
+            }
+          ],
+          "interactiveMs": 1983.3,
+          "splashGoneMs": 2283.2,
+          "startupLongTasks": [
+            {
+              "startMs": 30.1,
+              "durationMs": 70
+            },
+            {
+              "startMs": 120.1,
+              "durationMs": 54
+            },
+            {
+              "startMs": 1043.4,
+              "durationMs": 52
+            },
+            {
+              "startMs": 1096.2,
+              "durationMs": 51
+            },
+            {
+              "startMs": 1650.5,
+              "durationMs": 64
+            },
+            {
+              "startMs": 1849.7,
+              "durationMs": 75
+            }
+          ],
+          "jumps": [
+            {
+              "id": "인정전",
+              "handlerMs": 0.7,
+              "maxCallbackMs": 16.4,
+              "maxBlockingMs": 16.4,
+              "frameGapMs": 25.7,
+              "readyMs": 349.6,
+              "gpuReadyMs": 366.6,
+              "progressCallbacksMs": [
+                6.4,
+                5.1,
+                7.3,
+                7.5,
+                5.3,
+                7.3,
+                14.6,
+                5.2,
+                5.1,
+                5.5,
+                5,
+                5.2,
+                5.2,
+                5,
+                5.6,
+                5.4,
+                5,
+                5.1,
+                0.2
+              ],
+              "frames": 22
+            },
+            {
+              "id": "주합루",
+              "handlerMs": 0.4,
+              "maxCallbackMs": 55.5,
+              "maxBlockingMs": 55.5,
+              "frameGapMs": 63.1,
+              "readyMs": 321.9,
+              "gpuReadyMs": 329.5,
+              "progressCallbacksMs": [
+                5.6,
+                5.3,
+                5.7,
+                5.1,
+                5.1,
+                5,
+                5,
+                5,
+                5.1,
+                5.1,
+                5.1,
+                5,
+                5.2,
+                5.4,
+                1.6
+              ],
+              "frames": 17
+            },
+            {
+              "id": "홍화문",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 16.9,
+              "maxBlockingMs": 16.9,
+              "frameGapMs": 24.9,
+              "readyMs": 166.9,
+              "gpuReadyMs": 199.1,
+              "progressCallbacksMs": [
+                10.8,
+                5.1,
+                5.1,
+                5.1,
+                5.5,
+                5.8,
+                5,
+                0.2
+              ],
+              "frames": 12
+            },
+            {
+              "id": "이문원",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 12.9,
+              "maxBlockingMs": 12.9,
+              "frameGapMs": 23.3,
+              "readyMs": 179.5,
+              "gpuReadyMs": 189.9,
+              "progressCallbacksMs": [
+                5,
+                5,
+                5.1,
+                5.4,
+                5.2,
+                5.2,
+                5.1,
+                5.7,
+                1.3
+              ],
+              "frames": 11
+            },
+            {
+              "id": "존덕정",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 16.2,
+              "maxBlockingMs": 16.2,
+              "frameGapMs": 23.5,
+              "readyMs": 232.8,
+              "gpuReadyMs": 250,
+              "progressCallbacksMs": [
+                7.9,
+                5.1,
+                5.3,
+                5.2,
+                5.3,
+                5.1,
+                5.1,
+                5.1,
+                5,
+                5.4,
+                5,
+                3.2
+              ],
+              "frames": 15
+            },
+            {
+              "id": "명정전",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 15.6,
+              "maxBlockingMs": 15.6,
+              "frameGapMs": 25.5,
+              "readyMs": 299,
+              "gpuReadyMs": 317,
+              "progressCallbacksMs": [
+                5.1,
+                5.1,
+                5,
+                7.3,
+                9.6,
+                7.6,
+                5,
+                5.7,
+                5.7,
+                5.2,
+                5.1,
+                5.1,
+                5,
+                5,
+                5.3,
+                0.7
+              ],
+              "frames": 19
+            },
+            {
+              "id": "금천교",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 24.4,
+              "maxBlockingMs": 24.4,
+              "frameGapMs": 33.1,
+              "readyMs": 191.1,
+              "gpuReadyMs": 216.7,
+              "progressCallbacksMs": [
+                6.1,
+                5.1,
+                5,
+                5.4,
+                5.1,
+                5,
+                5,
+                5.1,
+                4.2
+              ],
+              "frames": 13
+            },
+            {
+              "id": "청의정",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 13.9,
+              "maxBlockingMs": 13.9,
+              "frameGapMs": 19,
+              "readyMs": 247.2,
+              "gpuReadyMs": 266.5,
+              "progressCallbacksMs": [
+                5.3,
+                5,
+                5.1,
+                5.3,
+                5.3,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5.3,
+                5.7
+              ],
+              "frames": 16
+            },
+            {
+              "id": "대조전",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 20.5,
+              "maxBlockingMs": 20.5,
+              "frameGapMs": 28.4,
+              "readyMs": 387,
+              "gpuReadyMs": 416.6,
+              "progressCallbacksMs": [
+                5.2,
+                5,
+                5,
+                5,
+                5.4,
+                8.1,
+                5.6,
+                7.7,
+                5,
+                5.1,
+                5,
+                7,
+                5.5,
+                5,
+                5.1,
+                5.1,
+                5,
+                5,
+                5,
+                5.1,
+                0.2
+              ],
+              "frames": 25
+            },
+            {
+              "id": "돈화문",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 36.5,
+              "maxBlockingMs": 36.5,
+              "frameGapMs": 43,
+              "readyMs": 153.2,
+              "gpuReadyMs": 183.4,
+              "progressCallbacksMs": [
+                5.3,
+                5,
+                5,
+                5,
+                5.4,
+                2.7
+              ],
+              "frames": 10
+            }
+          ]
+        },
+        {
+          "kind": "startup",
+          "stage": "after",
+          "css": [
+            393,
+            852
+          ],
+          "dpr": 3,
+          "nativeDpr": 3,
+          "framed": true,
+          "dprMethod": "Chrome site zoom, native window.devicePixelRatio",
+          "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+          "buffer": [
+            786,
+            1704
+          ],
+          "samples": 4,
+          "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "firstFrameMs": 1946,
+          "readyMs": 1939.9,
+          "startupFrames": 104,
+          "largestStartupFrameGapMs": 87.3,
+          "largestStartupCallbackMs": 71.4,
+          "progress": [
+            {
+              "value": 0,
+              "ms": 16.6
+            },
+            {
+              "value": 6,
+              "ms": 175.8
+            },
+            {
+              "value": 7,
+              "ms": 184.9
+            },
+            {
+              "value": 8,
+              "ms": 201.7
+            },
+            {
+              "value": 10,
+              "ms": 217
+            },
+            {
+              "value": 12,
+              "ms": 238.9
+            },
+            {
+              "value": 13,
+              "ms": 259.3
+            },
+            {
+              "value": 14,
+              "ms": 269.6
+            },
+            {
+              "value": 16,
+              "ms": 285.4
+            },
+            {
+              "value": 19,
+              "ms": 308.8
+            },
+            {
+              "value": 20,
+              "ms": 316.9
+            },
+            {
+              "value": 21,
+              "ms": 335.1
+            },
+            {
+              "value": 25,
+              "ms": 373.1
+            },
+            {
+              "value": 26,
+              "ms": 383.6
+            },
+            {
+              "value": 27,
+              "ms": 404.7
+            },
+            {
+              "value": 28,
+              "ms": 426.2
+            },
+            {
+              "value": 29,
+              "ms": 456.6
+            },
+            {
+              "value": 30,
+              "ms": 474.3
+            },
+            {
+              "value": 32,
+              "ms": 490.3
+            },
+            {
+              "value": 34,
+              "ms": 506.6
+            },
+            {
+              "value": 36,
+              "ms": 522.6
+            },
+            {
+              "value": 39,
+              "ms": 537.9
+            },
+            {
+              "value": 41,
+              "ms": 553.7
+            },
+            {
+              "value": 43,
+              "ms": 570
+            },
+            {
+              "value": 46,
+              "ms": 585.9
+            },
+            {
+              "value": 47,
+              "ms": 677.6
+            },
+            {
+              "value": 48,
+              "ms": 735.1
+            },
+            {
+              "value": 49,
+              "ms": 788.3
+            },
+            {
+              "value": 50,
+              "ms": 862.5
+            },
+            {
+              "value": 51,
+              "ms": 903.8
+            },
+            {
+              "value": 52,
+              "ms": 952.4
+            },
+            {
+              "value": 53,
+              "ms": 984.2
+            },
+            {
+              "value": 54,
+              "ms": 1007.7
+            },
+            {
+              "value": 55,
+              "ms": 1039.8
+            },
+            {
+              "value": 56,
+              "ms": 1141.6
+            },
+            {
+              "value": 57,
+              "ms": 1159.9
+            },
+            {
+              "value": 58,
+              "ms": 1177.4
+            },
+            {
+              "value": 59,
+              "ms": 1187.4
+            },
+            {
+              "value": 60,
+              "ms": 1203.7
+            },
+            {
+              "value": 61,
+              "ms": 1234.5
+            },
+            {
+              "value": 69,
+              "ms": 1250.6
+            },
+            {
+              "value": 70,
+              "ms": 1602
+            },
+            {
+              "value": 80,
+              "ms": 1645.6
+            },
+            {
+              "value": 85,
+              "ms": 1712.7
+            },
+            {
+              "value": 86,
+              "ms": 1771.3
+            },
+            {
+              "value": 87,
+              "ms": 1783.9
+            },
+            {
+              "value": 88,
+              "ms": 1802.6
+            },
+            {
+              "value": 90,
+              "ms": 1821.3
+            },
+            {
+              "value": 93,
+              "ms": 1834
+            },
+            {
+              "value": 96,
+              "ms": 1852.8
+            },
+            {
+              "value": 99,
+              "ms": 1868.4
+            },
+            {
+              "value": 100,
+              "ms": 1941.9
+            }
+          ],
+          "interactiveMs": 2000.1,
+          "splashGoneMs": 2299.9,
+          "startupLongTasks": [
+            {
+              "startMs": 30.9,
+              "durationMs": 72
+            },
+            {
+              "startMs": 120.5,
+              "durationMs": 55
+            },
+            {
+              "startMs": 1040,
+              "durationMs": 50
+            },
+            {
+              "startMs": 1090.6,
+              "durationMs": 51
+            },
+            {
+              "startMs": 1646,
+              "durationMs": 66
+            },
+            {
+              "startMs": 1868.4,
+              "durationMs": 73
+            }
+          ],
+          "jumps": [
+            {
+              "id": "인정전",
+              "handlerMs": 0.8,
+              "maxCallbackMs": 16.4,
+              "maxBlockingMs": 16.4,
+              "frameGapMs": 26.2,
+              "readyMs": 333.9,
+              "gpuReadyMs": 351.2,
+              "progressCallbacksMs": [
+                6.2,
+                5.8,
+                6.2,
+                6.5,
+                5.4,
+                7,
+                15.8,
+                5,
+                5,
+                5.1,
+                5,
+                5.3,
+                5,
+                5.2,
+                6.1,
+                5,
+                5,
+                3
+              ],
+              "frames": 21
+            },
+            {
+              "id": "주합루",
+              "handlerMs": 0.4,
+              "maxCallbackMs": 53.3,
+              "maxBlockingMs": 53.3,
+              "frameGapMs": 60.8,
+              "readyMs": 303.6,
+              "gpuReadyMs": 311.1,
+              "progressCallbacksMs": [
+                5.1,
+                5.4,
+                5.4,
+                5.2,
+                5,
+                5.1,
+                5.5,
+                5,
+                5,
+                5,
+                5.2,
+                5,
+                5.2,
+                4
+              ],
+              "frames": 16
+            },
+            {
+              "id": "홍화문",
+              "handlerMs": 0.5,
+              "maxCallbackMs": 17.3,
+              "maxBlockingMs": 17.3,
+              "frameGapMs": 26.2,
+              "readyMs": 167.1,
+              "gpuReadyMs": 200.1,
+              "progressCallbacksMs": [
+                5.6,
+                5.7,
+                5,
+                5.3,
+                5.1,
+                5.1,
+                7.4,
+                4.1
+              ],
+              "frames": 12
+            },
+            {
+              "id": "이문원",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 13.1,
+              "maxBlockingMs": 13.1,
+              "frameGapMs": 21.2,
+              "readyMs": 163,
+              "gpuReadyMs": 183.2,
+              "progressCallbacksMs": [
+                5.5,
+                5,
+                5,
+                5.5,
+                5.4,
+                5.2,
+                5.6,
+                4.2
+              ],
+              "frames": 11
+            },
+            {
+              "id": "존덕정",
+              "handlerMs": 0.3,
+              "maxCallbackMs": 17.7,
+              "maxBlockingMs": 17.7,
+              "frameGapMs": 25.3,
+              "readyMs": 250.9,
+              "gpuReadyMs": 266.6,
+              "progressCallbacksMs": [
+                6.9,
+                5.9,
+                5,
+                5.1,
+                5.1,
+                5.2,
+                5.1,
+                5,
+                5,
+                5,
+                5,
+                5,
+                0.3
+              ],
+              "frames": 16
+            },
+            {
+              "id": "명정전",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 15.6,
+              "maxBlockingMs": 15.6,
+              "frameGapMs": 24.5,
+              "readyMs": 298.9,
+              "gpuReadyMs": 316.7,
+              "progressCallbacksMs": [
+                5,
+                5.1,
+                5.5,
+                6.9,
+                10.4,
+                6.8,
+                5.5,
+                5.1,
+                6.7,
+                5.2,
+                5,
+                5,
+                5,
+                5,
+                5,
+                1.8
+              ],
+              "frames": 19
+            },
+            {
+              "id": "금천교",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 25.7,
+              "maxBlockingMs": 25.7,
+              "frameGapMs": 33.3,
+              "readyMs": 192.3,
+              "gpuReadyMs": 216.6,
+              "progressCallbacksMs": [
+                5.1,
+                5.1,
+                5,
+                5.3,
+                5,
+                5,
+                5.1,
+                5.1,
+                4.3
+              ],
+              "frames": 12
+            },
+            {
+              "id": "청의정",
+              "handlerMs": 0.2,
+              "maxCallbackMs": 14,
+              "maxBlockingMs": 14,
+              "frameGapMs": 18.9,
+              "readyMs": 247.2,
+              "gpuReadyMs": 266.5,
+              "progressCallbacksMs": [
+                6.2,
+                5.1,
+                5.1,
+                5.1,
+                5.1,
+                5.1,
+                5.1,
+                5,
+                5.4,
+                5,
+                5,
+                5,
+                4.1
+              ],
+              "frames": 16
+            },
+            {
+              "id": "대조전",
+              "handlerMs": 0.1,
+              "maxCallbackMs": 21.8,
+              "maxBlockingMs": 21.8,
+              "frameGapMs": 30.3,
+              "readyMs": 355.2,
+              "gpuReadyMs": 383.3,
+              "progressCallbacksMs": [
+                7.6,
+                5.5,
+                5.3,
+                5.1,
+                8.4,
+                5.1,
+                7.7,
+                5.4,
+                5.1,
+                5,
+                6.6,
+                5.2,
+                5,
+                5.4,
+                5,
+                5.2,
+                5.1,
+                5,
+                4.4
+              ],
+              "frames": 23
+            },
+            {
+              "id": "돈화문",
+              "handlerMs": 0.1,
+              "maxCallbackMs": 33.8,
+              "maxBlockingMs": 33.8,
+              "frameGapMs": 40.2,
+              "readyMs": 117,
+              "gpuReadyMs": 133.2,
+              "progressCallbacksMs": [
+                10.2,
+                5,
+                5.1,
+                5
+              ],
+              "frames": 7
+            }
+          ]
+        }
+      ],
+      "allocation": {
+        "kind": "memory",
+        "stage": "after",
+        "css": [
+          393,
+          852
+        ],
+        "dpr": 3,
+        "nativeDpr": 3,
+        "framed": true,
+        "dprMethod": "Chrome site zoom, native window.devicePixelRatio",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "buffer": [
+          786,
+          1704
+        ],
+        "samples": 4,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "startupMemory": {
+          "peakUsedJSHeapBytes": 1544107464,
+          "heapSamples": 760,
+          "heapMethod": "performance.memory (coarse)",
+          "arrays": {
+            "minBytes": 4096,
+            "largest": 58982400,
+            "allocated": 408381519,
+            "maxBeforeFinalizers": 399577164,
+            "finalizations": 47
+          },
+          "workers": [
+            {
+              "jobs": 77,
+              "allocated": 31518186,
+              "transferred": 11577306,
+              "transferredAll": 11831568,
+              "maxBeforeFinalizers": 17935914,
+              "largest": 11810240,
+              "finalizations": 27,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            },
+            {
+              "jobs": 103,
+              "allocated": 22501975,
+              "transferred": 10752927,
+              "transferredAll": 11130531,
+              "maxBeforeFinalizers": 8846473,
+              "largest": 4912800,
+              "finalizations": 28,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            },
+            {
+              "jobs": 100,
+              "allocated": 29153392,
+              "transferred": 10445964,
+              "transferredAll": 10801068,
+              "maxBeforeFinalizers": 12976333,
+              "largest": 4912800,
+              "finalizations": 27,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            }
+          ],
+          "receivedBytes": 33763167,
+          "allocatedIncludingWorkers": 458778875,
+          "peakWebGLBytesEstimate": 245846161,
+          "atPeak": {
+            "buffers": 23736068,
+            "textures": 173893709,
+            "renderbuffers": 0,
+            "canvas": 48216384
+          },
+          "canvasBuffer": {
+            "width": 786,
+            "height": 1704,
+            "samples": 4
+          },
+          "unknownFormats": []
+        },
+        "memory": {
+          "peakUsedJSHeapBytes": 1544107464,
+          "heapSamples": 764,
+          "heapMethod": "performance.memory (coarse)",
+          "arrays": {
+            "minBytes": 4096,
+            "largest": 58982400,
+            "allocated": 408562052,
+            "maxBeforeFinalizers": 399757697,
+            "finalizations": 47
+          },
+          "workers": [
+            {
+              "jobs": 77,
+              "allocated": 31518186,
+              "transferred": 11577306,
+              "transferredAll": 11831568,
+              "maxBeforeFinalizers": 17935914,
+              "largest": 11810240,
+              "finalizations": 27,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            },
+            {
+              "jobs": 103,
+              "allocated": 22501975,
+              "transferred": 10752927,
+              "transferredAll": 11130531,
+              "maxBeforeFinalizers": 8846473,
+              "largest": 4912800,
+              "finalizations": 28,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            },
+            {
+              "jobs": 100,
+              "allocated": 29153392,
+              "transferred": 10445964,
+              "transferredAll": 10801068,
+              "maxBeforeFinalizers": 12976333,
+              "largest": 4912800,
+              "finalizations": 27,
+              "heapSamples": 0,
+              "peakUsedJSHeapBytes": null
+            }
+          ],
+          "receivedBytes": 33763167,
+          "allocatedIncludingWorkers": 458959408,
+          "peakWebGLBytesEstimate": 245846161,
+          "atPeak": {
+            "buffers": 23736068,
+            "textures": 173893709,
+            "renderbuffers": 0,
+            "canvas": 48216384
+          },
+          "canvasBuffer": {
+            "width": 786,
+            "height": 1704,
+            "samples": 4
+          },
+          "unknownFormats": []
+        }
+      }
+    }
+  ]
+}

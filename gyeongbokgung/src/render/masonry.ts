@@ -1,3 +1,6 @@
+import {wallRuns} from '../land'
+import {buk} from '../edition'
+import {timberBridge} from './crossings'
 import {wallTiles} from './carvings/eaves'
 import {leafIron} from './carvings/hardware'
 import {at,clamp,mix,rad,tau,type Building,type V3} from '../plan'
@@ -12,7 +15,7 @@ import {crossing} from './carvings/channel'
 import {postern} from './carvings/postern'
 import {sillWidth,approach,gateCheek,gateSteps,arches,bridge,doorPlane,shutGate,vaultBoard,vaultInset,type Ramp} from '../sections'
 import {drive} from './woldae'
-import {yeongjegyo} from './yeongje'
+import {vaults,yeongjegyo} from './yeongje'
 import {gateCrown} from './fortress'
 import {lakeBridge} from './lakeside'
 import {terraceStair} from './terrace'
@@ -98,8 +101,70 @@ export function cap(g:Brush,w:number,d:number,y:number,lod:Level,col=p.tile,carv
     g.beam([-a-.029,y+h+(carved?.104:.067),0],[a+.029,y+h+(carved?.104:.067),0],.183,.137,0x53555a,'wood',Tex.Granite,.171,w*.49)
  }else if(lod)g.pin(0,y+h,0,w+.18,.114,.21,0x54575a,Tex.Roof,w*.56,1)
 }
+function hedge(g:Brush,w:number,h:number,d:number,lod:Level){
+ const vine=0x426444,shade=0x314937,bamboo=0x96845a
+ const n=Math.max(1,Math.round(w/.489))
+ g.box(0,h*.486,0,w,h*.86,d*.69,shade,Tex.Moss,w*.593,h*.625,.528,.92)
+ if(!lod)return
+ for(let i=0;i<=n;i++){
+    const x=(i/n-.5)*w
+    for(const s of [-1,1]){
+       g.part('oct',x,h*.465,s*d*.51,.046,h*1.047,.046,bamboo,Tex.Wood)
+       const v=(i*321+s*41.134)
+       if(i)for(let j=0;j<(lod===2?4:2);j++){
+          const y=h*(.918-j*(lod===2?.222:.474))
+          g.ball(x-.23+.072*Math.cos(v+j*4),y+.055*Math.sin(v*1.568+j),s*d*.258,
+             .646,.518,.279,tint(vine,1.04+Math.cos(v*2+j*5)*.178+(y/h-.5)*.116),Tex.Moss)
+       }
+    }
+ }
+ for(const s of [-1,1])for(const y of [.108,.382,.619,.94]){
+    const z=d*.567*s
+    g.beam([-w*.5-.009,y*h,z],[w*.5+.009,y*h,z],.042,.046,bamboo,'wood',Tex.Wood)
+ }
+}
+function steppedWall(g:Brush,b:Building,lod:Level){
+ const d=b.depth,h=b.height,a=b.orientation*rad
+ const fortress=b.form==='fortress',brick=b.form==='brick',red=b.form==='red',outer=b.form==='palace'
+ const crown=h-clamp(d*.214,.145,.53)-.069
+ const base=fortress?crown-1.04:outer?crown*.55:Math.min(crown*.413,.866)
+ const masonry=brick?0xad7361:red?0xce987d:fortress?0xbdb3a4:outer?0xc4beb1:0xd6c3a5
+ const tx=brick||red?Tex.BrickRed:fortress||outer?Tex.Course:Tex.Brick
+ const datum=g.datum
+ for(const {center,width:w,base:y,foot} of wallRuns(b)){
+   g.datum=y
+   g.set(center[0],0,center[1],a)
+   if(b.form==='hedge'){hedge(g,w,h,d,lod);continue}
+   const c=fortress||outer?0xbeb3a1:p.stone
+   if(!lod){
+      g.box(0,(crown+foot)*.5,0,w+.019,crown-foot,d,masonry,tx,w/2.679,crown*.541,.719,.979,3)
+      g.box(0,crown+.046,0,w+.154,h-crown+.046,d+.324,p.tile,Tex.Roof,w/.931,.65,1,1,1)
+      continue
+   }
+   g.box(0,(base+foot)*.5,0,w+.014,base-foot,d,c,Tex.Blocks,w/2.91,(base-foot)*.461,.713,1,1)
+   g.pin(0,base-.056,0,w+.039,.128,d+.04,fortress?p.slab:p.granite,Tex.Granite,w*.304,.142)
+   g.box(0,(crown+base)*.5,0,w+.023,crown-base,d-.05,masonry,tx,w/(outer?1.97:1.486),(crown-base)*.93,.864,1,3)
+   if(red||brick)for(const f of [.091,.874]){
+      g.pin(0,base+(crown-base)*f,0,w+.009,.068,d-.035,brick?0xe2d7c5:0xb45838,Tex.Granite,w*.288,.225)
+   }
+   if(lod===2&&!fortress){
+      const m=Math.max(1,Math.round(w/(brick?2.842:3.38)))
+      for(let i=0;i<m;i++){
+         const x=(i/m-.5)*w
+         g.pin(x,(base+crown)*.5,0,brick?.219:.124,crown-base,d+.021,
+            brick?0xa66550:red?0xcd8365:outer?0xcac0ae:0xb9a788,brick?tx:Tex.Granite,.132,(crown-base)*.921)
+      }
+   }
+   g.pin(0,crown-.072,0,w+.08,.159,d+.196,fortress?0xc0baac:0xc7b295)
+   cap(g,w,d,crown,lod)
+ }
+ g.datum=datum
+ g.origin(b)
+}
 export function wall(g:Brush,b:Building,lod:Level){
+ if(!buk)return steppedWall(g,b,lod)
  const w=b.width,d=b.depth,h=b.height
+ if(g.datum>.01)g.box(0,-.93,0,w+.012,1.88,d-.006,p.stone,Tex.Blocks,w/2.97,.738,.72,1,3)
  if(b.form==='revetment'){
    g.box(0,h*.5,0,w+.045,h,d,p.slab,Tex.Blocks,w/2.61,h/1.45,.86,1,1)
    return
@@ -287,7 +352,14 @@ export function bridgeDeck(g:Brush,b:Building,lod:Level){
  const {width:w,length:d,surface,angle,wood,runs,slabs,rails}=bridge(b)
  if(b.name==='영제교')return yeongjegyo(g,b,lod)
  g.set(b.center[0],0,b.center[1],angle)
- if(wood)return chwihyanggyo(g,b,lod)
+ if(wood)return buk?chwihyanggyo(g,b,lod):timberBridge(g,b,lod)
+ if(!buk&&(b.name==='금천교'&&b.form!=='slab'||b.name==='옥천교')){
+    // Two barrel vaults, sized to this channel. Exposed arch rings,
+    // springing levels and the ends buried under the bank are estimates.
+    const radius=b.name==='옥천교'?.917:b.form==='stoneArch'?1.835:1.36
+    const centre=radius+.314,top=b.height-.23
+    vaults(g,w,top,lod,centre,top-radius-.267,radius,d/2-.516)
+ }
  crossing(g,lod,w,d,surface,runs,slabs,rails)
 }
 

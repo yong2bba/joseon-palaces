@@ -111,7 +111,7 @@ const vase=carving('하엽동자',(g,fine)=>{
 
 // Eight flat faces, not a smooth normal around a round cylinder.
 // The pinched ends reveal the separate stone lengths on the supports.
-const octagonal:Carving={name:'팔각 돌란대',make:g=>{
+export const octagonal:Carving={name:'팔각 돌란대',make:g=>{
    const scale=.5/cos(PI/8)
    const profile=[[-.5,.932],[-.495,1],[.495,1],[.5,.932]]
    const pt=(i:number,j:number):V3=>{

@@ -217,7 +217,7 @@ export function dial(g:Brush,q:Pick<GardenItem,'x'|'y'|'z'|'w'>,fine:boolean,mou
 
 // Rock 1 leans east over the six-sided plinth. The second has long
 // vertical fissures. The east stone is covered with deep pitted strata.
-const rocks=Array.from({length:3},(_,k)=>carving('괴석 '+(k+1),(g,fine)=>{
+export const rocks=Array.from({length:3},(_,k)=>carving('괴석 '+(k+1),(g,fine)=>{
    const s=new Stone([-.57,-.117,-.54],[1.14,1.32,1.08],fine?.021:.052)
    const section=profile([
      [[0,-.048,.224,.169],[.209,-.033,.161,.148],[.489,.051,.163,.175],
@@ -296,8 +296,33 @@ function rockery(g:Brush,q:GardenItem,fine:boolean){
    g.part(use(rocks[k],fine),0,h-.052,0,[.549,.426,.566][k],q.h-h+.052,[.433,.337,.535][k],
       [0x716862,0x89837d,0x6a655c][k])
 }
-export function gardenStone(g:Brush,q:GardenItem,fine:boolean){
+// Smaller rocks on the other scrolls are not identifiable individual
+// stones. Use the sculpted variants, without the Amisan-specific texts.
+function estimated(g:Brush,q:GardenItem,fine:boolean,variant:number){
+ const {w,d,h,name}=q
+ if(q.kind==='rockery'){
+    const base= w<1.94?min(h*.238,.385):0
+    if(base)g.part(use(planters[variant],fine),0,-.011,0,1.342*w,base/.421,1.131*d,stone)
+    g.part(use(rocks[variant],fine),0,base-.098,0,w*1.459,h-base+.097,d*1.452,
+        [0x827c70,0x898279,0x6a6358][variant])
+ }else if(q.kind==='sundialBase'){
+    g.pin(0,h*.062,0,w,h*.124,d,paint.granite,Tex.Granite)
+    g.pin(0,h*.471,0,w*.71,h*.745,d*.697,stone,Tex.Blocks)
+    g.pin(0,h*.922,0,w,h*.156,d,paint.stone,Tex.Granite)
+    if(fine)for(const t of [.177,.795])g.pin(0,h*t,0,w*.817,.048,d*.791,chip,Tex.Granite)
+ }else{
+    const rim=min(w*.117,d*.173)
+    g.box(0,h*.227,0,w,h*.456,d,stone,Tex.Granite)
+    for(const s of [-1,1]){
+       g.pin(0,h*.722,s*(d-rim)*.5,w,h*.556,rim,chip,Tex.Granite)
+       g.pin(s*(w-rim)*.5,h*.722,0,rim,h*.556,d-2*rim,stone,Tex.Granite)
+    }
+    if(!name?.includes('감석'))g.floor(0,h*.848,0,w-1.989*rim,d-1.989*rim,0x73928a,Tex.Basin)
+ }
+}
+export function gardenStone(g:Brush,q:GardenItem,fine:boolean,variant?:number){
    g.set(q.x,q.y,q.z)
+   if(variant!==undefined)return estimated(g,q,fine,variant)
    if(q.kind==='rockery')rockery(g,q,fine)
    else if(q.kind==='sundialBase')dial(g,q,fine)
    else if(q.name?.startsWith('연화'))lotusPool(g,fine)

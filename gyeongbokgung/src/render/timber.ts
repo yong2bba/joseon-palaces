@@ -1,9 +1,11 @@
+import {buk} from '../edition'
 import {banquetWing,bud,cloudWing,lotusWing,scrollBoard} from './carvings/wings'
 import {towerPot} from './carvings/finial-pot'
 import {gatePull,leafIron} from './carvings/hardware'
 import {at,clamp,hash,known,rad,span,type Building,type V3} from '../plan'
 import {gallery as galleryRail} from './carvings/porch'
-import {loftShaft,courtLoft,loftEntries,loftFloor,columnD,facade,roofSpan,isStoneGate,stepsById,towerStair} from '../sections'
+import {deck} from './decks'
+import {raisedDeck,loftShaft,courtLoft,loftEntries,loftFloor,columnD,facade,roofSpan,isStoneGate,stepsById,towerStair} from '../sections'
 import {Brush} from './brush'
 import {paint as p,Tex,plaque,tint} from './paint'
 import {watchFace,watchSteps} from './carvings/tower-wall'
@@ -11,7 +13,7 @@ import {stair,stoneGate,wh} from './masonry'
 import {squarePost,banquetGallery} from './banquet'
 import {isPlain,tabletLayout,tabletHeight,royalTablet} from './tablet'
 import {interlocked} from './dapo'
-import {uprightField,normalField,smallField} from './carvings/tablet-cut'
+import {uprightField,fieldFor} from './carvings/tablet-cut'
 import {orders} from './carvings/brackets'
 import {audienceFace} from './audience'
 import {gateTower,passageLintels} from './gate-joinery'
@@ -23,7 +25,8 @@ import {officeFace,stalls,storeFace} from './stores'
 import {outerWall,raisedBay,foldingDoors,homeSupports,homeTablet,westPassage} from './residence'
 import {overhang,roof,type Level} from './roofs'
 type Mode='passage'|'hall'|'upper'|'gallery'|'shed'|'open'|'banquet'|'loft'
-type Frame={x:number[],z:number[],base:number,crown:number,eave:number,mode:Mode,sign?:boolean,refined?:boolean}
+export type Frame={x:number[],z:number[],base:number,crown:number,eave:number,mode:Mode,sign?:boolean,refined?:boolean,square?:boolean,customPosts?:boolean,support?:typeof supports,
+ face?:(g:Brush,b:Building,f:Frame,xs:number[],side:number,lod:Level,c:number)=>void}
 const abs=Math.abs,min=Math.min,max=Math.max
 export function frontage(g:Brush,b:Building,w:number,d:number,side:number){
  const v=side%2,dir=side>=2?-1:1
@@ -37,7 +40,7 @@ export function sign(g:Brush,b:Building,y:number,z:number,w:number,lod:Level,x=0
  if(!lod||!t)return
  const h=tabletHeight(b,w)
  g.pin(x,y,z-.022,w+(b.form==='library'?.039:.106),h+.081,.122,b.form==='library'?p.umber:p.darkwood,Tex.Wood)
- const field=b.form==='library'?uprightField:t.v===.489?normalField:smallField
+ const field=b.form==='library'?uprightField:fieldFor(t.v)
  g.part(lod===2?field.near:field.far,x,y,z+.063,w,h,1,wh,t.tex,t.u0,t.v0)
  if(lod===2)for(const s of [-1,1]){
     if(b.form==='library'){
@@ -53,6 +56,8 @@ export function balustrade(g:Brush,w:number,y:number,z:number,lod:Level){
  if(lod)galleryRail(g,-w*.5,w*.5,y,z,lod===2)
 }
 export function platform(g:Brush,b:Building,lod:Level){
+ if(b.survey?.court)return
+ if(raisedDeck(b))return deck(g,b,lod)
  const {r,t,bw,bd}=facade(b)
  const h=r-t
  const gate=b.structure==='gate'
@@ -93,10 +98,11 @@ export function platform(g:Brush,b:Building,lod:Level){
  if(lod>0)for(const s of stepsById.get(b.id)!)stair(g,s,lod)
  g.origin(b)
 }
-export function column(g:Brush,x:number,z:number,r:number,h:number,d:number,plain:boolean,lod:Level,square=false,rich=false,upstairs=false){
- const stone=upstairs?0:clamp(d*.49,.095,.288),c=plain?p.cedar:p.red
+export function column(g:Brush,x:number,z:number,r:number,h:number,d:number,plain:boolean,lod:Level,square=false,rich=false,upstairs=false,socket?:number){
+ const stone=upstairs?0:socket??clamp(d*.49,.095,.288),c=plain?p.cedar:p.red
  g.part(square?'cube':lod===2?'pillar':'roll',x,r+h/2+stone*.24,z,d,h-stone*.41,d,c,Tex.Post)
  if(!upstairs&&(lod===2||rich)){
+    if(socket)g.pin(x,r+stone*.104,z,2.012*d,stone*.22,2.012*d,p.slab,Tex.Granite)
     g.part(square?'cube':'oct',x,r+stone*.42,z,d*1.423,stone*.896,d*1.423,p.slab,Tex.Granite)
     g.part(square?'cube':'oct',x,r+stone*.892,z,d*1.196,stone*.33,d*1.196,p.stone,Tex.Granite)
  }
@@ -159,7 +165,7 @@ export function supports(g:Brush,b:Building,xs:number[],w:number,hi:number,eave:
  // The sleeping quarters carry low flower boards. Gyeonghoeru has
  // paired wide shoulders running in a long band across each bay.
  if((b.tier==='A'||lod===2)&&!rich&&!naked&&
-     (b.form==='banquet'||b.survey?.daechong||['강녕전','교태전','수정전','자경전','경성전','연생전','계조당','태원전'].includes(b.id))){
+     (b.form==='banquet'||b.survey?.daechong||buk&&['강녕전','교태전','수정전','자경전','경성전','연생전','계조당','태원전'].includes(b.id))){
     const long=b.form==='banquet',detail=long?scrollBoard:bud
     const h=min(H*(long?.412:.295),long?.499:.374)
     const dx=long?1.467:1.112
@@ -182,20 +188,23 @@ export function supports(g:Brush,b:Building,xs:number[],w:number,hi:number,eave:
 }
 function openings(g:Brush,b:Building,xs:number[],y0:number,hi:number,c:number,lod:Level){
  const h=hi-y0
- const major=b.form==='stacked'
- if(major)passageLintels(g,b,xs,y0,hi,c,lod)
+ const major=b.form==='stacked'||b.form==='portal'
+ if(major&&!b.survey?.leaves)passageLintels(g,b,xs,y0,hi,c,lod)
  const wt=major?.177:.116
  const wood=isPlain(b)
  for(let i=1;i<xs.length;i++)for(const s of [1,-1]){
+   const pass=b.survey?.passages
+   if(pass&&(i<=pass[0]||i>pass[0]+pass[1]))continue
    const x=xs[i-(s>0?0:1)]-s*c*.536
-   const w=min((xs[i]-xs[i-1]-c)*.47,b.depth*.5-.092)
+   const leaf=b.survey?.leaves?.[i-1]
+   const w=leaf?leaf[0]/2:min((xs[i]-xs[i-1]-c)*.47,b.depth*.5-.092)
    const z=-w*.476
    if(w>0&&major){
-     const height=h-(i===2?.612:1.073)
+     const height=leaf?.[1]??h-(i===xs.length/2?.612:1.073),rows=leaf?.[2]??5
      g.box(x,y0+height*.5,z,wt,height,w,wh,Tex.RedPlanks,wt/w,1,.819,.957)
-     leafIron(g,s,x-s*wt*.5,y0,z,w,height,-s*Math.PI/2,lod===2)
-     if(lod===2)for(let j=0;j<5;j++){
-        const t=y0+height*(.102+.204*j)
+     leafIron(g,s,x-s*wt*.5,y0,z,w,height,-s*Math.PI/2,lod===2,rows)
+     if(lod===2)for(let j=0;j<rows;j++){
+        const t=y0+height*(.102+.816*j/(rows-1))
         g.pin(x+s*wt*.58,t,z,.051,.166,w,p.red2,Tex.Wood)
      }
    }else if(w>0){
@@ -206,7 +215,7 @@ function openings(g:Brush,b:Building,xs:number[],y0:number,hi:number,c:number,lo
      }
    }
  }
- for(const x of xs)g.pin(x,y0+h*.5,0,c*.72,h,b.depth+.18,wood?p.darkwood:p.rust,Tex.Wood)
+ if(b.form!=='portal')for(const x of xs)g.pin(x,y0+h*.5,0,c*.72,h,b.depth+.18,wood?p.darkwood:p.rust,Tex.Wood)
 }
 // Viewed from the courtyard, the three outer bays carry raised sills
 // and four short lattice leaves. The two bays of the hall are set back.
@@ -260,6 +269,26 @@ function infill(g:Brush,b:Building,f:Frame,xs:number[],side:number,lod:Level,pla
  const h=crown-base,w=xs[xs.length-1]-xs[0],hero=b.tier==='A',gallery=mode==='gallery'
  const court=b.form==='cloister'
  if(mode==='passage'&&!lateral||mode==='open')return
+ if((b.form==='vermilion'||court&&b.survey?.abut)&&head){
+    const plinth=h*.321
+    g.box(0,base+plinth/2,.012,w,plinth,.191,0x8e928a,Tex.Brick,w*1.19,plinth*1.278)
+    g.box(0,base+(plinth+h)*.5,-.03,w,h-plinth,.123,0xbd523a,Tex.Plaster,w*.641,h*.354)
+    if(lod){
+       g.pin(0,base+plinth,.008,w,.153,.277,p.red2,Tex.Wood,w*.535)
+       g.pin(0,crown-.092,.044,w,.19,.285,p.red2,Tex.Wood,w*.535)
+       if(lod===2)g.pin(0,base+.173,.111,w,.342,.099,p.slab,Tex.Granite,w*.45,.213)
+    }
+    return
+ }
+ if(b.form==='firewall'&&lateral){
+    g.box(0,base+h*.5,.074,w+.302,h,.384,0xc4b9ac,Tex.Brick,w/1.109,h/.883,.867,.949)
+    g.pin(0,base+.25,.097,w+.322,.499,.419,p.granite,Tex.Blocks,w/2.82,.328)
+    if(lod){
+       g.pin(0,crown-.086,.106,w+.287,.149,.433,p.stone,Tex.Granite)
+       for(const s of [-1,1])g.pin(s*(w*.5+.058),base+h*.5,.216,.193,h,.114,0xada59a,Tex.Brick,.151,h/.895)
+    }
+    return
+ }
  if(gallery&&court&&side===(b.orientation===0?2:0))return
  if(raisedRoom(b)||b.form==='rearRange')return rearFace(g,b,xs,side,base,crown,lod)
  if(b.form==='kitchen'||b.form==='cookRange')return kitchenFront(g,b,xs,side,base,crown,lod)
@@ -375,12 +404,25 @@ function infill(g:Brush,b:Building,f:Frame,xs:number[],side:number,lod:Level,pla
 }
 export function frame(g:Brush,b:Building,f:Frame,lod:Level){
  const {x,z,base,crown,eave,mode}=f
- const plain=isPlain(b),hero=b.tier==='A',h=crown-base,c=columnD(b,h)*(b.structure==='gate'&&mode==='upper'&&b.form==='stacked'?.852:1)
+ const portal=b.form==='portal'
+ const plain=isPlain(b),hero=b.tier==='A',h=crown-base,c=mode==='upper'&&b.survey?.upperPost?b.survey.upperPost:columnD(b,h)*(b.structure==='gate'&&mode==='upper'&&(b.form==='stacked'||portal)?.852:1)
  const w=x.at(-1)!-x[0],d=z.at(-1)!-z[0]
  const rich=hero||b.bracket==='dapo'
  const gallery=mode==='gallery',pass=mode==='passage'
  const bare=gallery&&!rich&&b.form!=='cloister'||mode==='shed'||plain||b.form==='office'
- if(pass&&lod)openings(g,b,x,base,crown,c,lod)
+ if(pass&&b.survey?.passages&&!f.face){
+   const [first,n]=b.survey.passages
+   for(let j=0;j<x.length-1;j++)if(j<first||j>=first+n){
+     const w=x[j+1]-x[j],m=(x[j]+x[j+1])/2
+     for(const side of [-1,1]){
+        const z=side*(d/2-.117)
+        g.box(m,base+h*.5,z,w,h,.254,0x9b3624,Tex.RedPlanks,w/2,1)
+        g.pin(m,base+.23,z,w,.46,.339,0xd4c1a7,Tex.Blocks)
+        if(lod)for(let k=1;k<5;k++)g.pin(m,base+k*h/5,z,w,.133,.385,p.red2,Tex.Wood)
+     }
+   }
+ }
+ if(pass&&lod&&!f.customPosts)openings(g,b,x,base,crown,c,lod)
  if(!lod&&b.form==='cloister'){
     const side=b.orientation===0?-1:1
     for(const u of x)g.pin(u,base+h*.5,side*d*.5,c,h,c,p.red)
@@ -388,8 +430,8 @@ export function frame(g:Brush,b:Building,f:Frame,lod:Level){
  if(lod&&b.form==='cloister'&&b.bays[1]===2){
     for(const u of x)column(g,u,0,base,h,c,false,lod)
  }
- if(lod&&(pass||b.open&&b.form!=='covered'))for(const u of x){
-   for(const v of z.slice(1,-1))column(g,u,v,base,h,c,plain,lod,b.id==='만세문')
+ if(lod&&!f.customPosts&&(pass||b.open&&b.form!=='covered'))for(const u of x){
+   if(!portal||u!==x[0]&&u!==x.at(-1))for(const v of z.slice(1,-1))column(g,u,v,base,h,c,plain,lod,buk&&b.id==='만세문',false,false,b.survey?.postBase)
    g.pin(u,crown-.021,0,c*.756,c*.826,d+.144,plain?p.darkwood:p.red2)
  }
  if(lod&&b.form==='covered'){
@@ -440,24 +482,26 @@ export function frame(g:Brush,b:Building,f:Frame,lod:Level){
        }
     }
  }else if(mode==='banquet')g.floor(0,crown+.074,0,w+.136,d+.14,wh,Tex.CofferHigh,52,43)
- else if(lod&&h>.12)g.floor(0,crown+.074,0,w+.136,d+.14,plain?p.cedar:p.deep,Tex.Wood,w*.35,d*.38)
+ else if(lod&&h>.12&&!b.survey?.openTruss)g.floor(0,crown+.074,0,w+.136,d+.14,plain?p.cedar:p.deep,Tex.Wood,w*.35,d*.38)
  for(let i=0;i<4;i++){
    const lateral=!!(i%2),reverse=i===1||i===2
    let xs=lateral?z:x
    if(reverse)xs=xs.slice().reverse().map(x=>-x)
    const dx=lateral?d:w
    frontage(g,b,w,d,i)
-   infill(g,b,f,xs,i,lod,plain,c)
-   if(lod&&(b.form!=='housewall'||i!==0))for(let j=0;j<xs.length;j++){
-      if(lateral&&(j===0||j===xs.length-1))continue
+   if(lateral&&b.survey?.abut===(i===1?1:-1))continue
+   if(f.face)f.face(g,b,f,xs,i,lod,c)
+   else infill(g,b,f,xs,i,lod,plain,c)
+   if(lod&&!f.customPosts&&(b.form!=='housewall'||i!==0))for(let j=0;j<xs.length;j++){
+      if(lateral&&(j===0||j===xs.length-1||portal&&pass&&b.stories===2))continue
       if(courtLoft(b)&&i===(b.id==='융문루'?2:1)&&j===1)continue
       if(raisedRoom(b))g.pin(xs[j],base+h*.5,0,c,h+.014,c,0xa9693b,Tex.Wood,1.16,1.82)
-      else if(chamber(b)||b.form==='covered'||b.id==='만세문')chamberPost(g,b,xs[j],base,h,c,lod,b.form==='innerLoft'||b.form==='twinLink'||(b.id==='강녕전'||b.id==='자경전'||b.form==='twinHall')&&(lateral||j===0||j===xs.length-1))
+      else if(chamber(b)||b.form==='covered'||buk&&b.id==='만세문')chamberPost(g,b,xs[j],base,h,c,lod,b.form==='innerLoft'||b.form==='twinLink'||(b.id==='강녕전'||b.id==='자경전'||b.form==='twinHall')&&(lateral||j===0||j===xs.length-1))
       else if(mode==='banquet')squarePost(g,xs[j],0,base,h,.438)
-      else column(g,xs[j],0,base,h,c,plain,lod,bare,rich,mode==='upper'||mode==='loft')
+      else column(g,xs[j],0,base,h,c,plain,lod,bare||f.square,rich,mode==='upper'||mode==='loft'||raisedDeck(b),b.survey?.postBase)
    }
    if(lateral&&(b.survey?.roofJoints?.[i===1?1:0]||b.form==='inset'))continue
-   if(lod||rich) supports(g,b,xs,dx,crown,eave,c,lod,plain,lateral)
+   if(lod||rich)(f.support??supports)(g,b,xs,dx,crown,eave,c,lod,plain,lateral)
    else g.quad([-dx/2,crown,0],[dx/2,crown,0],[dx/2,eave+.162,0],[-dx/2,eave+.162,0],plain?p.darkwood:p.deep)
    if(b.form==='geon'||b.form==='wing'){
       homeTablet(g,b,xs,i,crown,lod)
@@ -470,6 +514,10 @@ export function frame(g:Brush,b:Building,f:Frame,lod:Level){
         if(!plate)g.pin(nameWidth*s*.523,y+nameWidth*.156,outset-.018,.281,.124,.119,wh,Tex.ScrollEnd)
       }
       sign(g,b,y,outset,nameWidth,lod,horizontal)
+      for(const [x,hanja] of b.survey?.boards??[]){
+         if(lod===2)for(const s of [-1,1])g.pin(x+nameWidth*s*.39,y+.029,outset/2,.113,.183,outset,p.red2)
+         sign(g,{...b,hanja},y,outset,nameWidth,lod,x)
+      }
    }
  }
  g.origin(b)
@@ -480,14 +528,14 @@ function* raisedFrame(g:Brush,b:Building,x:number[],z:number[],lod:Level){
  const h=b.columnHeight,crown=base+h
  const w=x.at(-1)!*2,d=z.at(-1)!*2,e=overhang(b)
  const s=b.survey
- const lower=s?.eave??(gwang?10.98:crown+1.853)
- const upper=s?.upperBase??(gwang?13.262:lower+(top-lower)*.246)
- const ec=s?.upperCrown??(gwang?15.215:upper+(top-upper)*.285)
- const eave=s?.upperEave??(gwang?16.968:ec+1.763)
+ const free=top-crown,lower=s?.eave??(buk?gwang?10.98:crown+1.853:crown+min(free*.169,b.rank>=3?1.576:1.069))
+ const upper=s?.upperBase??(gwang?13.262:lower+(top-lower)*(buk?.246:.214))
+ const ec=s?.upperCrown??(gwang?15.215:upper+(top-upper)*(buk?.285:.361))
+ const eave=s?.upperEave??(buk?gwang?16.968:ec+1.763:ec+min(1.813,(top-ec)*.348))
  const [W,D]=s?.upper??[w*(gwang?.843:.811),d*(gwang?.683:.698)]
- frame(g,b,{x,z,base,crown,eave:lower,mode:gwang?'upper':tall?'hall':'passage'},lod)
+ frame(g,b,{x,z,base,crown,eave:lower,mode:gwang?'upper':tall||b.structure!=='gate'?'hall':'passage'},lod)
  yield
- roof(g,b,{w,d,y:lower,top:upper+.19,e,skirt:[W-.193,D-.18],...(tall?{up:.93,sweep:1.18}:gwang?{up:1.11,sweep:.494}:gate?{up:1.029,sweep:.449,spring:.479}:{})},lod)
+ roof(g,b,{w,d,y:lower,top:upper+.19,e,natural:isPlain(b),skirt:[W-.193,D-.18],...(tall?{up:.93,sweep:1.18}:gwang?{up:1.11,sweep:.494}:gate?{up:1.029,sweep:.449,spring:.479}:{})},lod)
  yield
  // The upper gallery of Geunjeongjeon moves in by one outer post diameter plus the
  // projecting sill. The inner four axes stay in line with the tall ground-storey posts.
@@ -495,7 +543,7 @@ function* raisedFrame(g:Brush,b:Building,x:number[],z:number[],lod:Level){
  const upx=align(x,w,W),upz=align(z,d,D)
  frame(g,b,{x:upx,z:upz,base:upper-.047,crown:ec,eave,mode:'upper',sign:true},lod)
  yield
- roof(g,b,{w:W,d:D,y:eave,top,e:tall?4.25:gwang?2.87:2.58,...(tall?{up:1.43,sweep:.98,gable:.411,inset:.466,spring:.511}:gate?{up:.973,sweep:.412,spring:.49,inset:1.139}:{})},lod)
+ roof(g,b,{w:W,d:D,y:eave,top,e:buk?tall?4.25:gwang?2.87:2.58:s?.upperOverhang??e*.883,natural:isPlain(b),...(tall?{up:1.43,sweep:.98,gable:.411,inset:.466,spring:.511}:gate?{up:.973,sweep:.412,spring:.49,inset:1.139}:{})},lod)
 }
 export function* timber(g:Brush,b:Building,lod:Level){
  const x=span(b.grid[0]),z=b.form==='covered'?[-b.depth/2,b.depth/2]:span(b.grid[1])
@@ -509,7 +557,7 @@ export function* timber(g:Brush,b:Building,lod:Level){
  else platform(g,b,lod)
  if(lod)yield
  if(b.stories===2&&b.form!=='banquet')return yield* raisedFrame(g,b,x,z,lod)
- const {hi,eave,r}=facade(b)
+ const {hi,eave,r,lift}=facade(b)
  if(b.form==='twinLink'){
     const base=b.survey!.lowerFloor!
     frame(g,b,{x,z,base,crown:base+b.columnHeight,eave,mode:'hall'},lod)
@@ -537,7 +585,7 @@ export function* timber(g:Brush,b:Building,lod:Level){
     return
  }
  const mode:Mode=stone?'open':b.structure==='gate'?'passage':b.open?'open':b.structure==='corridor'?'gallery':b.structure==='service'?'shed':b.form==='loft'?'loft':'hall'
- const loft=mode==='loft'&&b.height>5.59
+ const loft=buk&&mode==='loft'&&b.height>5.59
  const base=loft?loftFloor(b):r
  const h=loft?b.height-2.836:hi
  const e0=loft?h+.828:eave
@@ -551,7 +599,7 @@ export function* timber(g:Brush,b:Building,lod:Level){
     }
     g.origin(b)
  }
- frame(g,b,{x,z,base,crown:h,eave:e0,mode,sign:!courtLoft(b)&&(stone||b.form==='office'||!(mode==='gallery'||mode==='shed'||mode==='open'))},lod)
+ frame(g,b,{x,z,base,crown:h,eave:e0,mode,sign:!courtLoft(b)&&(stone||b.form==='office'||!buk&&b.structure==='pavilion'||!(mode==='gallery'||mode==='shed'||mode==='open'))},lod)
  if(lod)yield
  if(b.survey?.sharedRoof)return
  if(b.survey?.roofAcross){
@@ -561,10 +609,18 @@ export function* timber(g:Brush,b:Building,lod:Level){
     g.origin(b)
     return
  }
+ // A lean-to meeting a taller plank wall has no exposed verge there.
+ if(b.survey?.abut){
+    const [u,v]=at(b,-.128*b.survey.abut)
+    g.set(u,0,v,b.orientation*rad)
+    roof(g,b,{w:w-.256,d,y:e0,top:b.height+lift,e,natural},lod)
+    g.origin(b)
+    return
+ }
  // Okhoru is a separate named floor at the end of the same roof.
  const ext=b.survey?.roofExtension?known(b.survey.roofExtension).width:0
  if(ext)g.set(b.center[0]+ext*.5,0,b.center[1],b.orientation*rad)
- roof(g,b,{w:w+ext,d,y:e0,top:b.height,e,ridge:b.ridge,natural,...(stone?{sweep:.432,up:.781}:{})},lod)
+ roof(g,b,{w:w+ext,d,y:e0,top:b.height+lift,e,ridge:b.ridge,natural,...(stone?{sweep:.432,up:.781}:{})},lod)
  if(ext)g.origin(b)
 }
 

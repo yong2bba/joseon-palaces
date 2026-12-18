@@ -1,0 +1,300 @@
+{
+  "prefix": "/joseon-palaces/",
+  "entry": "deoksugung/",
+  "scene": "deoksugung",
+  "links": [
+    [
+      "경복궁",
+      "/joseon-palaces/gyeongbokgung/"
+    ],
+    [
+      "창덕궁",
+      "/joseon-palaces/changdeokgung/"
+    ],
+    [
+      "창경궁",
+      "/joseon-palaces/changgyeonggung/"
+    ],
+    [
+      "경희궁",
+      "/joseon-palaces/gyeonghuigung/"
+    ]
+  ],
+  "query": "?test=bench",
+  "metadata": {
+    "title": "덕수궁 산책 · 대한제국의 궁궐을 걷다",
+    "ogTitle": "덕수궁 산책 · 대한제국의 궁궐을 걷다",
+    "url": "https://yong2bba.github.io/joseon-palaces/deoksugung/",
+    "ogDescription": "1910년 무렵 덕수궁을 선비와 함께 3차원으로 거닐어 보세요. 석조전의 돌기둥과 정관헌의 베란다, 중명전과 선원전이 있던 정동 언덕까지 둘러볼 수 있습니다.",
+    "description": "1910년 무렵 덕수궁을 선비와 함께 3차원으로 거닐어 보세요. 석조전의 돌기둥과 정관헌의 베란다, 중명전과 선원전이 있던 정동 언덕까지 둘러볼 수 있습니다.",
+    "debug": false,
+    "bench": false,
+    "font": "loaded"
+  },
+  "movement": {
+    "initial": "226.165 53.650 -1.527",
+    "moved": "225.569 53.624 -1.527"
+  },
+  "distance": "597 m",
+  "arrived": "선원전",
+  "ofl": {
+    "page": "/joseon-palaces/fonts/OFL.html",
+    "path": "/joseon-palaces/fonts/OFL.txt",
+    "status": 200,
+    "license": true,
+    "exact": true,
+    "inlineIcon": true,
+    "fits": true,
+    "scriptFree": true
+  },
+  "fontWait": {
+    "held": {
+      "draws": 0,
+      "ready": null,
+      "status": "현판 글꼴을 불러오고 있습니다",
+      "progress": 0
+    },
+    "final": {
+      "before": 0,
+      "total": 447,
+      "progress": [
+        0,
+        10,
+        12,
+        14,
+        20,
+        21,
+        23,
+        39,
+        46,
+        47,
+        49,
+        51,
+        52,
+        56,
+        58,
+        61,
+        69,
+        70,
+        86,
+        99,
+        100
+      ],
+      "stone": {
+        "workers": 3,
+        "received": 224,
+        "unique": 224,
+        "bytes": 24506262,
+        "failures": []
+      }
+    }
+  },
+  "assets": [
+    {
+      "name": "THIRD_PARTY_LICENSES.txt",
+      "initial": false,
+      "bytes": 5542,
+      "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541"
+    },
+    {
+      "name": "assets/censer-D3lqC1zh.js",
+      "initial": true,
+      "bytes": 14263,
+      "sha256": "6c446665286583c9e9daa3b2dbc54409da12cc006b480d76201c43b837f55599"
+    },
+    {
+      "name": "assets/cut-BnQVlFlJ.js",
+      "initial": true,
+      "bytes": 5895,
+      "sha256": "8f1f67d7bb1f45902031a53365a34198e10f16de3f096091fc690091d2fdd175"
+    },
+    {
+      "name": "assets/deoksugung-DlbcyeBB.js",
+      "initial": true,
+      "bytes": 95460,
+      "sha256": "be825cd2b1a5126c2fc37f37a4c72b8fcc436671820f27b0315c20fc46604fbf"
+    },
+    {
+      "name": "assets/deoksugung-KQPv2PV-.js",
+      "initial": true,
+      "bytes": 550038,
+      "sha256": "0c34d633392079c30d11a17a288638eb0702585d4fc3bdeb4e87d1f366309694"
+    },
+    {
+      "name": "assets/deoksugung.worker-D4lXx79m.js",
+      "initial": true,
+      "bytes": 62,
+      "sha256": "beea4ed2e4eb5891bc208f37ea91f1092066336133f4c341f7806c15aa1d2888"
+    },
+    {
+      "name": "assets/directions-BoiDnPnw.js",
+      "initial": false,
+      "bytes": 2928,
+      "sha256": "d8634676af683d4ea6548688d82ff0e548cb753b4013a27d8d1ae7afce3a7c32"
+    },
+    {
+      "name": "assets/groves-DE2eycNy.js",
+      "initial": true,
+      "bytes": 103853,
+      "sha256": "a2cd75d7fca149f9f029baba2732013093ce45c25e191b14097ad93e968a6bb3"
+    },
+    {
+      "name": "assets/index-CUqMh9n8.js",
+      "initial": true,
+      "bytes": 207394,
+      "sha256": "b98257f5f6123ecb1bcb8b27364cf00d8217e9fafee2105175d41502f206490b"
+    },
+    {
+      "name": "assets/index-Dp4ps-oD.css",
+      "initial": true,
+      "bytes": 15558,
+      "sha256": "db67822d20eb7972df352940c4959a09e2394d4bc0a47f9241b94bda80385014"
+    },
+    {
+      "name": "assets/inscriptions-C69siAOz.woff2",
+      "initial": true,
+      "bytes": 104704,
+      "sha256": "6b4559986ea476856de57ed1687eba873e85e1e899d1f0ea74c1c3d9ec6d20ab"
+    },
+    {
+      "name": "assets/itinerary-C1TNLrrG.js",
+      "initial": true,
+      "bytes": 206,
+      "sha256": "20a53082b0d375492cc89fb93f0380a5e556ca80287b545870cd0e78537d5667"
+    },
+    {
+      "name": "assets/lettering-CvIhSRdJ.js",
+      "initial": true,
+      "bytes": 14193,
+      "sha256": "8fcf9dbcfd0d84adc1fd054d8160f2a25124a8a633882f0a4c3a8b65d5a895ce"
+    },
+    {
+      "name": "assets/measure-DQB7XmrM.js",
+      "initial": true,
+      "bytes": 221,
+      "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31"
+    },
+    {
+      "name": "assets/paths-UVk-i_8h.js",
+      "initial": false,
+      "bytes": 152393,
+      "sha256": "8bed742bbc258799fc77c6f1ee670ff4aa5c0fd956d1f8c91159ef4f412ea638"
+    },
+    {
+      "name": "assets/phoenix-CKFLSNYY.js",
+      "initial": true,
+      "bytes": 7922,
+      "sha256": "2bed9bf79a348aa5fdb40512e4d52aeaaab483e11d639b3ce4431eac01581e9a"
+    },
+    {
+      "name": "assets/plan-C4sO87j9.js",
+      "initial": true,
+      "bytes": 4466,
+      "sha256": "3719e06f0b06d57fa9ad0d621454266b323c6791c0f73bca0243fe0e11748639"
+    },
+    {
+      "name": "assets/preload-helper-DUTjbZNf.js",
+      "initial": true,
+      "bytes": 1732,
+      "sha256": "e2faa62aa611967c75e29a5cd2cbc3c6d06a9a3086c8aaa99cb2bd8ae3015886"
+    },
+    {
+      "name": "assets/rare-y3TVdpBl.woff2",
+      "initial": true,
+      "bytes": 1052,
+      "sha256": "7b759248a0652881340678fe80ecebf7f53cebfa1de1236d07e76731cde2072b"
+    },
+    {
+      "name": "assets/routes-B61FF1_7.js",
+      "initial": true,
+      "bytes": 715,
+      "sha256": "6459534c48cf4c31282021758bba55d61079d0b1e726901e0332d74a1d1d1460"
+    },
+    {
+      "name": "assets/stag-D1VVYjCt.js",
+      "initial": true,
+      "bytes": 62405,
+      "sha256": "be54617acd1a83d8dc2bcd4ef90624542c998a803e69d3e56476a6d31dafcd6e"
+    },
+    {
+      "name": "assets/stone-DbqwWquH.js",
+      "initial": true,
+      "bytes": 261464,
+      "sha256": "a295c728b79414d07ce6bd53e318b4c32421ba07904d638abb230e9b2298f5fa"
+    },
+    {
+      "name": "assets/stone.worker-DovHkoMm.js",
+      "initial": true,
+      "bytes": 415,
+      "sha256": "349f6d92c1bd23e04da8fdbc5b6b88663727c1ba64f8552d4b1a91cfe193b2b0"
+    },
+    {
+      "name": "assets/sundial-CDIptoyi.js",
+      "initial": true,
+      "bytes": 14137,
+      "sha256": "97c5e5c0c72afbe8353bb891c35974f881a20b9e7b5c223c67838abac4288df0"
+    },
+    {
+      "name": "assets/three-B_vQijdj.js",
+      "initial": true,
+      "bytes": 537244,
+      "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11"
+    },
+    {
+      "name": "assets/tile-art-BfrdaHg2.js",
+      "initial": true,
+      "bytes": 5087,
+      "sha256": "afaa80a68336d07ed2778220ff0c6ceeed199595bde94e298547a9ae59712b1c"
+    },
+    {
+      "name": "assets/timber-BaRZ1ICX.js",
+      "initial": true,
+      "bytes": 221313,
+      "sha256": "7dbe7716215ae992916287b6d5d20f9dc1ad7c07fd80f656c0e589e1b0b24467"
+    },
+    {
+      "name": "assets/treads-BNt37sCC.js",
+      "initial": true,
+      "bytes": 4627,
+      "sha256": "ecd34ec24d018e2386116f1d439f601c5d94cad897ab664e55953f0f8d6a0dae"
+    },
+    {
+      "name": "assets/twin-dragons-BjQ2lsIy.js",
+      "initial": true,
+      "bytes": 8748,
+      "sha256": "ff580760e32325e91e4a2852c3a22e38dc6bd82559c7f432d08304f9be555dc6"
+    },
+    {
+      "name": "assets/wind-oF5RX3Bo.js",
+      "initial": true,
+      "bytes": 27957,
+      "sha256": "86b65e82edbfa7ac7f9e878f6e0ea87eaaebc56bb7f520ea81b465d5d026a26e"
+    },
+    {
+      "name": "deoksugung/index.html",
+      "initial": true,
+      "bytes": 14215,
+      "sha256": "86d67c72bb4277d479d8f67d8cb4bc28052ee7f819e842273cbe8d14a541347f"
+    },
+    {
+      "name": "fonts/OFL.html",
+      "initial": false,
+      "bytes": 6225,
+      "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489"
+    },
+    {
+      "name": "fonts/OFL.txt",
+      "initial": false,
+      "bytes": 4395,
+      "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b"
+    },
+    {
+      "name": "fonts/WenKai-OFL.txt",
+      "initial": false,
+      "bytes": 5171,
+      "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0"
+    }
+  ],
+  "rejected": [],
+  "externalRequests": 0
+}

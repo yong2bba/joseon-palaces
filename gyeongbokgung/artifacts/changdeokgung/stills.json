@@ -1,0 +1,391 @@
+[
+  {
+    "file": "artifacts/changdeokgung/donhwamun.png",
+    "title": "돈화문 진입로",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "돈화문",
+    "pos": [
+      -112.82,
+      0,
+      199.082
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/injeongjeon.png",
+    "title": "인정전 마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "인정전",
+    "pos": [
+      -1.72,
+      0.677,
+      44.3
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/geumcheongyo.png",
+    "title": "금천교",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "금천교",
+    "pos": [
+      -112.321,
+      0,
+      103.969
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/jinseonmun.png",
+    "title": "진선문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "진선문",
+    "pos": [
+      -83.39,
+      0,
+      99.934
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/injeongmun.png",
+    "title": "인정문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "인정문",
+    "pos": [
+      1.46,
+      0,
+      89.58
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/seonjeongjeon.png",
+    "title": "선정전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "선정전",
+    "pos": [
+      45.78,
+      0,
+      -1.43
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/huijeongdang.png",
+    "title": "희정당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "희정당",
+    "pos": [
+      108.891,
+      0,
+      -7.933
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/daejojeon.png",
+    "title": "대조전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "대조전",
+    "pos": [
+      123.084,
+      1.677,
+      -54.067
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/이문원.png",
+    "title": "이문원",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "이문원",
+    "pos": [
+      -138.016,
+      0.099,
+      43.196
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/buyongji.png",
+    "title": "부용정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "부용정",
+    "pos": [
+      199.851,
+      9.9,
+      -239.236
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/juhamnu.png",
+    "title": "주합루",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "주합루",
+    "pos": [
+      196.419,
+      9.9,
+      -247.911
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/애련정.png",
+    "title": "애련정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "애련정",
+    "pos": [
+      220.486,
+      12.87,
+      -378.152
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/jondeokjeong.png",
+    "title": "존덕정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "존덕정",
+    "pos": [
+      223.187,
+      20.86,
+      -494.333
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/cheonguijeong.png",
+    "title": "청의정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "청의정",
+    "pos": [
+      159.618,
+      34.691,
+      -772.176
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/yeonganmun.png",
+    "title": "영안문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "영안문",
+    "pos": [
+      177.341,
+      0,
+      -14.32
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/map.png",
+    "title": "전체 지도",
+    "mode": "지도",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/map-route.png",
+    "title": "돈화문에서 홍화문까지 도보 안내",
+    "mode": "경로",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/overview.png",
+    "title": "창덕궁 전경",
+    "mode": "기록용 평행 투영",
+    "width": 1932,
+    "height": 1502,
+    "viewport": [
+      1288,
+      1001
+    ],
+    "eye": [
+      516.1650155337588,
+      615.04,
+      1030.6811492426611
+    ],
+    "look": [
+      125,
+      25,
+      -252
+    ],
+    "widthMetres": 853
+  },
+  {
+    "file": "artifacts/changdeokgung/district.png",
+    "title": "궐내각사와 인정전 앞의 꺾인 길",
+    "mode": "기록용 평행 투영",
+    "width": 2064,
+    "height": 1404,
+    "viewport": [
+      1376,
+      936
+    ],
+    "eye": [
+      266.84092338460783,
+      1132.44,
+      1364.584924865983
+    ],
+    "look": [
+      7,
+      6,
+      49
+    ],
+    "widthMetres": 345
+  },
+  {
+    "file": "artifacts/changdeokgung/iphone-portrait.png",
+    "title": "인정전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "인정전",
+    "pos": [
+      -1.72,
+      0.677,
+      44.3
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/iphone-landscape.png",
+    "title": "인정전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "인정전",
+    "pos": [
+      -1.72,
+      0.677,
+      44.3
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/iphone-other-portrait.png",
+    "title": "부용정 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "부용정",
+    "pos": [
+      199.851,
+      9.9,
+      -239.236
+    ]
+  },
+  {
+    "file": "artifacts/changdeokgung/iphone-other-landscape.png",
+    "title": "부용정 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "부용정",
+    "pos": [
+      199.851,
+      9.9,
+      -239.236
+    ]
+  }
+]

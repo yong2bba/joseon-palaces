@@ -1,4 +1,4 @@
-import {known,mix,random,tau,type V3} from '../plan'
+import {byId,mix,random,tau,type V3} from '../plan'
 import {isles,waterShapes} from '../sections'
 import {Brush,unit} from './brush'
 import {Tex,tint} from './paint'
@@ -6,7 +6,7 @@ import {Tex,tint} from './paint'
 const {cos,sin,abs,hypot,max}=Math
 const pool=waterShapes.find(q=>q.g.name==='향원지')!
 export const hyangwonIsland=isles.find(q=>q.circle&&q.w>10)!
-const bridge=known('취향교')
+const bridge=byId.get('취향교')!
 
 // The early photographs show irregular vertical logs at the island edge.
 // Leave both the landing and the approach to the steps free of planting.

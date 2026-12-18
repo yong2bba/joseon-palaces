@@ -61,11 +61,12 @@ export function clayArm(g:Brush,x:number,y:number,z:number,scale:number,fine:boo
 
 // A five-roll tile fan, except for the short run on 3-5. A shallow
 // curve at the corners raises the outside tips above the centre.
-const pans=[4,5,6,14].map(n=>carving(n===14?'십장생 처마':n===6?'편전 연통 기와':'아미산 처마 '+n,(g,fine)=>{
+export function tileFan(n:number,name:string,square=n===6){
+ return carving(name,(g,fine)=>{
    const w=n===14?4.082:1
    const T=(x:number,z:number,dy=0):V3=>n===14?
       [x*(1-.089*z),.077+.026*(x*2/w)**6+z*.302+dy,.857-.672*z]:
-      n===6?[x*(1-.76*z),.077+.046*(x*2)**4+z*.257+dy,.5-.38*z]:
+      square?[x*(1-.76*z),.077+(n===6?.046:.088)*(x*2)**4+z*.257+dy,.5-.38*z]:
       [x*(1-.525*z),.077+.049*(x*2)**2+z*.257+dy,.866-.455*z]
    const m=fine?8:3,steps=fine?4:2
    for(let i=0;i<n+1;i++){
@@ -134,7 +135,9 @@ const pans=[4,5,6,14].map(n=>carving(n===14?'십장생 처마':n===6?'편전 연
          g.set()
       }
    }
-},11))
+ },11)
+}
+const pans=[4,5,6,14].map(n=>tileFan(n,n===14?'십장생 처마':n===6?'편전 연통 기와':'아미산 처마 '+n))
 export function panTiles(g:Brush,w:number,y:number,n:number,fine:boolean,angle=0){
    const shape=pans[n===14?3:n-4]
    g.part(fine?shape.near:shape.far,0,y,0,w,1,w,0xffffff,Tex.White,1,1,angle)

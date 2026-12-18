@@ -315,13 +315,24 @@ export function makeLeg(mat:THREE.Material,side:number){
     const a=place(from),b=swing?place(from+length):a
     const h=clamp(b.level-a.level,-.36,.36),move=smoothstep(0,1,swing)
     const lift=sin(PI*swing),bias=clamp(h*3,-1,1)*lift*lift
-    const forward=mix(a.v,b.v,move-.127*bias)+.087*m+(1-k)*(angle>0?.119:-.074)
+    let forward=mix(a.v,b.v,move-.127*bias)+.087*m+(1-k)*(angle>0?.119:-.074)
     let support=-1
-    for(const [x,y,z] of sole){
-       const v=z*k+y*m
-       const up=surface?surface(u+x*cy+v*sy,forward+v*cy-x*sy):0
-       const rise=clamp(up,-.27,.46)
-       support=Math.max(support,rise-y*k+z*m)
+    // On the way down a sloping relief can end at a vertical riser.
+    // If the entire shoe has crossed that edge before the hips, limiting
+    // ankle extension alone would leave the stance foot suspended.
+    // Shorten just this landing until the sole can reach the upper lip.
+    for(let attempt=0;attempt<7;attempt++){
+       let contact=-1
+       support=-1
+       for(const [x,y,z] of sole){
+          const v=z*k+y*m
+          const up=surface?surface(u+x*cy+v*sy,forward+v*cy-x*sy):0
+          const rise=clamp(up,-.27,.46)
+          support=Math.max(support,rise-y*k+z*m)
+          contact=Math.max(contact,up-y*k+z*m)
+       }
+       if(swing||support-contact<.001||attempt===6)break
+       forward*=.79
     }
     const airborne=mix(a.level,b.level,move+.197*bias)+.087
        +strength*lift*(.094+.343*abs(h))

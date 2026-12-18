@@ -21,7 +21,7 @@ function hat(h:Local,fine:boolean,wide:boolean){
    h.pen(.007,[0,.144,0,.084],[0,.221,-.006,.025])
    if(fine)h.oval(0,.155,0,.105,.029,.102,.013,0,-.078)
 }
-function face(h:Local,fine:boolean,monk=false){
+export function face(h:Local,fine:boolean,monk=false){
    // Brow and projecting cheekbones. The hat, nose and chin must
    // each break the outline on the narrow side elevation.
    h.oval(0,-.011,0,.131,.152,.128,.036)
@@ -124,7 +124,7 @@ const monkey=carving('잡상 2 손행자',(g,fine)=>{
    })
 },10.5)
 
-function animalFace(h:Local,fine:boolean,muzzle:number,ear:number,crest=false){
+export function animalFace(h:Local,fine:boolean,muzzle:number,ear:number,crest=false){
    h.oval(0,0,0,.13,.141,.141,.035)
    h.oval(0,-.023,.093,.119,.095,muzzle,.021)
    h.oval(0,-.01,muzzle+.053,.083,.054,.068,.007)
@@ -316,7 +316,7 @@ function crouch(type:'등굽이'|'줄무늬'|'삼각'|'앉은상'|'갈기'){
 const bent=crouch('등굽이'),stripes=crouch('줄무늬'),triangle=crouch('삼각'),closed=crouch('앉은상'),curlBack=crouch('갈기')
 
 // Width, height and extent along the ridge, in mm (plates excluded).
-type Doll=[typeof master,number,number,number]
+export type Doll=[typeof master,number,number,number]
 const geun:Doll[]=[
    [master,250,362,227],[monkey,115,317,294],[turned,80,320,279],[high,111,324,234],
    [low,70,279,244],[chest,80,323,327],[ears,90,323,238]
@@ -333,7 +333,9 @@ const council:Doll[][]=[
    [geun[0],[stripes,88,315,281],geun[2],[closed,92,274,258],[triangle,85,297,244],
       [triangle,83,306,234],[curlBack,88,293,266]]
 ]
-export function ridgeFigures(b:Building,x:number,z:number){
+export const subjects={master,monkey,horse,turned,low,high,bent,chest,ears,stripes,triangle,closed,curlBack}
+export function ridgeFigures(b:Building,x:number,z:number):Doll[]{
+   if(b.survey?.figures)return b.survey.figures.map(([k,w,h,d])=>[subjects[k],w,h,d])
    if(b.id==='경회루')return lake
    if(b.id==='사정전')return council[(z>0?0:2)+(x>0?0:1)]
    return geun
@@ -359,13 +361,13 @@ const saddle=carving('잡상 받침기와',(g,fine)=>{
       for(let j=0;j<3;j++)g.quad(a[j],b[j],b[j+1],a[j+1],clay,Tex.Granite,.511,.24)
    }
 },8)
-export function japsang(g:Brush,doll:Doll,p:V3,scale:number,angle:number,slope:number,index:number){
+export function japsang(g:Brush,doll:Doll,p:V3,scale:number,angle:number,slope:number,index:number,glaze?:number){
    const [shape,w,h,d]=doll,k=scale*.001
    // The setter on the crest is shorter than the hat and tilted with
    // the fillet. The animals stand vertically on a level bedding.
    const t=Math.max(w*.936,92)*k,u=Math.max(d+35,249)*k,c=cos(angle),s=sin(angle)
    const rise=Math.abs(slope*u)*.494
    g.stamp(saddle.near,p,[t*c,0,-t*s],[0,.067+rise,0],[u*s,-u*slope*.196,u*c],0x625f5b)
-   const ink=index===0?0x7b766a:index%3===1?0x61605c:0x67645d
+   const ink=glaze?0x37655e:index===0?0x7b766a:index%3===1?0x61605c:0x67645d
    g.part(shape.near,p[0],p[1]+.004,p[2],k*w,k*h,k*d,ink,Tex.White,1,1,angle)
 }

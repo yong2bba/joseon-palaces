@@ -1,8 +1,13 @@
+import {flights,land,landEdge,sloping,touchesSlope} from '../land'
+import {gardenGroups} from './gardens'
+import {grade} from './grade'
+import {buk,edition} from '../edition'
+import {extent,holes,buildings} from '../plan'
 import * as THREE from 'three'
 import {finish} from './pixels'
 import polygon, {type Polygon} from 'polygon-clipping'
 import {random,bounds,findGround,grounds,known,len,mix,ring,smoothstep,type V2,type V3} from '../plan'
-import {gateYards,approach,banquetIsland,banquetPond,inlets,lakeLevel,northBeds,pondStones,windStand,gardenStones,gardenSteps,guardians,isles,platforms,rails,waterShapes,wells} from '../sections'
+import {courseLevel,gateYards,approach,banquetIsland,banquetPond,inlets,lakeLevel,northBeds,pondStones,windStand,gardenStones,gardenSteps,guardians,isles,platforms,rails,waterShapes,wells} from '../sections'
 import {unit,Brush,carvingDistance,repeatGroup} from './brush'
 import {carveGuardian} from './guardians'
 import {fan,distantGroves} from './groves'
@@ -15,6 +20,8 @@ import {lakeWater} from './carvings/lake-water'
 import {stores} from '../jars'
 import {jarTerraces} from './jangdok'
 import {well} from './wells'
+import {rank} from './carvings/ranks'
+import {processions} from '../sections'
 import {courtTablets,courtVessels} from './court'
 import {stoneGuardians} from './yeongje'
 import {stair} from './masonry'
@@ -55,25 +62,69 @@ function clean(coords:V2[]){
 }
 export const shore=(()=>{
  const lakes=waterShapes.map(q=>[close(q.r?corners(q.x,q.z,q.w,q.d,q.r):q.g.points)])
- const rivers=grounds.filter(g=>g.kind==='stream'||g.kind==='spring').map(q=>[close(channel(q.points,q.width!))])
- return polygon.union(lakes[0],...lakes.slice(1),...rivers)
+ const rivers=grounds.filter(g=>g.kind==='stream'||g.kind==='spring'&&g.points.length>1).map(q=>[close(channel(q.points,q.width!))])
+ const bodies=lakes.concat(rivers)
+ return bodies.length?polygon.union(bodies[0],...bodies.slice(1)):[]
 })()
 // Only the connected stream reaches Yeongjegyo. Preserve the levels of the
 // two big ponds, their islands, smaller reservoirs and the separate spring.
-const outflow=findGround('stream').find(q=>q.name==='금천')!.points.at(-1)!
-export const geumcheon=shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-outflow[0],z-outflow[1])<4))!
-export const banquetShore=shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-banquetPond.g.points[0][0],z-banquetPond.t)<.001))!
+const outflow=findGround('stream').find(q=>q.name==='금천')?.points.at(-1)
+export const geumcheon=buk&&outflow?shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-outflow[0],z-outflow[1])<4)):undefined
+export const banquetShore=banquetPond?shore.find(q=>q[0].some(([x,z])=>Math.hypot(x-banquetPond.g.points[0][0],z-banquetPond.t)<.001)):undefined
 export const streamLevel=(z:number)=>mix(waterHeight,-1.818,smoothstep(-338,-198,z))
+// A closed pond shares one level all around the shore. Exterior
+// channels follow the banks. Deepen the channel in front of a vaulted
+// bridge instead of filling the barrel almost to the crown.
+const vaulted=buildings.filter(b=>!buk&&b.structure==='bridge'&&
+   (b.form==='gardenArch'||b.name==='옥천교'||b.name==='금천교'&&b.form!=='slab'))
+export function river(z:number,x:number){
+ const profile=courseLevel(x,z)
+ if(profile!==undefined)return profile
+ let depth=-waterHeight
+ for(const b of vaulted){
+    const d=Math.hypot(x-b.center[0],z-b.center[1])
+    const value=b.form==='ansang'?1.998:b.name==='옥천교'?1.22:b.form==='stoneArch'?(b.survey?.deck?.waterDepth??2.115):b.form==='gardenArch'?1.352:1.629
+    depth=Math.max(depth,value*smoothstep(b.width*.5+39,b.width*.5+6,d))
+ }
+ return land(x,z)-depth
+}
+const pools=new Map<Polygon,number>()
+const levels=new Map<typeof waterShapes[number],number>()
+if(!buk)for(const p of shore){
+ const {x,z,w,d}=bounds(p[0])
+ const pool=waterShapes.find(q=>Math.abs(x-q.x)+Math.abs(z-q.z)+Math.abs(w-q.w)+Math.abs(d-q.d)<.1)
+ if(!pool)continue
+ let low=land(x,z)
+ for(let i=1;i<p[0].length;i++){
+    const a=p[0][i-1],b=p[0][i],n=Math.ceil(len(a,b))
+    for(let j=0;j<n;j++)low=min(low,land(mix(a[0],b[0],j/n),mix(a[1],b[1],j/n)))
+ }
+ const level=pool.g.level??(low+waterHeight)
+ pools.set(p,level)
+ levels.set(pool,level)
+}
+export function waterLevel(q:typeof waterShapes[number]){
+ return q===banquetPond?lakeLevel:levels.get(q)??land(q.x,q.z)+waterHeight
+}
+export function waterBody(p:Polygon){
+ const h=pools.get(p)
+ return h===undefined?river:()=>h
+}
 function triangles(outer:V2[],holes:V2[][]){
  const vector=([x,z]:V2)=>new THREE.Vector2(x,z)
  return THREE.ShapeUtils.triangulateShape(outer.map(vector),holes.map(h=>h.map(vector)))
 }
-export function surface(g:Brush,p:Polygon,height:number|((z:number)=>number),col:number,tex:Tex,size:number){
+export function surface(g:Brush,p:Polygon,height:number|((z:number,x:number)=>number),col:number,tex:Tex,size:number){
  const [rim,...holes]=p.map(q=>clean(q.slice(0,-1)))
  if(rim.length<3)return
  const vertices=rim.concat(...holes)
+ if(!buk&&height===river)return grade(g,vertices,triangles(rim,holes),height,col,tex,size)
+ if(sloping&&typeof height==='number'&&[Tex.Earth,Tex.Meadow,Tex.Avenue,Tex.Paving,Tex.White,Tex.Flags,Tex.Basin].includes(tex)){
+    const {l,r,t,b}=bounds(rim)
+    if(touchesSlope(l,t,r,b))return grade(g,vertices,triangles(rim,holes),height,col,tex,size)
+ }
  const start=g.count
- for(const [x,z] of vertices)g.vertex([x,typeof height==='number'?height:height(z),z],[0,1,0],col,tex,x/size,-z/size)
+ for(const [x,z] of vertices)g.vertex([x,typeof height==='number'?height:height(z,x),z],[0,1,0],col,tex,x/size,-z/size)
  for(const [a,b,c] of triangles(rim,holes))g.face(start+a,start+c,start+b)
 }
 // Short granite kerbs mark the three walking strips. Leave the joints
@@ -131,14 +182,75 @@ function innerCourt(g:Brush,a:typeof gateYards[number]){
     tri(A,C,D,unit([0,1,-height/length]))
  }
 }
+// Partition the sloping ground into independently culled meshes. Their
+// edges match the cells of the height field even at a palace boundary.
+function* hillside(){
+ const wall:Polygon=[close(ring),...holes.map(close)]
+ const yard=polygon.union(wall,...(edition.exterior??[]).map(p=>[close(p)]))
+ const size=128
+ const ox=Math.floor(Math.min(landEdge.l,extent.l-52)/size)*size
+ const oz=Math.floor(Math.min(landEdge.t,extent.t-52)/size)*size
+ const east=Math.ceil(Math.max(landEdge.r,extent.r+52)/size)*size
+ const south=Math.ceil(Math.max(landEdge.b,extent.b+52)/size)*size
+ const water=shore.map(p=>({p,...bounds(p[0])}))
+ for(let z=oz;z<south;z+=size)for(let x=ox;x<east;x+=size){
+    const rect=[close(corners(x+size/2,z+size/2,size,size))]
+    const bodies=water.filter(q=>x<q.r&&z<q.b&&x+size>q.l&&z+size>q.t)
+    const patches=bodies.length?polygon.difference(rect,bodies.map(q=>q.p)):[rect]
+    const inner=new Brush(),outer=new Brush()
+    for(const p of polygon.intersection(patches,yard))surface(inner,p,0,0xf0e5cf,Tex.Earth,4.183)
+    for(const p of polygon.difference(patches,yard))surface(outer,p,0,0xe6dcc1,Tex.Meadow,4.183)
+    yield {inner,outer}
+ }
+ const g=new Brush()
+ for(const z of [oz-810,south+810])g.floor((ox+east)*.5,-.032,z,east-ox+3240,1620,0xf0e5cf,Tex.Meadow,(east-ox+3240)/4.183,387)
+ for(const x of [ox-810,east+810])g.floor(x,-.034,(oz+south)*.5,1620,south-oz,0xf0e5cf,Tex.Meadow,387,(south-oz)/4.183)
+ yield {inner:null,outer:g}
+}
+
+// The winding roads cross the water only where there is a bridge.
+// Clip before subdividing. A skew stone court is a polygon, not the
+// axis-aligned rectangle around it.
+function* paving(g:Brush){
+ const paved=new Set(['court','paving','stoneCourt','plaza','yard'])
+ const water=shore.map(p=>({p,...bounds(p[0])}))
+ let i=0
+ for(const a of grounds){
+    const road=a.kind==='path'
+    if(a.kind==='lawn'){
+       surface(g,[close(a.points)],.017,0xd0cda4,Tex.Meadow,3.963)
+       continue
+    }
+    if(a.kind==='paddy'){
+       surface(g,[close(a.points)],.023,0x899b6d,Tex.Basin,4.2)
+       continue
+    }
+    if(!road&&!paved.has(a.kind))continue
+    if(++i%6===0)yield
+    const points=road?channel(a.points,a.width!):a.points
+    const outline=[close(points)]
+    const {l,t,r,b}=bounds(points)
+    const bodies=water.filter(q=>l<q.r&&t<q.b&&r>q.l&&b>q.t)
+    const patches=bodies.length?polygon.difference(outline,bodies.map(q=>q.p)):[outline]
+    const court=a.kind==='court',earth=a.kind==='plaza'||a.kind==='yard'
+    const stone=road&&a.style==='stone'
+    const h=road?(stone?.031:.011):earth?.008:court?.015:.022
+    for(const q of patches){
+       surface(g,q,h,stone?0xeaddc5:road||earth?0xe5cea8:0xd7cfbc,
+          stone?Tex.Avenue:road||earth?Tex.Earth:court?Tex.Flags:Tex.Paving,court?6.08:3.742)
+    }
+ }
+}
 function* ground(g:Brush,exterior:boolean){
  const enclosure=close(ring)
  const gate=close([[-24,-2],[24,-2],[19.4,86.5],[-19.4,86.5]])
- const court=polygon.union([enclosure],[gate])
+ const court=polygon.union([enclosure],...buk?[[gate]]:(edition.exterior??[]).map(p=>[close(p)]))
+ const cols=buk?9:Math.ceil((extent.w+160)/81),rows=buk?13:Math.ceil((extent.d+160)/80)
+ const ox=buk?0:Math.round(extent.x),oz=buk?-366:Math.round(extent.z)
  // Separate cells prevent depth interpolation over kilometre-long triangles.
- for(let j=0;j<13;j++)for(let i=0;i<9;i++){
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
    if(!i)yield
-   const rect=[close(corners((i-4)*81,(j-10)*80-46,81,80))]
+   const rect=[close(corners(ox+(i-(cols-1)*.5)*81,oz+(j-(rows-1)*.5)*80,81,80))]
    const patch=polygon.difference(rect,shore)
    if(!exterior){
       for(const q of polygon.intersection(patch,court))surface(g,q,0,0xf0e5cf,Tex.Earth,4.183)
@@ -147,14 +259,18 @@ function* ground(g:Brush,exterior:boolean){
    }
  }
  if(exterior){
- const w=729/2,t=-886,b=154
- g.floor(0,-.032,t-810,w*10,1620,0xf0e5cf,Tex.Meadow,871,387)
- g.floor(0,-.032,b+840,w*10,1680,0xf0e5cf,Tex.Meadow,871,402)
- for(const s of [-1,1])g.floor(s*(w+730),-.034,(b+t)*.5,1460,b-t,0xf0e5cf,Tex.Meadow,349,249)
+ const w=81*cols/2,t=oz-rows*40,b=oz+rows*40
+ g.floor(ox,-.032,t-810,w*10,1620,0xf0e5cf,Tex.Meadow,871,387)
+ g.floor(ox,-.032,b+840,w*10,1680,0xf0e5cf,Tex.Meadow,871,402)
+ for(const s of [-1,1])g.floor(ox+s*(w+730),-.034,(b+t)*.5,1460,b-t,0xf0e5cf,Tex.Meadow,349,249)
  return
  }
  for(const a of grounds){
     const {x,z,w,d}=bounds(a.points)
+    if(a.kind==='path'){
+       for(const patch of polygon.difference([close(channel(a.points,a.width!))],shore))
+          surface(g,patch,.012,0xe9d4b2,a.style==='stone'?Tex.Paving:Tex.Earth,3.61)
+    }
     if(a.kind==='court'||a.kind==='paving')g.floor(x,.015,z,w,d,0xd7cfbc,a.kind==='court'?Tex.Flags:Tex.Paving,w/(a.kind==='court'?6.08:3.96),d/(a.kind==='court'?6.78:4.42))
     if(a.kind==='avenue'){
        const k=w>d,mid=w*(a.midRatio??.32)
@@ -194,13 +310,46 @@ function retaining(g:Brush,rim:V2[],top:number,bottom:number,col:number,dressed=
  }
 }
 function banks(g:Brush){
- for(const q of shore)for(const p of q)retaining(g,p,.091,q===geumcheon?-2.025:(q===banquetShore?lakeLevel:waterHeight)-.177,0xc6b499,false,q===banquetShore)
+ const cascades=buk?[]:findGround('cascade').map(q=>q.points[0])
+ const rng=random(304)
+ for(const q of shore)for(const p of q){
+    if(!sloping)retaining(g,p,.091,q===geumcheon?-2.025:(q===banquetShore?lakeLevel:waterHeight)-.177,0xc6b499,false,q===banquetShore)
+    else for(let i=1;i<p.length;i++){
+       const a=p[i-1],b=p[i],d=len(a,b),n=Math.ceil(d/2)
+       const point=(j:number):V2=>[mix(a[0],b[0],j/n),mix(a[1],b[1],j/n)]
+       for(let j=0;j<n;j++){
+          const [x,z]=point(j),[u,v]=point(j+1),h=land(x,z),k=land(u,v)
+          const level=pools.get(q),lo=(level??river(z,x))-.283,hi=(level??river(v,u))-.283
+          if(level===undefined&&cascades.some(([X,Z])=>Math.hypot((x+u)/2-X,(z+v)/2-Z)<7.842)){
+             // A mountain stream cuts through granite shoulders. Keep
+             // the continuous closure behind the individual wet stones.
+             g.quad([x,lo,z],[u,hi,v],[u,k+.034,v],[x,h+.034,z],0x706857,Tex.Granite,d/n,.93,.482,1)
+             const count=Math.ceil(d/n/.712)
+             for(let i=0;i<count;i++){
+                const a=(i+.5)/count,r=(u-x)/count,t=(v-z)/count
+                const px=mix(x,u,a),pz=mix(z,v,a),y=mix(h,k,a),low=mix(lo,hi,a)
+                const span=Math.ceil((y-low)/.433)
+                for(let f=0;f<span;f++){
+                   const c=(y-low)/span,w=1.347+rng()*.379
+                   const color=rng()<.242?0x818356:tint(0xbdae98,.78+rng()*.203)
+                   g.stamp('blob',[px,y-(f+.525)*c,pz],[r*w,(k-h)/count*.768,t*w],
+                       [0,c*1.569,0],[-t*count*n*.415/d,0,r*count*n*.415/d],color,Tex.Granite)
+                }
+             }
+             continue
+          }
+          g.quad([x,lo,z],[u,hi,v],[u,k+.08,v],[x,h+.08,z],0xc6b499,Tex.Blocks,d/n/2.64,(h-lo)*.652,.54,1)
+          g.beam([x,h+.03,z],[u,k+.03,v],.34,.18,0xbfb29a,'cube',Tex.Granite)
+       }
+    }
+ }
  for(const q of isles){
-    const island=close(q.circle?corners(q.x,q.z,q.w,q.d,Math.min(q.w,q.d)*.494,12):corners(q.x,q.z,q.w,q.d))
-    const y=q.circle?.24:.18
-    surface(g,[island],y,q.stone?0xb0bf77:0x96ac60,Tex.Moss,3.66)
-    if(q!==hyangwonIsland)retaining(g,island,y+.03,(q.circle?waterHeight:lakeLevel)-.18,0xe1d2b4,true)
-    if(q.circle&&q.w>11.74){
+    const island=q.rim?close(q.rim):close(q.circle?corners(q.x,q.z,q.w,q.d,Math.min(q.w,q.d)*.494,12):corners(q.x,q.z,q.w,q.d))
+    const y=land(q.x,q.z)+(q.circle?.24:.18)
+    if(!buk&&q.stone)surface(g,[island],y,p.granite,Tex.Paving,2.376)
+    else surface(g,[island],y,q.stone?0xb0bf77:0x96ac60,Tex.Moss,3.66)
+    if(!buk||q!==hyangwonIsland)retaining(g,island,y+.03,land(q.x,q.z)+(q.circle?waterHeight:lakeLevel)-.18,0xe1d2b4,true)
+    if(buk&&q.circle&&q.w>11.74){
       g.floor(q.x,y+.018,q.z,11.74,11.15,0xccc1a4,Tex.Paving,3,3)
     }
  }
@@ -245,7 +394,7 @@ function platformsAndWays(g:Brush,where:Court,lod:1|2){
        }
      }
      for(const a of s.ramps)stair(g,a,lod)
-     windStone(g,windStand.x,windStand.z,lod===2)
+     if(windStand)windStone(g,windStand.x,windStand.z,lod===2)
      for(const q of gardenStones)gardenStone(g,q,lod===2)
      continue
    }
@@ -323,13 +472,27 @@ export function* siteSections(light:Daylight){
     for(const _ of f(g))yield fraction
     return place(g,name,shadow)
  }
- yield* staged(g=>ground(g,false),.04,'박석·어도·흙마당',false)
- yield .08
- const outside=yield* staged(g=>ground(g,true),.1,'성 바깥',false)
+ let outside
+ if(buk){
+   yield* staged(g=>ground(g,false),.04,'박석·어도·흙마당',false)
+   yield .08
+   outside=yield* staged(g=>ground(g,true),.1,'성 바깥',false)
+ }else{
+   outside=new THREE.Group()
+   outside.name='성 바깥'
+   root.add(outside)
+   for(const {inner,outer} of hillside()){
+      if(inner?.triangles)place(inner,'구릉과 뜰',false)
+      if(outer.triangles)outside.add(outer.finish(light.material,'바깥 경사면'))
+      yield .06
+   }
+   yield* staged(paving,.1,'어도·포장과 길',false)
+ }
  for(const t of distantGroves(outside,light))yield .12+.04*t
  yield .16
  add(banks,'호안·섬')
  yield .22
+ if(buk){
  root.zones.push({x:hyangwonIsland.x,z:hyangwonIsland.z,range:66,
    detail:add(g=>lotusGarden(g,waterHeight,true),'향원지 연꽃과 호안'),
    far:add(g=>lotusGarden(g,waterHeight,false),'향원지 연꽃과 호안 원경',false)})
@@ -391,13 +554,45 @@ export function* siteSections(light:Daylight){
     const build=(k:1|2)=>add(g=>terraceFigures(g,k,face),'월대 석물 '+['남','북','서','동'][face])
     root.zones.push({x,z,range,detail:build(2),far:build(1)})
  }
+ }else{
+    for(const {x,z,list} of gardenGroups(waterLevel)){
+       const build=(near:boolean)=>add(g=>{for(const shape of list)shape(g,near)},'궁원 석물과 화계')
+       root.zones.push({x,z,range:49,detail:build(true),far:build(false)})
+       yield .29
+    }
+    for(const q of flights){
+       if(q.stone)continue
+       add(g=>{
+          stair(g,q,2)
+          if(q.bare)return
+          const {x,z,w,length:l,bottom,top,angle}=q
+          g.set(x,0,z,angle)
+          for(const op of [-.515,.515]){
+             const u=w*op
+             g.beam([u,top+.063,0],[u,bottom+.062,l],.186,.234,p.stone,'cube',Tex.Granite,.124,l*.372)
+          }
+       },q.name)
+    }
+    yield .51
+    for(const {x,z,stones,angle,name} of processions){
+       const build=(near:boolean)=>add(g=>{
+          for(const q of stones)rank(g.set(q.x,land(q.x,q.z)+.015,q.z,angle),q,near)
+       },name)
+       root.zones.push({x,z,range:52,detail:build(true),far:build(false)})
+    }
+    for(const s of stores){
+       const build=(near:boolean)=>add(g=>{g.datum=s.base;jarTerraces(g,s,near)},s.name)
+       root.zones.push({x:s.x,z:s.z,range:32,detail:build(true),far:build(false)})
+       yield .7
+    }
+ }
  yield .96
  for(const q of wells){
     const {x,z,name}=q
-    const build=(detail:boolean)=>add(g=>well(g,q,detail),name,detail)
+    const build=(detail:boolean)=>add(g=>{g.datum=q.level??land(x,z);well(g,q,detail)},name,detail)
     root.zones.push({x,z,range:28,detail:build(true),far:build(false)})
  }
- for(const q of grounds.filter(g=>g.kind==='spring')){
+ if(buk)for(const q of grounds.filter(g=>g.kind==='spring')){
    const [x,z]=q.points[0]
    const build=(fine:boolean)=>add(g=>spring(g,x,z,fine),q.name!,fine)
    root.zones.push({x,z,range:28,detail:build(true),far:build(false)})

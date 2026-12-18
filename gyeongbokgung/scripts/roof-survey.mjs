@@ -1,5 +1,6 @@
 // Read the output vertices of the same architecture generator as the game.
 // Run in Vite SSR, without WebGL. No new footprint is fitted to the OSM outline.
+import {select} from './palace.mjs'
 import {createServer} from 'vite'
 import assert from 'node:assert/strict'
 
@@ -22,8 +23,9 @@ function hull(pts){
 }
 
 export async function measureRoofs(surveys){
- const server=await createServer({appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,preTransformRequests:false}})
+ const server=await createServer({appType:'custom',server:{middlewareMode:true,watch:null,hmr:false,ws:false,preTransformRequests:false}})
  try{
+    await select(server)
     const {known,local,buildings}=await server.ssrLoadModule('/src/plan.ts')
     const {Tex}=await server.ssrLoadModule('/src/render/paint.ts')
     const {Brush}=await server.ssrLoadModule('/src/render/brush.ts')

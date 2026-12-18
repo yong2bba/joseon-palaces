@@ -24,7 +24,7 @@ function stick(g:Surface,x:number,y:number,u:number,v:number,r:number,col:number
       g.box((x+u)*.5,y,.008,w,r*.377,.026,col,Tex.Wood,w*.617,.054,.945,1,4)
    }
 }
-function leaf(title:string,tex:Tex,wood:number,bars:number,bands:number,panel=0){
+export function leaf(title:string,tex:Tex,wood:number,bars:number,bands:number,panel=0,unpapered=0){
    return carving(title,(g,fine)=>{
       if(!fine){
          face(g,-.5,0,.009,1,1,wh,tex)
@@ -32,17 +32,18 @@ function leaf(title:string,tex:Tex,wood:number,bars:number,bands:number,panel=0)
       }
       const gold=tint(wood,1.162),dark=tint(wood,.729)
       const toe=.024+panel,hi=.975
+      const stile=unpapered?.92:3,rail=unpapered?.92:4
       face(g,-.5,0,-.019,1,1,dark)
-      face(g,-.449,toe,-.012,.898,hi-toe,0xfff9e8,Tex.Hanji)
+      face(g,-.449,toe+unpapered,-.012,.898,hi-toe-unpapered,0xfff9e8,Tex.Hanji)
       for(const s of [-1,1]){
-         g.box(s*.464,.5,.008,.067,1,.058,wood,Tex.Wood,.1,1.31,3)
-         g.box(s*.434,.5,.037,.013,1,.008,gold,Tex.Wood,.037,1.574,3)
-         g.box(s*.492,.5,.036,.01,1,.006,dark,Tex.Wood,.029,1.332,3)
+         g.box(s*.464,.5,.008,.067,1,.058,wood,Tex.Wood,.1,1.31,stile)
+         g.box(s*.434,.5,.037,.013,1,.008,gold,Tex.Wood,.037,1.574,stile)
+         g.box(s*.492,.5,.036,.01,1,.006,dark,Tex.Wood,.029,1.332,stile)
          for(let j=0;j<3;j++)g.box(s*.479,toe+(hi-toe)*(.076+j*.419),.04,.041,.014,.009,0x45372d,Tex.Iron)
       }
       for(const y of [toe-.012,.987]){
-         g.box(0,y,.008,.872,.026,.063,wood,Tex.Wood,.446,.079,4)
-         g.box(0,y+(y>.5?-.011:.011),.038,.878,.006,.008,gold,Tex.Wood,.402,.025,4)
+         g.box(0,y,.008,.872,.026,.063,wood,Tex.Wood,.446,.079,rail)
+         g.box(0,y+(y>.5?-.011:.011),.038,.878,.006,.008,gold,Tex.Wood,.402,.025,rail)
       }
       if(panel){
          g.box(0,panel*.5,.005,.875,panel,.057,wood,Tex.Wood,1,.791)

@@ -121,10 +121,18 @@ function batches(shape:Shape,data:Instances,triangles:number):Instances[]{
 export class Brush extends Surface {
   // Most static surfaces are batched in one local parcel. Repeated small parts share primitives.
   private instances=new Map<Shape,Instances>()
+  private objects=0
+  // Some planked crossings use instances exclusively at every distance.
+  get parts(){return this.triangles+this.objects}
+  // Parcel records use elevations relative to each building's platform.
+  // Keep the common origin when a wall or a roof turns a corner.
+  datum=0
+  set(x=0,y=0,z=0,angle=0){return super.set(x,this.datum+y,z,angle)}
   stamp(shape:Shape,p:V3,axisX:V3,axisY:V3,axisZ:V3,col:number,tex=Tex.White,u=1,v=1){
     let batch=this.instances.get(shape)
     if(!batch){batch={matrices:[],paint:[],uv:[]};this.instances.set(shape,batch)}
     const a=this.vector(axisX),b=this.vector(axisY),c=this.vector(axisZ),t=this.place(p)
+    this.objects++
     batch.matrices.push(...a,0,...b,0,...c,0,...t,1)
     batch.paint.push(col>>>16,(col>>>8)&255,col&255,tex)
     batch.uv.push(u,v)

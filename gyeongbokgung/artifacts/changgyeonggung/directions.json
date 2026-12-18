@@ -1,0 +1,56 @@
+{
+  "frameCheck": [
+    {
+      "fov": 54,
+      "targets": 586,
+      "rays": 16408,
+      "hits": 163,
+      "mostBlocked": 6,
+      "top": [
+        "연희당"
+      ]
+    },
+    {
+      "fov": 70,
+      "targets": 586,
+      "rays": 16408,
+      "hits": 180,
+      "mostBlocked": 8,
+      "top": [
+        "연희당"
+      ]
+    }
+  ],
+  "aroundCorner": [],
+  "records": 617,
+  "stops": 36,
+  "search": 622,
+  "hanja": 622,
+  "tests": [
+    {
+      "base": "홍화문 앞",
+      "count": 622,
+      "km": 295.258,
+      "longest": "악생청",
+      "meters": 1415.7,
+      "segmentsBothWays": 42742
+    },
+    {
+      "base": "인정전 앞",
+      "count": 622,
+      "km": 198.03,
+      "longest": "옥청문",
+      "meters": 1018.72,
+      "segmentsBothWays": 34106
+    },
+    {
+      "base": "주합루 앞",
+      "count": 622,
+      "km": 246.286,
+      "longest": "악생청",
+      "meters": 850.21,
+      "segmentsBothWays": 37188
+    }
+  ],
+  "failures": []
+}

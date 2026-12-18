@@ -38,3 +38,19 @@ artifacts/*.jpg
 
 # 조각 실물 대조용 원본·근접·보행 화면은 검수자 로컬에만 둔다.
 /artifacts/carvings/
+
+# 4차 궁궐별 로컬 비교 화면과 영상
+/artifacts/**/*.png
+/artifacts/**/*.jpg
+/artifacts/**/*.webp
+fix4-codex.log
+
+!data/*/osm-query.txt
+!data/*/*.woff2
+!data/*/osm-context-query.txt
+# 컴파일 시 실측·추정 전사본과 OSM에서 다시 생성한다.
+/data/*/buildings.json
+/artifacts/*/local-gallery.md
+/artifacts/*/carvings/
+/artifacts/*/proof/
+/artifacts/*/last.json

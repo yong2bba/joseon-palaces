@@ -1,3 +1,4 @@
+import {buk} from '../edition'
 import * as THREE from 'three'
 import {clamp,random,smoothstep,tau} from '../plan'
 import {streams,waterShapes} from '../sections'
@@ -5,7 +6,7 @@ import {skyFn,sun,type Daylight} from './light'
 import {Brush} from './brush'
 import {Tex} from './paint'
 import {lakeLevel,banquetPond} from '../sections'
-import {banquetShore,geumcheon,shore,streamLevel,surface,waterHeight} from './site'
+import {waterBody,waterLevel,river,banquetShore,geumcheon,shore,streamLevel,surface,waterHeight} from './site'
 import {hyangwonIsland} from './lotus'
 
 // Tile a band-limited superposition of directional waves. Store horizontal
@@ -111,13 +112,13 @@ export class Water {
  private fov=0
  constructor(light:Daylight){
    const g=new Brush()
-   for(const p of shore)surface(g,p,p===geumcheon?streamLevel:p===banquetShore?lakeLevel:waterHeight,0xffffff,Tex.White,1)
+   for(const p of shore)surface(g,p,!buk?waterBody(p):p===geumcheon?streamLevel:p===banquetShore?lakeLevel:waterHeight,0xffffff,Tex.White,1)
    const {sunVP,shade}=light.material.uniforms
-   const pool=waterShapes.find(q=>q.g.name==='향원지')!,isle=hyangwonIsland
+   const pool=waterShapes.find(q=>q.g.name==='향원지'),isle=hyangwonIsland
    this.mesh=new THREE.Mesh(g.geometry(),new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,
      uniforms:{lightDir:{value:sun},sunVP,shade,
-        lotusPond:{value:new THREE.Vector4(pool.x,pool.z,pool.w*.5,pool.d*.5)},
-        islet:{value:new THREE.Vector3(isle.x,isle.z,isle.w*.5)},
+        lotusPond:{value:pool?new THREE.Vector4(pool.x,pool.z,pool.w*.5,pool.d*.5):new THREE.Vector4(10000,10000,1,1)},
+        islet:{value:isle?new THREE.Vector3(isle.x,isle.z,isle.w*.5):new THREE.Vector3()},
         phase:this.phase,reflecting:this.reflecting,
         mirror:{value:this.matrix},ripples:{value:light.pixels.bake(waves)},reflected:{value:this.rt.texture}},side:THREE.DoubleSide}))
    this.mesh.name='연못과 금천';this.mesh.renderOrder=2
@@ -130,14 +131,14 @@ export class Water {
    const p=cam.position
    let d=1000,y=waterHeight
    for(const q of waterShapes){
-      const test=Math.hypot(Math.max(Math.abs(p.x-q.x)-q.w/2,0),Math.max(Math.abs(p.z-q.z)-q.d/2,0),p.y*.8)
-      if(test<d){d=test;y=q===banquetPond?lakeLevel:waterHeight}
+      const test=Math.hypot(Math.max(Math.abs(p.x-q.x)-q.w/2,0),Math.max(Math.abs(p.z-q.z)-q.d/2,0),(p.y-(buk?0:waterLevel(q)))*.8)
+      if(test<d){d=test;y=waterLevel(q)}
    }
-   if(d>36)for(const q of streams)if(q.g.name==='금천'){
+   if(d>36)for(const q of streams)if(!buk||q.g.name==='금천'){
       const a=Math.sin(q.angle),b=Math.cos(q.angle),x=p.x-q.x,z=p.z-q.z
       const t=clamp(x*a+z*b,-q.length*.5,q.length*.5)
       const test=12+Math.hypot(x-a*t,z-b*t)*1.64
-      if(test<d){d=test;y=streamLevel(q.z+b*t)}
+      if(test<d){d=test;y=buk?streamLevel(q.z+b*t):river(q.z+b*t,q.x+a*t)}
    }
    if(d>=36)return
    this.reflecting.value=smoothstep(36,14,d)

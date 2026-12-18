@@ -1,0 +1,239 @@
+{
+  "note": "각 빌드의 경로별 파일 크기와 gzip 6단계로 따로 압축한 본문의 합이다. WOFF2는 그대로 더했다. 첫 접속은 index.html과 길 찾기를 제외한 assets의 파일을 각각 한 번씩, 전체는 길 찾기와 허가문까지 센다. 전송 헤더나 브라우저의 캐시 동작, 실제 서버 인코딩은 반영하지 않았다.",
+  "before": {
+    "initial": {
+      "files": 10,
+      "bytes": 2278594,
+      "gzipBytes": 781438
+    },
+    "all": {
+      "files": 14,
+      "bytes": 2654938,
+      "gzipBytes": 855011
+    },
+    "files": [
+      {
+        "name": "THIRD_PARTY_LICENSES.txt",
+        "initial": false,
+        "bytes": 5542,
+        "gzipBytes": 1466,
+        "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541"
+      },
+      {
+        "name": "assets/directions-D3_GCQ43.js",
+        "initial": false,
+        "bytes": 360182,
+        "gzipBytes": 67130,
+        "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93"
+      },
+      {
+        "name": "assets/index-C5E4a0yv.css",
+        "initial": true,
+        "bytes": 15092,
+        "gzipBytes": 4710,
+        "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a"
+      },
+      {
+        "name": "assets/index-DMQvigXg.js",
+        "initial": true,
+        "bytes": 521767,
+        "gzipBytes": 218328,
+        "sha256": "a8af844acd5bd9b4be97dbb43710a9a731d140e1a433658b2a171f52e8bea5b1"
+      },
+      {
+        "name": "assets/inscriptions-Bb4Q18VK.woff2",
+        "initial": true,
+        "bytes": 190000,
+        "gzipBytes": 190000,
+        "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89"
+      },
+      {
+        "name": "assets/measure-DQB7XmrM.js",
+        "initial": true,
+        "bytes": 221,
+        "gzipBytes": 164,
+        "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31"
+      },
+      {
+        "name": "assets/records-DrSZSrWR.js",
+        "initial": true,
+        "bytes": 638409,
+        "gzipBytes": 87956,
+        "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169"
+      },
+      {
+        "name": "assets/routes-CGd9fVuG.js",
+        "initial": true,
+        "bytes": 43845,
+        "gzipBytes": 8830,
+        "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302"
+      },
+      {
+        "name": "assets/stone-_4PZxKgD.js",
+        "initial": true,
+        "bytes": 318248,
+        "gzipBytes": 132800,
+        "sha256": "1127f3eaeee10dafd718a68d7827bc35bee45650b5995c99ca6fc22529aa13fe"
+      },
+      {
+        "name": "assets/stone.worker-x8FTVBrB.js",
+        "initial": true,
+        "bytes": 309,
+        "gzipBytes": 246,
+        "sha256": "cdcb89d9be600b40a4cc904b4b222ba876bcf35805694bb067f5b3a229a441d3"
+      },
+      {
+        "name": "assets/three-B_vQijdj.js",
+        "initial": true,
+        "bytes": 537244,
+        "gzipBytes": 133167,
+        "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11"
+      },
+      {
+        "name": "fonts/OFL.html",
+        "initial": false,
+        "bytes": 6225,
+        "gzipBytes": 2993,
+        "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489"
+      },
+      {
+        "name": "fonts/OFL.txt",
+        "initial": false,
+        "bytes": 4395,
+        "gzipBytes": 1984,
+        "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b"
+      },
+      {
+        "name": "index.html",
+        "initial": true,
+        "bytes": 13459,
+        "gzipBytes": 5237,
+        "sha256": "94872f1cf33d4d07d2f7ee3e8448d26c4de9bdd779f8690e64ccf5e2e9877841"
+      }
+    ]
+  },
+  "after": {
+    "initial": {
+      "files": 10,
+      "bytes": 2291581,
+      "gzipBytes": 787290
+    },
+    "all": {
+      "files": 14,
+      "bytes": 2667925,
+      "gzipBytes": 860863
+    },
+    "files": [
+      {
+        "name": "THIRD_PARTY_LICENSES.txt",
+        "initial": false,
+        "bytes": 5542,
+        "gzipBytes": 1466,
+        "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541"
+      },
+      {
+        "name": "assets/directions-D3_GCQ43.js",
+        "initial": false,
+        "bytes": 360182,
+        "gzipBytes": 67130,
+        "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93"
+      },
+      {
+        "name": "assets/index-BD9tMd1a.js",
+        "initial": true,
+        "bytes": 533974,
+        "gzipBytes": 223780,
+        "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5"
+      },
+      {
+        "name": "assets/index-C5E4a0yv.css",
+        "initial": true,
+        "bytes": 15092,
+        "gzipBytes": 4710,
+        "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a"
+      },
+      {
+        "name": "assets/inscriptions-Bb4Q18VK.woff2",
+        "initial": true,
+        "bytes": 190000,
+        "gzipBytes": 190000,
+        "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89"
+      },
+      {
+        "name": "assets/measure-DQB7XmrM.js",
+        "initial": true,
+        "bytes": 221,
+        "gzipBytes": 164,
+        "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31"
+      },
+      {
+        "name": "assets/records-DrSZSrWR.js",
+        "initial": true,
+        "bytes": 638409,
+        "gzipBytes": 87956,
+        "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169"
+      },
+      {
+        "name": "assets/routes-CGd9fVuG.js",
+        "initial": true,
+        "bytes": 43845,
+        "gzipBytes": 8830,
+        "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302"
+      },
+      {
+        "name": "assets/stone-DtqT7ffm.js",
+        "initial": true,
+        "bytes": 319028,
+        "gzipBytes": 133205,
+        "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9"
+      },
+      {
+        "name": "assets/stone.worker-CgMVBHGu.js",
+        "initial": true,
+        "bytes": 309,
+        "gzipBytes": 245,
+        "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22"
+      },
+      {
+        "name": "assets/three-B_vQijdj.js",
+        "initial": true,
+        "bytes": 537244,
+        "gzipBytes": 133167,
+        "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11"
+      },
+      {
+        "name": "fonts/OFL.html",
+        "initial": false,
+        "bytes": 6225,
+        "gzipBytes": 2993,
+        "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489"
+      },
+      {
+        "name": "fonts/OFL.txt",
+        "initial": false,
+        "bytes": 4395,
+        "gzipBytes": 1984,
+        "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b"
+      },
+      {
+        "name": "index.html",
+        "initial": true,
+        "bytes": 13459,
+        "gzipBytes": 5233,
+        "sha256": "fc0083df50a13b74965e944bd160eb507f92f402d006b06a969c58f51789cd6e"
+      }
+    ]
+  },
+  "delta": {
+    "initial": {
+      "bytes": 12987,
+      "gzipBytes": 5852,
+      "gzipPercentage": 0.75
+    },
+    "all": {
+      "bytes": 12987,
+      "gzipBytes": 5852,
+      "gzipPercentage": 0.68
+    }
+  }
+}

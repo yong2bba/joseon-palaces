@@ -1,0 +1,74 @@
+[
+  {
+    "name": "옥천교",
+    "frames": 220,
+    "samples": 322584,
+    "coatMm": -20.9,
+    "hands": 442069,
+    "handMm": 8.4,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "명정전 월대 오름",
+    "frames": 268,
+    "samples": 451660,
+    "coatMm": -20.4,
+    "hands": 538679,
+    "handMm": 7.5,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "명정전 월대 내림",
+    "frames": 268,
+    "samples": 407223,
+    "coatMm": -15,
+    "hands": 538744,
+    "handMm": 7.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "명정전 답도 오름",
+    "frames": 258,
+    "samples": 473210,
+    "coatMm": -19.8,
+    "hands": 518658,
+    "handMm": 7.8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "명정전 답도 내림",
+    "frames": 259,
+    "samples": 404418,
+    "coatMm": -17.7,
+    "hands": 520434,
+    "handMm": 8,
+    "footMinMm": 0,
+    "footMaxMm": 0
+  },
+  {
+    "name": "명정전-북익과수라간사이-001 진입",
+    "frames": 84,
+    "samples": 102474,
+    "coatMm": -17.7,
+    "hands": 168478,
+    "handMm": 10.3,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 233.9
+  },
+  {
+    "name": "명정전-북익과수라간사이-001 나옴",
+    "frames": 84,
+    "samples": 102570,
+    "coatMm": -21.5,
+    "hands": 168445,
+    "handMm": 9.8,
+    "footMinMm": 0,
+    "footMaxMm": 0,
+    "hatGapMm": 234
+  }
+]

@@ -2,7 +2,7 @@ import {tau} from '../plan'
 
 // Subjects follow Gyeongbokgung Yeonggeon Ilgi, 1865. 11. 4. Draw every
 // motif at load time, on a dark ground appropriate to a board ceiling.
-export function ceilingPaintings(g:CanvasRenderingContext2D,save:()=>void){
+export function ceilingPaintings(g:CanvasRenderingContext2D,save:()=>void,hex=false){
  const gold='#ffd76e',black='#261f22',lead='#fff0c0',red='#c9472a',blue='#4779ad',jade='#228b79',mint='#94c990',ochre='#db8a40'
  function trace(line:string,fill='',stroke=black,size=1.2){
     const a=new Path2D(line)
@@ -129,9 +129,19 @@ export function ceilingPaintings(g:CanvasRenderingContext2D,save:()=>void){
  ]
  for(const [paint,c1,c2] of pairs){
     g.save();field()
-    at(128,72,.92,-.192,()=>paint(c1))
-    at(128,184,.92,Math.PI-.192,()=>paint(c2))
-    g.strokeStyle=ochre;g.lineWidth=2.5;g.strokeRect(3,3,250,250)
+    if(hex&&paint===dragon){
+       // Jondeokjeong, 2010 survey p.124. The intertwined heads turn
+       // inwards to the single flaming jewel in the hexagonal ceiling.
+       for(let j=0;j<2;j++)at(128,128,1,Math.PI*j,()=>{
+          at(-16,-40,.694,.976,()=>dragon(j?ochre:blue))
+          trace('M6 1 Q13 -3 18 -11 Q14 -8 13 -18 Q22 -5 25 -9 Q21 3 6 5',red,gold)
+       })
+       spot(128,128,11,11,red,0,gold);spot(126,124,4,3,lead)
+    }else{
+       at(128,72,.92,-.192,()=>paint(c1))
+       at(128,184,.92,Math.PI-.192,()=>paint(c2))
+       g.strokeStyle=ochre;g.lineWidth=2.5;g.strokeRect(3,3,250,250)
+    }
     g.restore();save()
  }
 }

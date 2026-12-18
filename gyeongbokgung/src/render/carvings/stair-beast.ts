@@ -50,7 +50,7 @@ function body(s:Stone,hall=false){
 
 // Split lotus nose, an upper lip rolling around each cheek, four
 // toes to a paw. The tooth row sits behind the two curled canines.
-function face(s:Stone,fine:boolean){
+export function beastHead(s:Stone,fine:boolean){
   const e=s.volume.bind(s)
   e([0,.343,.883],[.17,.151,.154],.047)
   e([0,.28,.936],[.151,.085,.134],.048)
@@ -132,7 +132,7 @@ function scales(g:Surface,s:Stone,hall=false){
       }
    }
 }
-function locks(g:Surface,s:Stone){
+export function locks(g:Surface,s:Stone){
    for(const d of [-1,1]){
      const side=(y:number,z:number)=>s.surface([.211*d,y,z],[d,0,0],.181)
      const front=(x:number,y:number)=>s.surface([x*d,y,1.149],[0,0,1],.35)
@@ -173,7 +173,7 @@ function locks(g:Surface,s:Stone){
 function gateAnimal(g:Surface,fine:boolean,hall=false){
    const s=new Stone([-.237,-.066,-.05],[.475,hall?1.219:.862,1.231],fine?(hall?.0076:.0067):.0241)
    body(s,hall)
-   face(s,fine)
+   beastHead(s,fine)
    if(fine)s.reduction=(_x,_y,z)=>z<.842?3:z<.946?2:1
    const model=s.mesh(([x,y,z])=>{
       const u=abs(x)

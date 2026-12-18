@@ -1,3 +1,4 @@
+import {entrance} from './edition'
 import {get,Controls} from './input'
 import {Survey,type Stop} from './map'
 import {Soundscape} from './sound'
@@ -10,7 +11,7 @@ export class Interface{
   readonly sound=new Soundscape()
   readonly help=get<HTMLDialogElement>('help')
   readonly chart=get<HTMLDialogElement>('atlas')
-  private last:Pick<ReturnType<typeof known>,'id'|'name'|'hanja'|'area'>=known('광화문')
+  private last:Pick<ReturnType<typeof known>,'id'|'name'|'hanja'|'area'>=known(entrance.gate)
   // A visit can focus a small annex or a section of a wall. Keep that
   // selection until the visitor turns or steps away from the chosen view.
   private focus?:Destination

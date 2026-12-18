@@ -2,24 +2,27 @@ import {deepStrictEqual} from 'node:assert'
 import {packRecords,readRecords} from './src/records.ts'
 import {resolve} from 'node:path'
 import {readFileSync} from 'node:fs'
+import {palacePages} from './scripts/pages.mjs'
 import {defineConfig} from 'vite'
 export default defineConfig(({mode})=>({
   base: './',
-  plugins:[{
+  plugins:[palacePages(),{
     // Emit the module worker in this graph. Building it separately
     // duplicates every sculpting function in the first download.
     name:'shared-stone',apply:'build',enforce:'pre',
     transform(source,id){
       if(!id.endsWith('/carvings/prepare.ts'))return
-      const worker="new URL('./stone.worker.ts',import.meta.url)"
-      if(!source.includes(worker))this.error('조각 워커 진입점 확인 필요')
-      const ref=this.emitFile({type:'chunk',name:'stone.worker',id:resolve('src/render/carvings/stone.worker.ts')})
-      return source.replace(worker,'import.meta.ROLLUP_FILE_URL_'+ref)
+      const worker=/new URL\('\.\/([a-z]+\.worker)\.ts',import\.meta\.url\)/g
+      if(!source.match(worker))this.error('조각 워커 진입점 확인 필요')
+      return source.replace(worker,(_,name)=>{
+        const ref=this.emitFile({type:'chunk',name,id:resolve('src/render/carvings/'+name+'.ts')})
+        return 'import.meta.ROLLUP_FILE_URL_'+ref
+      })
     }
   },{
     name:'palace-plan',apply:'build',enforce:'pre',
     load(id){
-      if(!id.replaceAll('\\','/').endsWith('/data/buildings.json?raw'))return
+      if(!/\/data\/(?:[a-z]+\/)?buildings\.json\?raw$/.test(id.replaceAll('\\','/')))return
       // Source transcriptions stay in the plan and in dev.
       // They do not participate in drawing, collision or labels.
       const file=id.split('?')[0]

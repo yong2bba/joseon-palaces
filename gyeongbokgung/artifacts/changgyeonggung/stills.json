@@ -1,0 +1,357 @@
+[
+  {
+    "file": "artifacts/changgyeonggung/honghwamun.png",
+    "title": "홍화문 진입로",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "홍화문",
+    "pos": [
+      486.188,
+      0,
+      112.005
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/myeongjeongjeon.png",
+    "title": "명정전 마당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "명정전",
+    "pos": [
+      368.108,
+      1.416,
+      111.31
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/okcheongyo.png",
+    "title": "옥천교",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "옥천교",
+    "pos": [
+      447.523,
+      0,
+      108.615
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/myeongjeongmun.png",
+    "title": "명정문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "명정문",
+    "pos": [
+      420.057,
+      0.4,
+      109.273
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/munjeongjeon.png",
+    "title": "문정전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "문정전",
+    "pos": [
+      314.436,
+      2.046,
+      145.539
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/sungmundang.png",
+    "title": "숭문당",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "숭문당",
+    "pos": [
+      293.784,
+      3.482,
+      110.745
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/hwangyeongjeon.png",
+    "title": "환경전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "환경전",
+    "pos": [
+      275.966,
+      0,
+      62.757
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/gyeongchunjeon.png",
+    "title": "경춘전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "경춘전",
+    "pos": [
+      257.488,
+      0,
+      45.963
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/tongmyeongjeon-site.png",
+    "title": "통명전 터",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "통명전 터",
+    "pos": [
+      232.415,
+      0,
+      16.66
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/창경궁-자경전.png",
+    "title": "자경전",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "창경궁-자경전",
+    "pos": [
+      242.417,
+      3.257,
+      -46.662
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/chundangdae.png",
+    "title": "춘당대",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "춘당대",
+    "pos": [
+      241.022,
+      9.9,
+      -264.815
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/관덕정.png",
+    "title": "관덕정",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "관덕정",
+    "pos": [
+      349.426,
+      12.309,
+      -382.413
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/yeonganmun.png",
+    "title": "영안문",
+    "mode": "일반 시점",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ],
+    "label": "영안문",
+    "pos": [
+      177.341,
+      0,
+      -14.32
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/map.png",
+    "title": "전체 지도",
+    "mode": "지도",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/map-route.png",
+    "title": "홍화문에서 돈화문까지 도보 안내",
+    "mode": "경로",
+    "width": 1920,
+    "height": 1200,
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/overview.png",
+    "title": "창경궁 전경",
+    "mode": "기록용 평행 투영",
+    "width": 1932,
+    "height": 1502,
+    "viewport": [
+      1288,
+      1001
+    ],
+    "eye": [
+      516.1650155337588,
+      615.04,
+      1030.6811492426611
+    ],
+    "look": [
+      125,
+      25,
+      -252
+    ],
+    "widthMetres": 853
+  },
+  {
+    "file": "artifacts/changgyeonggung/district.png",
+    "title": "홍화문과 명정전, 내전과 동쪽 궁장",
+    "mode": "기록용 평행 투영",
+    "width": 2085,
+    "height": 1391,
+    "viewport": [
+      1390,
+      927
+    ],
+    "eye": [
+      1553.670019482321,
+      1205.49,
+      657.5752900079431
+    ],
+    "look": [
+      342,
+      12,
+      83
+    ],
+    "widthMetres": 386
+  },
+  {
+    "file": "artifacts/changgyeonggung/iphone-portrait.png",
+    "title": "명정전 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "명정전",
+    "pos": [
+      368.108,
+      1.416,
+      111.31
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/iphone-landscape.png",
+    "title": "명정전 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "명정전",
+    "pos": [
+      368.108,
+      1.416,
+      111.31
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/iphone-other-portrait.png",
+    "title": "옥천교 세로",
+    "mode": "터치 모사 · Chromium",
+    "width": 1179,
+    "height": 2556,
+    "viewport": [
+      393,
+      852
+    ],
+    "label": "옥천교",
+    "pos": [
+      447.523,
+      0,
+      108.615
+    ]
+  },
+  {
+    "file": "artifacts/changgyeonggung/iphone-other-landscape.png",
+    "title": "옥천교 가로",
+    "mode": "터치 모사 · Chromium",
+    "width": 2556,
+    "height": 1179,
+    "viewport": [
+      852,
+      393
+    ],
+    "label": "옥천교",
+    "pos": [
+      447.523,
+      0,
+      108.615
+    ]
+  }
+]

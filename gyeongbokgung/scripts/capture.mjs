@@ -4,11 +4,13 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import sharp from 'sharp'
 import {gateScreens,detailScreens} from './carving-views.mjs'
+import {entry,buk,artifacts} from './palace.mjs'
 import {app,at,blob,desktop,landscape,launch,phone,server} from './browser.mjs'
 
 const detail=process.argv.find(k=>k==='--carvings'||k.startsWith('--carvings='))
 const s=await server(!!detail||process.argv.includes('--built'))
 const log=[]
+const dest=artifacts+(!buk&&process.argv.includes('--quick')?'proof/':'')
 const wide={...desktop,deviceScaleFactor:1.5}
 const resize=async(page,width,height)=>{
    await page.setViewportSize({width,height})
@@ -23,7 +25,7 @@ const hud=(page,on)=>page.evaluate(async on=>{
 },on)
 async function shoot(page,key,title,mode='일반 시점'){
    const [w,h]=await page.evaluate(()=>[innerWidth,innerHeight])
-   const path='artifacts/'+key+'.png'
+   const path=dest+key+'.png'
    const file=await page.screenshot({path,animations:'disabled',timeout:50000})
    const {width,height}=await sharp(file).metadata()
    const {channels}=await sharp(file).resize(32,32).stats()
@@ -129,7 +131,7 @@ async function scene(){
         ['jagyeongjeon-chimney','자경전 십장생 굴뚝과 꽃담',[89.451,1.663,-505.271],[87.749,1.617,-510.561],43],
         ['bihyeongak','비현각 정면',[122.173,1.917,-333.215],[125.197,3.148,-350.88],43],
         ['amisan','교태전 뒤 아미산 화계와 굴뚝',[-16.67,5.571,-463.152],[-15.822,2.84,-474],62.75],
-        ['amisan-chimneys','육각 굴뚝과 석지',[-6.611,1.742,-469.69],[-11.175,2.477,-474.287],54],
+        ['amisan-chimneys','육각 굴뚝과 석지',[-14.977,3.812,-466.761],[-11.759,3.498,-472.071],45],
         ['hamhwadang','함화당 정면과 주련',[-47.46,2.15,-618.17],[-47.46,3.041,-635.63],46],
         ['jipgyeongdang','집경당과 복도',[-25.02,1.998,-620.161],[-30.79,3.166,-629.25],56],
         ['marang','내사복 좌마랑',[-174.2,1.633,-45.83],[-159.386,1.83,-53.319],51],
@@ -195,11 +197,14 @@ try{
    await captureChanges(s.url,touch)
  }else if(detail){
    const {carvings}=await import('./capture-carvings.mjs')
-   await carvings(s.url,detail.split('=')[1])
+   await carvings(s.url+entry,detail.split('=')[1])
+ }else if(!buk){
+   const {documentPalace}=await import('./estates/pictures.mjs')
+   await documentPalace({app,at,desktop,wide,phone,landscape,launch,s,resize,hud,shoot,log})
  }else{
    await scene()
    await touch()
    fs.writeFileSync('artifacts/stills.json',JSON.stringify(log,null,2)+'\n')
  }
 }finally{await s.close()}
-if(!detail)await import('./gallery.mjs')
+if(!detail&&buk)await import('./gallery.mjs')

@@ -165,7 +165,7 @@ export function bayDoor(x1,y1,x2,y2,d,n,m,i,name=null,note=''){
 }
 
 export const joinLast=count=>joinRange(buildings.slice(-count))
-function joinRange(parts){
+export function joinRange(parts){
   if(parts.length<=1)return
   const a=parts[0],b=parts.at(-1),angle=a.orientation*rad
   // The input sequence may run against local +X. Measure its component

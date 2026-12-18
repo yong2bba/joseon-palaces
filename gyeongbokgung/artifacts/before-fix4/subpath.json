@@ -1,0 +1,152 @@
+{
+  "prefix": "/joseon-palaces/gyeongbokgung/",
+  "query": "?test=bench",
+  "metadata": {
+    "title": "경복궁 산책 · 고종 시대의 궁궐을 걷다",
+    "ogTitle": "경복궁 산책 · 고종 시대의 궁궐을 걷다",
+    "url": "https://yong2bba.github.io/joseon-palaces/gyeongbokgung/",
+    "ogDescription": "광화문 월대에서 향원지의 옛 취향교까지, 『북궐도형』에 그려진 경복궁을 3차원으로 거닐어 보세요.",
+    "description": "『북궐도형』을 바탕으로 되살린 고종 시대의 경복궁을 선비와 함께 거닐어 보세요. 광화문에서 신무문까지 전각과 마당을 3차원으로 둘러볼 수 있습니다.",
+    "debug": false,
+    "bench": false,
+    "font": "loaded"
+  },
+  "movement": {
+    "initial": "-2.370 49.140 0.046",
+    "moved": "-2.343 48.544 0.046"
+  },
+  "distance": "955 m",
+  "arrived": "신무문",
+  "ofl": {
+    "page": "/joseon-palaces/gyeongbokgung/fonts/OFL.html",
+    "path": "/joseon-palaces/gyeongbokgung/fonts/OFL.txt",
+    "status": 200,
+    "license": true,
+    "exact": true,
+    "inlineIcon": true,
+    "fits": true,
+    "scriptFree": true
+  },
+  "fontWait": {
+    "held": {
+      "draws": 0,
+      "ready": null,
+      "status": "현판 글꼴을 불러오고 있습니다",
+      "progress": 0
+    },
+    "final": {
+      "before": 0,
+      "total": 1256,
+      "progress": [
+        0,
+        6,
+        7,
+        12,
+        23,
+        26,
+        30,
+        31,
+        32,
+        35,
+        36,
+        46,
+        47,
+        48,
+        49,
+        51,
+        54,
+        56,
+        58,
+        60,
+        69,
+        71,
+        77,
+        85,
+        87,
+        99,
+        100
+      ],
+      "stone": {
+        "workers": 3,
+        "received": 542,
+        "unique": 542,
+        "bytes": 73445037,
+        "failures": []
+      }
+    }
+  },
+  "assets": [
+    {
+      "name": "THIRD_PARTY_LICENSES.txt",
+      "bytes": 5542,
+      "sha256": "9dca681906ad561eb9ab5fc0bbb9b24fa8db97af7dfa78bf560ae4e1b9395541"
+    },
+    {
+      "name": "assets/directions-D3_GCQ43.js",
+      "bytes": 360182,
+      "sha256": "41ef0d7c7b22b402bb7a59fe3578bb29ee897a89183e3710b25b06fffb5fbe93"
+    },
+    {
+      "name": "assets/index-BD9tMd1a.js",
+      "bytes": 533974,
+      "sha256": "1ee3ecbce91d8345e519a97dc79cb62d81a05785206e3a3221c1b9f5b272a1a5"
+    },
+    {
+      "name": "assets/index-C5E4a0yv.css",
+      "bytes": 15092,
+      "sha256": "5f90e1de23605c2c03557c40ef998b227f7a65702d2b412ec116718d37d9430a"
+    },
+    {
+      "name": "assets/inscriptions-Bb4Q18VK.woff2",
+      "bytes": 190000,
+      "sha256": "735937fcc382ad0ab9b5cd751e2fb1bb27683d2e55e665833bf9045378349a89"
+    },
+    {
+      "name": "assets/measure-DQB7XmrM.js",
+      "bytes": 221,
+      "sha256": "c7f7e5f0d6a2154702f647f8bf24ec899fa9b98fc819164f4908ccd029b70d31"
+    },
+    {
+      "name": "assets/records-DrSZSrWR.js",
+      "bytes": 638409,
+      "sha256": "a59c730d1e673716b7f14a0ed45494065b8d61b2a6bf8c5d83e6de8974a2d169"
+    },
+    {
+      "name": "assets/routes-CGd9fVuG.js",
+      "bytes": 43845,
+      "sha256": "dac5e5c9384714a4b81a23cdfb636b24092c8f0edcb7cfb783664b53ca194302"
+    },
+    {
+      "name": "assets/stone-DtqT7ffm.js",
+      "bytes": 319028,
+      "sha256": "ee2abe80c8b8af449203ae7b9d86bb27ae960b2dd46ebe1955dc0ab2521350e9"
+    },
+    {
+      "name": "assets/stone.worker-CgMVBHGu.js",
+      "bytes": 309,
+      "sha256": "ea2fe09337794328a5ce577befd0b8351958507b16c7cead437cc26c1780af22"
+    },
+    {
+      "name": "assets/three-B_vQijdj.js",
+      "bytes": 537244,
+      "sha256": "95ae08e4248724e58626d7cd701ba2f28dc7602193f50e558beffc4ebbfa0e11"
+    },
+    {
+      "name": "fonts/OFL.html",
+      "bytes": 6225,
+      "sha256": "1ca021a5944d9b227bab1014ff07edae44962707e64d94d3bd803c550ae83489"
+    },
+    {
+      "name": "fonts/OFL.txt",
+      "bytes": 4395,
+      "sha256": "e270ddb6be9ebd4d25c460dcddb7ca2255508ae5ae560c514f2e5b07daed764b"
+    },
+    {
+      "name": "index.html",
+      "bytes": 13802,
+      "sha256": "f01455671132282dcc238d9a82d69266f4e3b7e9753184310fe67b71c4bf28ec"
+    }
+  ],
+  "rejected": [],
+  "externalRequests": 0
+}

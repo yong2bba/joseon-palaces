@@ -17,6 +17,19 @@ export function letterGrid(g:Surface,u:number,v:number,m:number,n:number){
 export const tabletField=carving('현판 알판',(g,f)=>letterGrid(g,.984,.489,f?152:1,f?64:1),13)
 export const smallField=carving('부속 현판 글씨',(g,f)=>letterGrid(g,.984,.239,f?66:1,f?24:1),7)
 export const normalField=carving('일반 현판 글씨',(g,f)=>letterGrid(g,.984,.489,f?93:1,f?44:1),8)
+const compactFields=new Map<number,typeof smallField>()
+// The smaller signs in a dense palace can share a page in groups of
+// five or six. Crop the geometry to the actual letter field height.
+export function fieldFor(v:number){
+   if(v===.489)return normalField
+   if(v===.239)return smallField
+   let field=compactFields.get(v)
+   if(!field){
+      field=carving('부속 현판 글씨',(g,f)=>letterGrid(g,.984,v,f?66:1,f?24:1),7)
+      compactFields.set(v,field)
+   }
+   return field
+}
 export const uprightField=carving('세로 현판 알판',(g,f)=>letterGrid(g,.489,.984,f?58:1,f?144:1),10)
 const scroll=(name:string,u:number,v=1)=>carving(name,(g,f)=>letterGrid(g,u,v,f?32:1,f?112:1),8)
 export const verseField=scroll('향원정 주련 글씨',.194)

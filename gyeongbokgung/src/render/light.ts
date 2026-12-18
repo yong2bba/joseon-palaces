@@ -1,5 +1,7 @@
+import {scene} from '../edition'
+import {land} from '../land'
 import * as THREE from 'three'
-import {bakeGroundAO,outerShade} from './occlusion'
+import {bakeGroundAO,outerShade,aoUV,outerUV} from './occlusion'
 import {backdropTrees,type Planting} from '../garden'
 import {stones} from './flagstones'
 import {Tex,makePaint} from './paint'
@@ -270,7 +272,7 @@ const frag=/* glsl */`
       float stain=texture(atlas,vec3(vWorld.xz*.0333,${Tex.Moss}.0)).g;
       float fine=texture(atlas,vec3(vWorld.xz*.73,${Tex.Granite}.0)).r;
       albedo*=.60+.37*stain+.126*fine;
-      vec2 garden=texture(ao,vec2(.5+vWorld.x*.0015,.91+vWorld.z*.001)).rg;
+      vec2 garden=texture(ao,${aoUV}).rg;
       if(surface==${Tex.Flags}||surface==${Tex.Avenue}||surface==${Tex.Paving}){
         vec2 p=vWorld.xz;
         if(abs(normal.y)<.6)p=vec2(dot(p,vec2(.863,.761)),vWorld.y);
@@ -308,7 +310,7 @@ const frag=/* glsl */`
         // the foothills. The site AO texture covers the palace itself.
         float tint=clamp((rough-.691)*3.9+.85*(patches-.94),0.,1.);
         albedo=mix(albedo,albedo*mix(vec3(.351,.479,.223),vec3(.722,.793,.428),tint),grass);
-        float woodShade=texture(fringe,vec2(.5+p.x/1280.,(p.y+1120.)/1536.)).r;
+        float woodShade=texture(fringe,${outerUV}).r;
         groundOcc=mix(a,1.,smoothstep(86.,92.,max(max(p.y,-p.y-802.),abs(p.x)-220.)))*woodShade;
       }else if(surface==${Tex.Earth}){
         float b=texture(atlas,vec3(vWorld.xz*.17,${Tex.Moss}.0)).b;
@@ -345,6 +347,15 @@ const frag=/* glsl */`
       spec=pow(glint,24.)*.095*tex.r+pow(glint,7.)*.026;
       float sky=smoothstep(-.16,.57,reflect(-viewDir,roughNormal).y);
       albedo+=vec3(.028,.034,.047)*sky*(.277+channel*visible);
+      ${scene==='donggwol'?`
+      // Blue-green glazed rolls. Small differences from firing follow
+      // the same tile boundaries as the overlaps in the clay beneath.
+      if(vColor.r*1.8<vColor.b){
+         float grazing=pow(1.-abs(dot(roughNormal,viewDir)),3.);
+         albedo*=vec3(.781,.884+.283*salt,1.067-.089*salt);
+         albedo+=vec3(.047,.086,.128)*sky*(.36+grazing+.574*visible*channel);
+         spec+=pow(glint,86.)*.441+pow(glint,18.)*.113;
+      }`:''}
     }else if(surface==${Tex.Glaze}){
       float edge=1.-abs(dot(normal,viewDir));
       float sky=smoothstep(.22,.52,reflect(-viewDir,normal).y);
@@ -379,6 +390,19 @@ const frag=/* glsl */`
        float highlight=dot(normal,normalize(lightDir+viewDir));
        spec=pow(max(0.,highlight),41.)*.394;
     }
+    ${scene==='deoksugung'?`
+    // Oxidised cauldrons use the noise layer directly. Keep the brown
+    // granular deposits on both the shell and its separately cast relief.
+    if(surface==${Tex.Patina}){
+       vec2 m=vec2(vWorld.x+.713*vWorld.z,vWorld.y+.413*vWorld.z);
+       vec3 pit=texture(atlas,vec3(m*2.157,${Tex.Patina}.0)).rgb-.5;
+       vec3 wear=texture(atlas,vec3(m*.719,${Tex.Patina}.0)).rgb-.5;
+       vec3 ray=reflect(-viewDir,normal);
+       float sky=smoothstep(-.36,.826,ray.y+.77*pit.r+.303*wear.b);
+       albedo=vColor*(1.+surfaceTint)+vec3(.081,.117,.146)*sky;
+       albedo+=.197*pit.r+.095*wear.g+vec3(.121,.028,-.042)*(pit.g+wear.r);
+       spec=pow(max(0.,dot(normal,normalize(lightDir+viewDir))),24.)*.187;
+    }`:''}
     if(surface==${Tex.Iron}){
        // Broad, broken sky reflections keep the curved black iron
        // readable in the deep shade between two open door leaves.
@@ -551,7 +575,9 @@ class SunPatch {
     const cam=this.eye
     cam.left=-w;cam.right=w;cam.top=w;cam.bottom=-w;cam.near=.5;cam.far=d*2
     cam.position.copy(sun).multiplyScalar(d);cam.position.x+=x;cam.position.z+=z
-    cam.lookAt(x,0,z)
+    const y=land(x,z)
+    cam.position.y+=y
+    cam.lookAt(x,y,z)
     const pitch=w*2/this.map.width
     for(const axis of [lightX,lightY]){
        const t=cam.position.dot(axis)

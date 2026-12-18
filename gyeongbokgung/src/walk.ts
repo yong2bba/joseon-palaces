@@ -1,3 +1,4 @@
+import {entrance} from './edition'
 import * as THREE from 'three'
 import {clamp,mix,smoothstep,turn,rad,type V3} from './plan'
 import type {Estate} from './navigation'
@@ -5,7 +6,7 @@ import type {Estate} from './navigation'
 export type Keys={forward:number,right:number,turn:number,fast:boolean}
 const {sin,cos,exp,atan2,abs,min,max}=Math
 export type Visit={x:number;z:number;yaw:number;tilt?:number;zoom?:number;facing?:number}
-export const start:Visit={x:-2.37,z:49.14,yaw:.046,tilt:-.034,zoom:4.87}
+export const start:Visit=entrance.start
 const follow=(a:number,b:number,rate:number,dt:number)=>a+turn(b-a)*(1-exp(-rate*dt))
 
 export class Walk{
@@ -79,7 +80,7 @@ export class Walk{
       // foot clear of the last riser as the walker steps onto a landing.
       const sx=sin(dir),sz=-cos(dir)
       const grade=(s:number)=>{
-        const h=abs(this.estate.floorAt(this.x+sx*s,this.z+sz*s)-this.ground)
+        const h=abs(this.estate.floorAt(this.x+sx*s,this.z+sz*s,undefined,this.ground)-this.ground)
         return h>.524?0:h
       }
       const near=max(grade(.45),grade(-.45),grade(.68),grade(-.68))
@@ -113,7 +114,7 @@ export class Walk{
   }
   footing(){
     const {x,y,z,heading,estate}=this,sn=sin(heading),cs=cos(heading)
-    return (u:number,v:number)=>estate.floorAt(x-cs*u+sn*v,z-sn*u-cs*v)-y
+    return (u:number,v:number)=>estate.floorAt(x-cs*u+sn*v,z-sn*u-cs*v,undefined,this.ground)-y
   }
   position():V3{return [this.x,this.y,this.z]}
   pivot():V3{return [this.x,this.y+1.412,this.z]}

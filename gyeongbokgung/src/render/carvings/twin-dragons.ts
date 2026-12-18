@@ -9,7 +9,6 @@ const {PI,cos,sin,hypot}=Math
 // Along each bend, lay the scales by arc length with a half-scale offset
 // from row to row. The broad transverse plates form the pale belly.
 function coil(p:Cut,lower:boolean){
-   const {g}=p
    const spine:Station[]=[
      [103,88,14],[86,130,20],[93,168,24],[129,185,27],
      [163,177,30],[188,132,34],[226,99,38],[293,99,40],
@@ -17,6 +16,13 @@ function coil(p:Cut,lower:boolean){
      [336,235,35],[285,204,32],[248,204,31],[211,234,27]
    ]
    if(lower){spine[2][0]+=5;spine[8][1]-=7;spine[12][1]-=5}
+   scaledCoil(p,spine)
+}
+
+// The Jibokjae and Junghwa carvings have different silhouettes.
+// Run the same scale and belly tools along either physical spine.
+export function scaledCoil(p:Cut,spine:Station[]){
+   const {g}=p
    const track:{x:number;y:number;r:number;a:number;s:number}[]=[]
    let total=0
    for(let i=1;i<spine.length;i++){
@@ -74,7 +80,7 @@ function coil(p:Cut,lower:boolean){
    p.line(underside,123,2.6)
 }
 
-function foot(p:Cut,x:number,y:number,angle:number,size:number){
+export function foot(p:Cut,x:number,y:number,angle:number,size:number){
    const {g}=p
    g.save();g.translate(x,y);g.rotate(angle);g.scale(size,size)
    const hand='M33 29Q22 16 13 14C1 16 -3 9 -11 11Q-23 14 -26 4Q-33 -11 -16 -23Q-7 -29 2 -22Q19 -32 23 -14L23 -3Q26 5 43 10'

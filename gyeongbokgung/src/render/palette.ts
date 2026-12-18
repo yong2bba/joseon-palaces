@@ -9,6 +9,12 @@ export const enum Tex {
   Dapdo=228, DapdoUpper, DapdoLower, DapdoDragon, ScrollStone, KeyStone, StoneDoor, Rank, LibraryBand,
   GardenTile, GardenTile2, GardenTile3, GardenTile4, GardenTile5, GardenStone, WallTile, WallSeal, Life1, Life2, Life3,
   FlowerTree, FlowerTree2, FlowerTree3, WallScript, WallScript2, MoonTile, RollEnd, PanEnd,
+  // Rebind unused cells within each estate. These seals occur only
+  // on Gyeongbokgung's four gates and do not share a page with the arcade.
+  Lozenge=TwinTurtle, Encaustic=TwinDragon, Meander=SacredTurtle,
+  WestSilk=DragonHorse, WestLotus=TwinTurtle, WestTie=Qilin, GalleryStone=SacredTurtle,
+  StarFloor=Compass, EmpireBrick=Qilin, EmpireHeader=DragonHorse,
+  Jeongjo=Clock, BlueCoffer=CofferHigh, SquarePaver=Clock, PressedCeiling=CofferHigh, HonghwaCoffer=Phoenix, MyeongRiser=KeyStone,
 }
 export const paint={
   stone:0xd5cbbb, slab:0xccc2ab, granite:0xbdae98, shadeStone:0xa39b8f,

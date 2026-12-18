@@ -1,10 +1,10 @@
-import poses from '../data/approaches.json?raw'
+import {buk,edition} from './edition'
 import {at,buildings,len,span,type V2} from './plan'
 import {stores} from './jars'
 import {visits,type Stop} from './stops'
 
 export type Destination=Stop&{area:string;name:string}
-const approaches:Record<string,number[]>=JSON.parse(poses)
+const approaches:Record<string,number[]>=JSON.parse(edition.approaches)
 const curated=new Map(visits.map(v=>[v.id,v]))
 function location(id:string,name:string,hanja:string,area:string,pin:V2):Destination{
   const stop=curated.get(id)
@@ -24,7 +24,7 @@ for(const b of buildings){
      destinations.push(location(q.name,q.name,q.hanja,b.area,at(b,u)))
   }
 }
-for(const s of stores)if(s.name==='동장고 남단'||s.name==='서장고 북단'){
+for(const s of stores)if(!buk||s.name==='동장고 남단'||s.name==='서장고 북단'){
    destinations.push(location(s.place.id,s.place.id,s.place.hanja,s.place.area,[s.x,s.z]))
 }
 const alias:Record<string,string>={
@@ -33,7 +33,7 @@ const alias:Record<string,string>={
 }
 export const normalize=(q:string)=>q.normalize('NFKC').replace(/[\s·ㆍ]+/g,'')
 const terms=destinations.map(v=>({v,name:normalize(v.name),title:normalize(v.title),hanja:normalize(v.hanja),
-    places:normalize(v.area+v.name),more:normalize(alias[v.id]||'')}))
+    places:normalize(v.area+v.name),more:normalize((edition.aliases??alias)[v.id]||'')}))
 export function searchPlaces(query:string,from:V2){
   const q=normalize(query)
   if(!q)return []

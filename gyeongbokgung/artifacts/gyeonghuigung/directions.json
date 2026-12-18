@@ -1,0 +1,63 @@
+{
+  "frameCheck": [
+    {
+      "fov": 54,
+      "targets": 221,
+      "rays": 6188,
+      "hits": 27,
+      "mostBlocked": 2,
+      "top": [
+        "자정문",
+        "함화문",
+        "옥당",
+        "사재문",
+        "자란당",
+        "순지당",
+        "인의문"
+      ]
+    },
+    {
+      "fov": 70,
+      "targets": 221,
+      "rays": 6188,
+      "hits": 31,
+      "mostBlocked": 3,
+      "top": [
+        "자정문",
+        "첨선당"
+      ]
+    }
+  ],
+  "aroundCorner": [],
+  "records": 242,
+  "stops": 21,
+  "search": 242,
+  "hanja": 208,
+  "tests": [
+    {
+      "base": "흥화문 앞",
+      "count": 242,
+      "km": 81.992,
+      "longest": "송단",
+      "meters": 777.83,
+      "segmentsBothWays": 17322
+    },
+    {
+      "base": "자정전 앞",
+      "count": 242,
+      "km": 60.823,
+      "longest": "흥화문",
+      "meters": 486.14,
+      "segmentsBothWays": 12212
+    },
+    {
+      "base": "양덕당 앞",
+      "count": 242,
+      "km": 53.39,
+      "longest": "송단",
+      "meters": 641.14,
+      "segmentsBothWays": 13750
+    }
+  ],
+  "failures": []
+}

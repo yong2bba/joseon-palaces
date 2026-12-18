@@ -3,7 +3,7 @@ import type {Surface} from '../surface'
 import {Tex,paint} from '../palette'
 import type {Panel as PhoenixPanel} from './phoenix'
 
-type Panel=PhoenixPanel|'jibokjae'
+type Panel=PhoenixPanel|'injeong'|'jibokjae'|'jungGate'|'jungHigh'|'jungLow'|'jajeong'
 
 // A single unit grid stamped on an inclined bed or a vertical riser.
 // Relief pages are in the same order as the tools in relief.ts. The
@@ -19,7 +19,8 @@ function grid(name:string,layer:Tex,m:number,n:number,part=0,rows=1):Carving{
    return {name,make:g=>reliefGrid(g,layer,m,n,part,rows)}
 }
 const slabs={
-   gate:Tex.Dapdo,upper:Tex.DapdoUpper,lower:Tex.DapdoLower,jibokjae:Tex.DapdoDragon
+   injeong:Tex.Dapdo,gate:Tex.Dapdo,upper:Tex.DapdoUpper,lower:Tex.DapdoLower,jibokjae:Tex.DapdoDragon,jajeong:Tex.DapdoDragon,
+   jungGate:Tex.Dapdo,jungHigh:Tex.DapdoUpper,jungLow:Tex.DapdoLower
 }
 function panel(label:string,layer:Tex,part?:number){
    const band=part!==undefined
@@ -30,13 +31,17 @@ function panel(label:string,layer:Tex,part?:number){
    return {near,far}
 }
 const pairs=new Map<Panel,ReturnType<typeof panel>>()
+const palmettes=Array.from({length:4},(_,i)=>panel('명정전 화문 '+(i+1),Tex.MyeongRiser,i))
 const steps=Array.from({length:4},(_,i)=>panel('넝쿨문 '+(i+1),Tex.ScrollStone,i))
 
 // The plate rises in the -z direction. Lift is normal to that plane.
 export function dapdo(g:Brush,layout:Panel,half:number,head:number,upper:number,foot:number,lower:number,detail:boolean){
    let pair=pairs.get(layout)
    if(!pair){
-      pair=panel(layout==='jibokjae'?'집옥재 쌍룡 답도':'봉황 답도 '+layout,slabs[layout])
+      const title=layout==='jajeong'?'자정문 쌍봉 답도':layout==='jibokjae'?'집옥재 쌍룡 답도':
+         layout==='jungGate'?'중화문 쌍룡 답도':layout==='jungHigh'?'중화전 상월대 쌍룡 답도':
+         layout==='jungLow'?'중화전 하월대 쌍룡 답도':'봉황 답도 '+layout
+      pair=panel(title,slabs[layout])
       pairs.set(layout,pair)
    }
    const w=half*2,d=foot-head,h=upper-lower,l=Math.hypot(d,h)
@@ -49,7 +54,7 @@ export function dapdo(g:Brush,layout:Panel,half:number,head:number,upper:number,
    g.quad([-half,upper-.082,head],[half,upper-.082,head],[half,upper,head],[-half,upper,head],paint.stone,Tex.Granite)
 }
 
-export function carvedRise(g:Brush,j:number,x:number,top:number,z:number,width:number,h:number,detail:boolean){
-   const block=steps[j]
+export function carvedRise(g:Brush,j:number,x:number,top:number,z:number,width:number,h:number,detail:boolean,myeong=false){
+   const block=(myeong?palmettes:steps)[j]
    g.part(detail?block.near:block.far,x,top-h+.002,z+.012,width,h-.004,1,0xd3c8b6)
 }

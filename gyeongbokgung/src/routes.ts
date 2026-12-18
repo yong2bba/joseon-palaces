@@ -1,9 +1,11 @@
-import {len,type V2} from './plan'
+import {buk} from './edition'
+import {len,extent,type V2} from './plan'
 import type {Estate} from './navigation'
 
 // The continuous line test is shared with the visitor map. The A* search below
 // is for verification and recording only. It never moves an actor.
-const W=1731,H=2532
+const left=buk?354:20-extent.l,north=buk?910:20-extent.t
+const W=buk?1731:Math.ceil((extent.w+40)/.415),H=buk?2532:Math.ceil((extent.d+40)/.415)
 const dx=[1,-1,0,0,1,-1,-1,1],dz=[0,0,1,-1,1,-1,1,-1]
 class Heap {
  keys:number[]=[]
@@ -34,20 +36,22 @@ class Heap {
    return result
  }
 }
-export function clear(estate:Estate,from:V2,to:V2,r=.346){
- const d=len(from,to),n=Math.max(1,Math.ceil(d/.050))
- let old=estate.walkY(...from,r),older=old
+export function clear(estate:Estate,from:V2,to:V2,r=.346,level=Infinity){
+ const stride=!buk&&estate.shortStride(...from,...to)?.018:.05
+ const d=len(from,to),n=Math.max(1,Math.ceil(d/stride))
+ let old=estate.walkY(...from,r,level),older=old
  if(!Number.isFinite(old))return false
  for(let i=1;i<=n;i++){
    const x=from[0]+(to[0]-from[0])*i/n,z=from[1]+(to[1]-from[1])*i/n
-   const y=estate.walkY(x,z,r)
+   const y=estate.walkY(x,z,r,level)
    // A diagonal can graze two step corners less than a single 86 mm
    // movement substep apart. Reject that line even if a 50 mm sampling
    // grid happens to land exactly on the sliver between them.
    if(!(Math.abs(y-old)<=.29&&Math.abs(y-older)<=.29))return false
+   if(!buk&&estate.crossesLedge(x,z,(to[0]-from[0])/n,(to[1]-from[1])/n,Math.max(y,old)+.29,level))return false
    if(y!==old){
      for(let k=1;k<5;k++){
-        const h=estate.walkY(x-(to[0]-from[0])*k/(5*n),z-(to[1]-from[1])*k/(5*n),r)
+        const h=estate.walkY(x-(to[0]-from[0])*k/(5*n),z-(to[1]-from[1])*k/(5*n),r,level)
         if(!(Math.abs(h-y)<=.29&&Math.abs(h-old)<=.29&&Math.abs(h-older)<=.29))return false
      }
    }
@@ -57,8 +61,8 @@ export function clear(estate:Estate,from:V2,to:V2,r=.346){
 }
 export function path(estate:Estate,from:V2,to:V2,r=.347):V2[]{
  if(clear(estate,from,to,r))return [to]
- const step=.415,cell=(x:number,z:number)=>Math.round((x+354)/step)+Math.round((z+910)/step)*W
- const space=(k:number):V2=>[+(k%W*step-354).toFixed(4),+((k/W|0)*step-910).toFixed(4)]
+ const step=.415,cell=(x:number,z:number)=>Math.round((x+left)/step)+Math.round((z+north)/step)*W
+ const space=(k:number):V2=>[+(k%W*step-left).toFixed(4),+((k/W|0)*step-north).toFixed(4)]
  if(!Number.isFinite(estate.walkY(...from,r)))throw Error('출발 지점이 막혔습니다 '+from+' '+estate.blockedBy(...from,r))
  if(!Number.isFinite(estate.walkY(...to,r)))throw Error('도착 지점이 막혔습니다 '+to+' '+estate.blockedBy(...to,r))
  const start=cell(...from),end=cell(...to),queue=new Heap()

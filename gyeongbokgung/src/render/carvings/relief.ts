@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {edition} from '../../edition'
 import {clamp} from '../../measure'
 import {Tex} from '../palette'
 import {finish} from '../pixels'
@@ -40,7 +41,8 @@ export function* reliefLayers(){
    const pad=10*N,tmp=new Float32Array(N*(N+4)),height=new Float32Array(N*N+2*pad)
    for(const [k,draw] of pages.entries()){
       g.save()
-      draw(g)
+      const engrave=edition.art?.[Tex.Dapdo+k]??draw
+      engrave(g)
       g.restore()
       src.set(g.getImageData(0,0,N,N).data,8)
       yield k/pages.length
@@ -64,7 +66,9 @@ export function* reliefLayers(){
          layer>=Tex.RollEnd?.385:band?.23:layer===Tex.StoneDoor?.217:layer===Tex.Rank?.172:
          layer===Tex.GardenStone?.208:layer>=Tex.GardenTile?.314:.431)
       // Central differences span two samples on the measured bed.
-      const gainX=dragon?dragonDepth*N/(2*.557):gain,gainY=dragon?dragonDepth*N/(2*.72):gain
+      const bed=edition.reliefMetres?.[layer]
+      const gainX=bed?reliefDepth*N/(2*bed[0]):dragon?dragonDepth*N/(2*.557):gain
+      const gainY=bed?reliefDepth*N/(2*bed[1]):dragon?dragonDepth*N/(2*.72):gain
       for(let y=0;y<N;y++){
          if(y%96===0)yield (k+.4+y/N*.6)/pages.length
          for(let x=0;x<N;x++){

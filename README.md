@@ -10,12 +10,18 @@
 | 폴더 | 내용 | 주소 |
 |:--|:--|:--|
 | [`gyeongbokgung/`](gyeongbokgung/) | 고종 연간 경복궁. 『북궐도형』 기준 56구역 2,350건 | [/gyeongbokgung/](https://yong2bba.github.io/joseon-palaces/gyeongbokgung/) |
+| 〃 | 창덕궁. 『동궐도』(1826~1830년경) 기준, 후원 포함. 창경궁과 한 장면 | [/changdeokgung/](https://yong2bba.github.io/joseon-palaces/changdeokgung/) |
+| 〃 | 창경궁. 『동궐도』 기준, 홍화문 출발 | [/changgyeonggung/](https://yong2bba.github.io/joseon-palaces/changgyeonggung/) |
+| 〃 | 덕수궁(경운궁). 대한제국 1910년경 | [/deoksugung/](https://yong2bba.github.io/joseon-palaces/deoksugung/) |
+| 〃 | 경희궁. 『서궐도안』(1829년경) 기준 | [/gyeonghuigung/](https://yong2bba.github.io/joseon-palaces/gyeonghuigung/) |
+
+다섯 궁궐은 `gyeongbokgung/` 폴더의 공용 프로젝트 하나에서 함께 빌드됩니다(폴더 이름은 기존 주소 유지를 위해 그대로 둠).
 
 각 폴더의 `README.md`에 실행 방법, `REPORT.md`에 복원 근거와 검증 결과, 출처와 이용 조건이 있습니다.
 
 ## 배포
 
-`main`에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 각 궁궐을 빌드해 GitHub Pages에 올립니다.
+`main`에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 공용 프로젝트를 한 번 빌드해 `dist/`를 사이트 루트에 펼치고, 루트 `index.html`(궁궐 선택 화면)을 덮어 GitHub Pages에 올립니다.
 
 ## 출처와 라이선스
 

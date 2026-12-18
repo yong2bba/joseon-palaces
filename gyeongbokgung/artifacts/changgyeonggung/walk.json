@@ -1,0 +1,170 @@
+{
+  "fps": 24,
+  "frames": 1296,
+  "video": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "1296"
+      }
+    ],
+    "format": {
+      "duration": "54.000000"
+    }
+  },
+  "device": {
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "width": 1920,
+    "height": 1080,
+    "samples": 4,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+  },
+  "ui": false,
+  "shots": [
+    {
+      "name": "홍화문",
+      "start": 0,
+      "time": 6,
+      "metres": 8.65,
+      "end": [
+        477.547,
+        0,
+        111.606
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "홍화문"
+      ]
+    },
+    {
+      "name": "홍화문 통로",
+      "start": 6,
+      "time": 10,
+      "metres": 14.36,
+      "end": [
+        455.997,
+        0.271,
+        110.663
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "홍화문",
+        "옥천교"
+      ]
+    },
+    {
+      "name": "옥천교",
+      "start": 16,
+      "time": 7,
+      "metres": 10.35,
+      "end": [
+        439.212,
+        0.338,
+        109.505
+      ],
+      "minRange": 4.76,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "옥천교"
+      ]
+    },
+    {
+      "name": "명정문",
+      "start": 23,
+      "time": 6,
+      "metres": 8.51,
+      "end": [
+        411.588,
+        0.4,
+        110.053
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "명정문"
+      ]
+    },
+    {
+      "name": "명정전",
+      "start": 29,
+      "time": 7,
+      "metres": 10.38,
+      "end": [
+        357.764,
+        1.416,
+        110.445
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "명정전"
+      ]
+    },
+    {
+      "name": "문정전",
+      "start": 36,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        316.223,
+        2.046,
+        142.326
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "문정전",
+        "근독합"
+      ]
+    },
+    {
+      "name": "통명전 터",
+      "start": 42,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        232.586,
+        0,
+        12.987
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "통명전 터",
+        "조양문"
+      ]
+    },
+    {
+      "name": "관풍각",
+      "start": 48,
+      "time": 6,
+      "metres": 3.68,
+      "end": [
+        380.741,
+        2.237,
+        -219.013
+      ],
+      "minRange": 4.86,
+      "hiddenFrames": 0,
+      "stalledFrames": 0,
+      "labels": [
+        "관풍각"
+      ]
+    }
+  ],
+  "palace": "changgyeonggung",
+  "source": "산봉우리 위치 및 높이 © OpenStreetMap 기여자 · ODbL 1.0 · https://www.openstreetmap.org/copyright"
+}

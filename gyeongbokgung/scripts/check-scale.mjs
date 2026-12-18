@@ -1,19 +1,22 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {outerPoints} from './estates/survey.mjs'
 import {barScale,m,rasterScale} from './coordinates.mjs'
-import {measure,gwanghwamun,distance} from './survey.mjs'
+import {buk,palace,scene,artifacts,dataDir} from './palace.mjs'
+import {measure,measureGeometry,gwanghwamun,distance} from './survey.mjs'
 import {auditDistances} from './distance-audit.mjs'
 import {drawComparisons} from './scale-figure.mjs'
 import {excavation} from './excavation.mjs'
 import {kitchenSurvey} from './kitchen-survey.mjs'
 import {measureRoofs} from './roof-survey.mjs'
 import {records,ja} from './plan/measures.mjs'
-const bs=JSON.parse(readFileSync('data/buildings.json'))
-const {ring}=JSON.parse(readFileSync('data/grounds.json'))
+const bs=JSON.parse(readFileSync(dataDir+'buildings.json'))
+const {ring}=JSON.parse(readFileSync(dataDir+'grounds.json'))
 const get=name=>bs.find(b=>b.name===name&&b.structure!=='corridor')
 const avg=a=>a.reduce((s,v)=>s+Math.abs(v),0)/a.length
 const pct=(a,b)=>(a/b-1)*100
 const fmt=(a,d=2)=>a.toFixed(d), pair=(a,d)=>a.map(v=>fmt(v,d)).join(' × ')
+if(buk){
 const comparisonIds={광화문:170199440,흥례문:1583598361,유화문:279961013,근정문:279958876,근정전:170199428,사정문:381956863,사정전:170199423,
   천추전:170199439,만춘전:170199441,강녕전:170199477,경성전:170199424,연생전:170199416,응지당:170199464,연길당:170199444,교태전:279961704,함원전:170199463,흠경각:170199447,
   흥복전:810681793,경회루:170199469,수정전:170199467,비현각:170199443,계조당:1412675430,태원전:279963612,신무문:279963625,건춘문:279963624,향원정:842192001,자선당:170199448,자경전:170199400,집옥재:224707447,
@@ -163,3 +166,72 @@ console.log("독립 검산",independent.length,"구간 평균",fmt(mean(independ
 assert(avg(err)<3&&avg(spans.map(t=>t.error))<3)
 assert(bs.every(b=>b.width>0&&b.depth>0&&b.height>0&&b.source.cad.every(Number.isFinite)))
 assert.equal(new Set(bs.map(b=>b.id)).size,bs.length)
+
+}else{
+ // Model grid and eaves are distinct. Record the source of each measurement
+ // and never count a fitted pair or a moved gate as independent validation.
+ const checks=JSON.parse(readFileSync(dataDir+'checks.json'))[palace]
+ const osm=new Map(checks.osmFiles.flatMap(name=>JSON.parse(readFileSync('data/'+name)).elements)
+   .filter(e=>e.type==='way'&&e.geometry||e.type==='relation'&&e.members?.some(m=>m.role==='outer'&&m.geometry)).map(e=>[e.id,e]))
+ const records=new Map(bs.map(b=>[b.id,b]))
+ const get=id=>{const b=records.get(id);assert(b,id);return b}
+ assert.equal(records.size,bs.length)
+ for(const b of bs){
+   assert(b.name&&b.area&&b.id&&b.source.notes&&b.source.height&&b.source.column,b.id+' 근거')
+   assert(b.width>0&&b.depth>0&&b.height>0&&b.center.concat(...b.footprint,b.orientation).every(Number.isFinite),b.id)
+ }
+ const metric=m=>{
+   const raw=osm.get(m.osm)
+   assert(raw,'OSM '+m.osm)
+   const vertices=outerPoints(raw)
+   return measureGeometry(m.corners?m.corners.map(i=>vertices[i]):vertices,m.osm,m.id)
+ }
+ const measured=new Map(checks.buildings.filter(m=>m.osm).map(m=>[m.id,metric(m)]))
+ const surveys=checks.buildings.filter(m=>m.surface==='roof').map(m=>{
+    const a=measured.get(m.id),outline=m.size??(m.swap?[a.d,a.w]:[a.w,a.d])
+    return {n:m.id,b:get(m.id),selected:m.group??[m.id],outline}
+ })
+ const roofs=new Map((surveys.length?await measureRoofs(surveys):[]).map(r=>[r.n,r]))
+ const buildings=checks.buildings.map(m=>{
+    const b=get(m.id),a=measured.get(m.id)
+    assert(b.existence==='surviving'||b.existence==='restored',b.id+' 현존·복원 여부')
+    assert(m.role&&m.surface&&m.source,m.id+' 비교 기준')
+    const ref=m.size??(m.swap?[a.d,a.w]:[a.w,a.d])
+    // Measure the written polygon even when the geometry is a cross, L,
+    // or quay. The axes, not a north-aligned bounding box, are compared.
+    const aRad=b.orientation*Math.PI/180
+    const polygon=[0,1].map(k=>{
+       const edge=b.footprint.map(([x,z])=>k?Math.sin(aRad)*x+Math.cos(aRad)*z:Math.cos(aRad)*x-Math.sin(aRad)*z)
+       return Math.max(...edge)-Math.min(...edge)
+    })
+    const model=m.surface==='roof'?roofs.get(m.id).size:polygon
+    assert(ref.length===2&&ref.every(f=>f>0),m.id)
+    return {...m,model,ref,error:model.map((v,i)=>pct(v,ref[i])),existence:b.existence}
+ })
+ const spans=checks.distances.map(m=>{
+    const [a,b]=m.ids
+    const ref=m.metres??distance(measured.get(a),measured.get(b))
+    const p=get(a).center,q=get(b).center
+    const model=Math.hypot(p[0]-q[0],p[1]-q[1])
+    assert(Number.isFinite(ref)&&m.role&&m.source,m.ids)
+    return {...m,model,ref,error:pct(model,ref)}
+ })
+ const outline=new Set(buildings.map(m=>m.id))
+ const long=new Set(spans.filter(m=>m.ref>=100).map(m=>[...m.ids].sort().join('–')))
+ assert(outline.size>=6&&long.size>=2,'궁궐별 건물 6곳과 100 m 이상 두 구간')
+ const aggregate=v=>({count:v.length,mean:v.length?avg(v):null,maximum:v.length?Math.max(...v.map(Math.abs)):null,
+                     outside:v.filter(n=>Math.abs(n)>=3).length})
+ const summary={plan:aggregate(buildings.flatMap(m=>m.error)),distance:aggregate(spans.map(m=>m.error))}
+ for(const role of new Set([...buildings,...spans].map(m=>m.role)))summary[role]={
+   plan:aggregate(buildings.filter(m=>m.role===role).flatMap(m=>m.error)),
+   distance:aggregate(spans.filter(m=>m.role===role).map(m=>m.error))}
+ const count=field=>Object.fromEntries([...new Set(bs.map(b=>b[field]))].map(k=>[k,bs.filter(b=>b[field]===k).length]))
+ const counts={total:bs.length,structures:count('structure'),tiers:count('tier'),existence:count('existence'),unknown:bs.filter(b=>b.name==='미상').length,
+   wallLength:bs.filter(b=>b.structure==='wall').reduce((s,b)=>s+b.width,0),perimeter:ring.reduce((s,[x,z],i)=>{
+     const q=ring[(i+1)%ring.length];return s+Math.hypot(q[0]-x,q[1]-z)},0)}
+ const result={palace,scene,counts,summary,buildings,distances:spans}
+ writeFileSync(artifacts+'scale.json',JSON.stringify(result,null,2)+'\n')
+ console.table(buildings.map(m=>[m.id,m.role,m.surface,pair(m.model),pair(m.ref),pair(m.error)]))
+ console.table(spans.map(m=>[m.ids.join('–'),m.role,fmt(m.model),fmt(m.ref),fmt(m.error)]))
+ console.log(counts,summary)
+}

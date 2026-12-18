@@ -1,4 +1,5 @@
-import {clamp,grounds,buildings,bounds,ring,type V2} from './plan'
+import {buk,edition} from './edition'
+import {clamp,grounds,buildings,bounds,holes,rad,ring,mapFrame,type V2} from './plan'
 import {get} from './input'
 import {Directory,num} from './directory'
 import {Trail} from './trail'
@@ -8,7 +9,8 @@ import {visits,type Stop} from './stops'
 export {visits,type Stop}
 
 type Context=CanvasRenderingContext2D
-const east=362,north=933,scale=2.6
+const {east,north,cx,cz,panZ,fitW,fitD,rx,rz}=mapFrame
+const scale=Math.min(2.6,3900/Math.max(mapFrame.w,mapFrame.d))
 function path(ctx:Context,p:V2[],fill:string,stroke?:string,width=.5){
  ctx.beginPath();ctx.moveTo(...p[0])
  for(let j=1;j<p.length;j++)ctx.lineTo(...p[j])
@@ -17,14 +19,36 @@ function path(ctx:Context,p:V2[],fill:string,stroke?:string,width=.5){
 }
 function makeMap(){
  const map=document.createElement('canvas')
- map.width=Math.round(713*scale);map.height=Math.round(1062*scale)
+ map.width=Math.round(mapFrame.w*scale);map.height=Math.round(mapFrame.d*scale)
  const c=map.getContext('2d')!
  c.fillStyle='#dfd4b5';c.fillRect(0,0,map.width,map.height)
  c.setTransform(scale,0,0,scale,east*scale,north*scale)
  c.lineJoin='round'
  path(c,ring,'#f1e9ce','#5e5844',1.57)
+ for(const p of holes)path(c,p,'#dfd4b5','#625b47',1.27)
  for(const g of grounds){
     const k=g.kind,{l,t,w,d,x,z}=bounds(g.points)
+    if(k==='bench'||k==='grade'||k==='tree'||k==='relief')continue
+    if(!buk){
+       if(k==='drain'||k==='stoneBed'||k==='barrier'||k==='gardenFlight'){
+          path(c,g.points,'',k==='drain'?'#7eaaa8':k==='gardenFlight'?'#baaa8a':'#9a8c6a',g.width??.78)
+          continue
+       }
+       if(k==='boat'||k==='courtRanks')continue
+       if(g.points.length===1&&k!=='well'){
+          c.beginPath()
+          c.arc(x,z,Math.max(.58,(g.width??1.7)*.5),0,Math.PI*2)
+          c.fillStyle=k==='fountain'||k==='spring'||k==='basin'?'#83a7a5':'#998769'
+          c.fill()
+          continue
+       }
+       if(k==='paddy'||k==='gardenStep'){path(c,g.points,'#baca91','#838855',.54);continue}
+       if(k==='outcrop'){path(c,g.points,'#b8ab90','#857d68',.51);continue}
+    }
+    if(k==='trees'||k==='hill'){
+       if(k==='trees')path(c,g.points,'#95ad6b59')
+       continue
+    }
     if(k==='well'){
       const r=Math.max(1.02,(g.width??2)*.39)
       c.beginPath()
@@ -33,6 +57,7 @@ function makeMap(){
       c.fillStyle='#63999c';c.fill();c.strokeStyle='#92866b';c.lineWidth=.47;c.stroke()
       continue
     }
+    if(k==='path'){path(c,g.points,'',g.style==='stone'?'#fffae7':'#d2b98c',g.width);continue}
     if(k==='stream'||k==='spring'){path(c,g.points,'','#7eaaa8',g.width);continue}
     if(k==='roundPond'||g.shape==='circle'){
       c.beginPath();c.fillStyle=k==='roundPond'?'#82aaa6':'#cad29d'
@@ -56,6 +81,7 @@ function makeMap(){
    }
    if(b.structure==='gate')color='#b56647'
    if(b.structure==='bridge')color='#f8ecc9'
+   if(b.structure==='foundation')color='#c9baa1'
    path(c,b.footprint,color,'#5c5544',.39)
    if(b.width>4.3&&b.depth>4&&b.structure!=='corridor'){
      c.save();c.translate(...b.center);c.rotate(-b.orientation*Math.PI/180)
@@ -77,7 +103,7 @@ export class Survey{
  private mini=get<HTMLCanvasElement>('mini')
  private paper=get<HTMLCanvasElement>('survey')
  private pins:V2[]=[]
- private view={x:-21,z:-405,zoom:1}
+ private view={x:cx,z:cz,zoom:1}
  private scale=1
  private touches=new Map<number,V2>()
  private dirty=false
@@ -89,11 +115,21 @@ export class Survey{
  private directory:Directory
  private trail:Trail
  constructor(private walk:Walk,private jump:(stop:Stop)=>void){
+    if(!buk){
+       const angle:number=JSON.parse(edition.peaks).north
+       const mark=document.querySelector<HTMLElement>('.north')!
+       mark.style.left=(50+45.65*Math.sin(angle*rad))+'%'
+       mark.style.top=(50-45.65*Math.cos(angle*rad))+'%'
+       mark.style.translate='-50% -50%'
+       const north=get('northmark')
+       north.style.rotate=angle+'deg'
+       north.title='진북 방향'
+    }
     this.trail=new Trail(walk)
     this.directory=new Directory(walk,()=>{
       const {highlighted,places}=this.directory,list=highlighted.length?highlighted:places
       if(this.directory.searching&&list.length)this.fit(list.map(v=>v.pin))
-      else {this.view={x:-21,z:-405,zoom:1};this.full()}
+      else {this.view={x:cx,z:cz,zoom:1};this.full()}
     },v=>this.choose(v))
     get('cancel-route').onclick=()=>{
       this.trail.reset()
@@ -101,7 +137,7 @@ export class Survey{
       this.full()
     }
     const go=(x:number,z:number,zoom:number)=>{this.view={x,z,zoom};this.full()}
-    get('reset-map').onclick=()=>go(-21,-405,1)
+    get('reset-map').onclick=()=>go(cx,cz,1)
     get('where').onclick=()=>go(walk.x,walk.z,3.62)
     get('in').onclick=()=>this.resize(1.55)
     get('out').onclick=()=>this.resize(1/1.55)
@@ -158,7 +194,7 @@ export class Survey{
       this.trail.reset()
       if(this.directory.searching){
         this.directory.reset()
-        this.view={x:-21,z:-405,zoom:1}
+        this.view={x:cx,z:cz,zoom:1}
       }
       this.jump(stop)
       return
@@ -171,7 +207,7 @@ export class Survey{
  private fit(ps:V2[]){
    const {w,d,x,z}=bounds(ps)
    const room=this.trail.active?78:28
-   const factor=1/Math.min((this.w-18)/635,(this.h-room+6)/960)
+   const factor=1/Math.min((this.w-18)/fitW,(this.h-room+6)/fitD)
    const s=Math.min((this.w-92)/(w+28),(this.h-room-28)/(d+32))
    const zoom=clamp(s*factor,1,6.8)
    this.view={x,z,zoom}
@@ -218,10 +254,10 @@ export class Survey{
    c.setTransform(k,0,0,k,0,0)
    c.fillStyle='#dfd4b5';c.fillRect(0,0,w,h)
    const room=this.trail.active?50:0
-   const s=this.scale=Math.min((w-18)/635,(h-22-room)/960)*this.view.zoom
+   const s=this.scale=Math.min((w-18)/fitW,(h-22-room)/fitD)*this.view.zoom
    const v=this.view
-   const radiusX=Math.max(0,360-w*.452/s),radiusZ=Math.max(0,525-(h-room)*.45/s)
-   v.x=clamp(v.x,-21-radiusX,-21+radiusX);v.z=clamp(v.z,-409-radiusZ,-409+radiusZ)
+   const radiusX=Math.max(0,rx-w*.452/s),radiusZ=Math.max(0,rz-(h-room)*.45/s)
+   v.x=clamp(v.x,cx-radiusX,cx+radiusX);v.z=clamp(v.z,panZ-radiusZ,panZ+radiusZ)
    const X=(x:number)=>w*.5+(x-v.x)*s,Z=(z:number)=>(h-room)*.5+(z-v.z)*s
    c.drawImage(this.chart,X(-east),Z(-north),this.chart.width/scale*s,this.chart.height/scale*s)
    const r=clamp(s*11,6.3,12.4)
@@ -233,7 +269,7 @@ export class Survey{
    for(const [j,stop] of list.entries()){
       let x=X(stop.pin[0]),y=Z(stop.pin[1])
       const mark=target===stop||!target&&highlighted.includes(stop)
-      if(x< -r||y< -r||x>w+r||y>h+r||!search&&s<.58&&j===2){
+      if(x< -r||y< -r||x>w+r||y>h+r||buk&&!search&&s<.58&&j===2){
          pins.push([-999,-999]);continue
       }
       if(!mark&&search&&(target||highlighted.length&&!highlighted.includes(stop)||dense&&(s<1.12&&j>17||drawn.some(([u,v])=>Math.hypot(u-x,v-y)<r*2.32)))){

@@ -2,11 +2,13 @@
 // at each trouser vertex and the outer robe at each palm and finger.
 // Both are independent point-in-polygon tests in the moving panel's frame.
 import {createServer} from 'vite'
+import {select,artifacts,buk} from './palace.mjs'
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import * as T from 'three'
-const s=await createServer({appType:'custom',server:{middlewareMode:true,hmr:false,watch:null}})
+const s=await createServer({appType:'custom',server:{middlewareMode:true,hmr:false,watch:null,ws:false,preTransformRequests:false}})
 try{
+ await select(s)
  const {Yangban}=await s.ssrLoadModule('/src/actor/yangban.ts')
  const man=new Yangban(new T.ShaderMaterial())
  const coat=man.coat.mesh
@@ -96,38 +98,42 @@ try{
  const cases=[]
  const {known}=await s.ssrLoadModule('/src/plan.ts')
  const {lintelDip}=await s.ssrLoadModule('/src/sections.ts')
- const door=known('원지문')
+ const door=buk?known('원지문'):null
  // Measure the hat itself at the front, back and mid-plane of the
  // timber, including the forward excursion due to the shallow bow.
- function lintelGap(){
+ function lintelGap(soffit){
     let gap=Infinity
     man.hat.traverse(o=>{
        if(!o.isMesh)return
        const pos=o.geometry.getAttribute('position')
        for(let i=0;i<pos.count;i++){
           point.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
-          if(Math.abs(w.x+point.z*Math.sin(w.heading)-point.x*Math.cos(w.heading)-door.center[0])<.17){
-             gap=Math.min(gap,door.platform+door.columnHeight-w.y-point.y)
-          }
+          const x=w.x+point.z*Math.sin(w.heading)-point.x*Math.cos(w.heading)
+          if(soffit){
+             const z=w.z-point.z*Math.cos(w.heading)-point.x*Math.sin(w.heading)
+             gap=Math.min(gap,soffit(x,z)-w.y-point.y)
+          }else if(Math.abs(x-door.center[0])<.17)gap=Math.min(gap,door.platform+door.columnHeight-w.y-point.y)
        }
     })
     return gap
  }
  function check(name,x,z,end,axis='z'){
-    const gate=axis==='x'
-    const up=end<(gate?x:z)
-    w.visit({x,z,yaw:gate?(up?-1:1)*Math.PI/2:up?0:Math.PI})
+    const soffit=typeof axis==='function'?axis:null
+    const gate=axis==='x'||!!soffit
+    const [tx,tz]=Array.isArray(end)?end:axis==='x'?[end,z]:[x,end]
+    const dx=tx-x,dz=tz-z
+    w.visit({x,z,yaw:Math.atan2(dx,-dz)})
     let crownGap=Infinity
     let frames=0,penetration=-1,hi=-1,lo=1,gapHand=1
     const keys={forward:1,right:0,turn:0,fast:false}
     const start=total,from=fingers
     for(let i=0;i<1800;i++){
-       if((w[axis]-end)*(up?1:-1)<=0)keys.forward=0
+       if((w.x-tx)*dx+(w.z-tz)*dz>=0)keys.forward=0
        w.update(1/30,keys)
        const ground=w.footing()
        man.pose(w.time,w.gait,w.motion,ground,w.strideScale,lintelDip(w.x,w.z))
        man.group.updateMatrixWorld(true)
-       if(gate)crownGap=Math.min(crownGap,lintelGap())
+       if(gate)crownGap=Math.min(crownGap,lintelGap(soffit))
        penetration=Math.max(penetration,lining())
        gapHand=Math.min(gapHand,handGap())
        const gap=footGap(ground)
@@ -136,7 +142,7 @@ try{
        frames++
        if(!keys.forward&&!w.motion)break
     }
-    assert.ok(Math.abs(w[axis]-end)<.065,name+' 통행 중단 '+w[axis])
+    assert.ok(Math.hypot(w.x-tx,w.z-tz)<.065,name+' 통행 중단 '+[w.x,w.z]+' → '+[tx,tz])
     if(gate)assert.ok(Number.isFinite(crownGap)&&crownGap>.01,name+' 갓과 문틀 여유 '+crownGap)
     cases.push({name,frames,samples:total-start,coatMm:mm(penetration),hands:fingers-from,handMm:mm(gapHand),footMinMm:mm(lo),footMaxMm:mm(hi),...(gate?{hatGapMm:mm(crownGap)}:{})})
  }
@@ -153,6 +159,19 @@ try{
    assert.ok(Math.abs(floor)<.001,'선 자세에서 양발 접지')
    assert.ok(flexion>0&&flexion<Math.PI/12,'정지 시 무릎 굽힘 15° 이내')
  }
+ function stop(label,visit,soffit){
+    w.visit(visit)
+    for(let i=0;i<18;i++){
+       man.pose(i*.21,0,0,w.footing(),1,lintelDip(w.x,w.z))
+       man.group.updateMatrixWorld(true)
+       const gap=lintelGap(soffit)
+       assert.ok(gap>.01,label+' 정지 자세 '+mm(gap)+' mm')
+    }
+ }
+ if(!buk){
+    const {actorRoutes}=await import('./estates/actor-routes.mjs')
+    await actorRoutes(s,{check,stop,estate})
+ }else{
  check('마당',0,-220,-226)
  check('영제교',0,-143,-157)
  check('월대 오름',2.59,-251,-267)
@@ -165,12 +184,8 @@ try{
  check('원지문 서행',cx+1.53,cz,cx-1.53,'x')
  // A long stop at the threshold is taller than the walking pose.
  for(const delta of [-.46,-.2,0,.2,.46])for(const yaw of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
-    w.visit({x:cx+delta,z:cz,yaw})
-    for(let i=0;i<18;i++){
-       man.pose(i*.21,0,0,w.footing(),1,lintelDip(w.x,w.z))
-       man.group.updateMatrixWorld(true)
-       assert.ok(lintelGap()>.01,'원지문 정지 자세')
-    }
+    stop('원지문',{x:cx+delta,z:cz,yaw})
+ }
  }
  console.table(cases)
  for(const c of cases){
@@ -178,6 +193,6 @@ try{
     assert.ok(c.hands>10000&&c.handMm>0,c.name+' 손과 도포 겹침')
     assert.ok(c.footMinMm> -10&&c.footMaxMm<10,c.name+' 발 지지 오차 1cm 이상')
  }
- fs.mkdirSync('artifacts',{recursive:true})
- fs.writeFileSync('artifacts/actor.json',JSON.stringify(cases,null,2)+'\n')
+ fs.mkdirSync(artifacts,{recursive:true})
+ fs.writeFileSync(artifacts+'actor.json',JSON.stringify(cases,null,2)+'\n')
 }finally{await s.close()}

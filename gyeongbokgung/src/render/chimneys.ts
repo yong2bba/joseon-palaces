@@ -1,3 +1,5 @@
+import {buk} from '../edition'
+import {stack} from './carvings/stack'
 import {gardenFace} from './carvings/amisan'
 import {clayArm,flue,panTiles} from './carvings/flue'
 import {rad,tau,type Building} from '../plan'
@@ -8,6 +10,7 @@ import type {Level} from './roofs'
 import {longevity} from './carvings/longevity'
 
 export function chimney(g:Brush,b:Building,lod:Level){
+ if(!buk)return stack(g,b.height,lod===2)
  if(b.form==='flower')return longevity(g,b,lod)
  const r=b.width*.5,base=terraceBase(b)
  const seq=Number(b.id.split('-')[1]||1)-1

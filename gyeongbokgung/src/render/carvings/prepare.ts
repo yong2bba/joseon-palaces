@@ -1,13 +1,18 @@
 import {prepareShape} from '../brush'
 import {templates} from './chisel'
 import type {Packed} from '../surface'
+import {edition,scene} from '../../edition'
 
 // A new job goes to the next idle worker. The near and distant meshes
 // land in a single cache, with their ArrayBuffers transferred, not copied.
 // No device-specific levels of detail. The fallback uses the same generators.
 export async function prepareCarvings(progress:(fraction:number)=>void){
-   const pending=new Map(templates.map(shape=>[shape.name,shape]))
-   if(pending.size!==templates.length)throw Error('조각 원형명 중복')
+   // The parametric builders share a catalogue. Only bake a pair when
+   // this scene has a placement for it (see scripts/estates/patterns.mjs).
+   const used=edition.carvings&&new Set(edition.carvings.flatMap(name=>[name,name+' 원경']))
+   const shapes=used?templates.filter(shape=>used.has(shape.name)):templates
+   const pending=new Map(shapes.map(shape=>[shape.name,shape]))
+   if(pending.size!==shapes.length||used&&pending.size!==used.size)throw Error('조각 원형명 중복 또는 누락')
    if(!pending.size||typeof Worker==='undefined')return
    const workers:Worker[]=[]
    const names=Array.from(pending.keys())
@@ -18,8 +23,11 @@ export async function prepareCarvings(progress:(fraction:number)=>void){
             if(next<names.length)worker.postMessage(names[next++])
             else if(!pending.size)done()
          }
+         const recipe=scene==='donggwol'?new URL('./donggwol.worker.ts',import.meta.url):
+             scene==='gyeonghuigung'?new URL('./gyeonghuigung.worker.ts',import.meta.url):
+             scene==='deoksugung'?new URL('./deoksugung.worker.ts',import.meta.url):new URL('./stone.worker.ts',import.meta.url)
          for(let i=0;i<3;i++){
-            const worker=new Worker(new URL('./stone.worker.ts',import.meta.url),{type:'module'})
+            const worker=new Worker(recipe,{type:'module'})
             workers.push(worker)
             worker.onmessage=({data}:{data:{name:string,buffers:Packed}})=>{
                const shape=pending.get(data.name)

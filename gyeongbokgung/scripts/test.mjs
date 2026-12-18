@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {palace,buk,entry,dataDir,artifacts} from './palace.mjs'
 import {app,at,route,desktop,landscape,launch,phone,server,state,step,summary} from './browser.mjs'
 
-const src=JSON.parse(fs.readFileSync('data/buildings.json','utf8'))
+const src=JSON.parse(fs.readFileSync(dataDir+'buildings.json','utf8'))
+const itinerary=buk?null:JSON.parse(fs.readFileSync(dataDir+'walks.json','utf8'))[palace]
 const precision=(v,goal,epsilon=.01,note='')=>assert.ok(Math.abs(v-goal)<epsilon,note+' '+v+' ≠ '+goal)
 const length=(p,q)=>Math.hypot(p[0]-q[0],p[2]-q[2])
 const checkIds=async page=>{
@@ -27,17 +29,18 @@ const lakeRoute=[
  ['중석교',-70.442,-421.8],['경회루 동편',-73.18,-421.8],
  ['경회루',-93.48,-421.8],['서편 돌계단',-114.58,-421.8]
 ]
-async function traverse(page,which='axis'){
+async function traverse(page,which='axis',journey){
    const west=which==='west',lake=which==='lake'
-   const from=await at(page,lake?{x:-63.1,z:-421.8,yaw:-Math.PI*.5}:west?{x:-94.55,z:-235,yaw:0}:{x:0,z:-8,yaw:0})
+   const from=await at(page,journey?journey.start:lake?{x:-63.1,z:-421.8,yaw:-Math.PI*.5}:west?{x:-94.55,z:-235,yaw:0}:{x:0,z:-8,yaw:0})
    const result=[]
    let position=from.pos,sectors=0,cameraChecks=0,retractions=0
    // Only the initial location is set directly. Path planning supplies corner
    // coordinates. The virtual clock integrates each physical ArrowUp event.
-   for(const [name,tx,tz] of lake?lakeRoute:west?westRoute:route){
+   for(const [name,tx,tz] of journey?journey.stops:lake?lakeRoute:west?westRoute:route){
       const waypoints=west||lake?[[tx,tz]]:await page.evaluate(to=>palaceTest.path(to),[tx,tz])
       for(const [x,z] of waypoints){
          const dx=x-position[0],dz=z-position[2],d=Math.hypot(dx,dz)
+         if(d<.000001)continue
          await page.evaluate(angle=>palaceTest.aim(angle),Math.atan2(dx,-dz))
          await page.keyboard.down('ArrowUp')
          const scan=await page.evaluate(t=>{
@@ -63,6 +66,7 @@ async function traverse(page,which='axis'){
          precision(position[0],x,.023,name+' 동서');precision(position[2],z,.023,name+' 남북')
       }
       const end=await step(page,.16,true)
+      if(journey?.labels?.[name])assert.equal(end.label,journey.labels[name],'통과 지명 '+name)
       if(name==='근정전 월대')precision(end.height,3.03)
       if(name==='향원정 섬')precision(end.height,.24)
       if(name==='경회루')precision(end.height,.645)
@@ -73,12 +77,67 @@ async function traverse(page,which='axis'){
       result.push({name,position:end.pos,label:end.label,distance:+(end.distance-from.distance).toFixed(3)})
    }
    const d=result.at(-1).distance
-   if(lake)precision(d,51.48,.03,'경회루 횡단')
+   if(journey){
+      assert(d>journey.minimum&&cameraChecks>10,which+' 거리 또는 시점 표본 부족')
+      assert(new Set(result.map(q=>q.label)).size>=2,which+' 지명 변화')
+   }else if(lake)precision(d,51.48,.03,'경회루 횡단')
    else if(west)precision(d,79.3,.03,'수정전 삼문')
    else assert.ok(d>1000&&d<1800&&cameraChecks>900&&retractions>0)
    await checkIds(page)
-   console.log(lake?'경회루 횡단':west?'수정전 삼문 직진':'화살표 종주',d+'m',sectors+'구간',cameraChecks+'시점',retractions+'회 접근 보정')
+   console.log(journey?which:lake?'경회루 횡단':west?'수정전 삼문 직진':'화살표 종주',d+'m',sectors+'구간',cameraChecks+'시점',retractions+'회 접근 보정')
    return {route:result,distance:d,sectors,cameraChecks,retractions}
+}
+// Check actual motion into a plane of a hall or wall. A rectangular
+// obstacle can be rotated. Resolve permitted sliding in its own frame.
+async function surveyKeyboard(page){
+   await checkIds(page)
+   const initial=await state(page),map=await mini(page)
+   assert.equal(initial.label,itinerary.gate)
+   assert.equal(map.hanja,src.find(b=>b.id===itinerary.gate).hanja)
+   const next=await walk(page,'ArrowUp',.8,true)
+   precision(length(initial.pos,next.pos),1.384,.016)
+   assert.ok(next.motion>.95)
+   const changed=await mini(page)
+   assert.notDeepEqual(map.pos,changed.pos)
+   assert.notEqual(map.image,changed.image)
+   assert.equal((await state(page)).keys.forward,0)
+   precision((await step(page,1,false)).motion,0)
+   const collisions=[]
+   for(const [id,side=1,u=0,run=2.2] of itinerary.collisions){
+      const b=src.find(q=>q.id===id)
+      assert(b&&!b.open,id)
+      const a=b.orientation*Math.PI/180,c=Math.cos(a),s=Math.sin(a),d=b.depth/2
+      const pt=v=>[b.center[0]+c*u+s*v,b.center[1]-s*u+c*v]
+      const [x,z]=pt(side*(d+run))
+      const blocked=await page.evaluate(p=>palaceTest.blocked(...p),b.center)
+      assert.equal(blocked,id,'구조물 중심 '+id)
+      await at(page,{x,z,yaw:Math.atan2(-s*side,c*side)},false)
+      const dist=p=>side*((p[0]-b.center[0])*s+(p[2]-b.center[1])*c)-d
+      const stop=await walk(page,'ArrowUp',(run+4)/1.73)
+      const held=await walk(page,'ArrowUp',1)
+      const gap=dist(held.pos)
+      assert(gap>.257&&gap<.343,id+' 벽 간격 '+gap+' 위치 '+held.pos)
+      precision(dist(stop.pos),gap,.012)
+      assert(held.cameraSafe>.99)
+      collisions.push({id,kind:b.structure,gap,position:held.pos})
+   }
+   assert(collisions.some(c=>c.kind==='hall')&&collisions.some(c=>c.kind==='wall'))
+   const stops=await page.evaluate(()=>palaceTest.visits.map(v=>{
+      const {label,cameraSafe,pos}=palaceTest.visit(v,false)
+      return {id:v.id,label,cameraSafe,pos}
+   }))
+   for(const v of stops){
+      assert.equal(v.label,v.id,'초기 시선 '+v.id)
+      assert(v.cameraSafe>.99,'카메라 '+v.id)
+   }
+   await page.keyboard.press('h')
+   const links=await page.locator('.palaces a').evaluateAll(list=>list.map(a=>a.getAttribute('href')))
+   assert.equal(new Set(links).size,4)
+   assert(!links.includes('../'+palace+'/'))
+   await page.keyboard.press('Escape')
+   await at(page,itinerary.gate,false)
+   console.log(palace,src.length+'개 항목 · '+stops.length+'곳 · 충돌·지도·지명·이동 통과')
+   return {records:src.length,stops,collisions,links}
 }
 async function keyboard(page){
    await checkIds(page)
@@ -296,7 +355,7 @@ function traceGlyphs(){
  window.drawnType=()=>({atlas:[...chars].sort().join(''),drawn:[...drawn],bad:[...bad]})
 }
 async function glyphs(page){
- const info=JSON.parse(fs.readFileSync('artifacts/font.json'))
+ const info=JSON.parse(fs.readFileSync(artifacts+'font.json'))
  const actual=await page.evaluate(()=>window.drawnType())
  assert.deepEqual(actual.bad,[],'글꼴 로드 전 또는 다른 글꼴로 그린 글자')
  assert.equal(actual.atlas,info.atlas,'실제 그린 글자와 글꼴 검사 명단')
@@ -382,7 +441,8 @@ async function touch(page,engine){
    for(const v of [phone.viewport,landscape]){
       await page.setViewportSize(v)
       await page.waitForFunction(v=>innerWidth===v.width&&innerHeight===v.height,v)
-      const initial=await at(page,{x:0,z:-80,yaw:0})
+      const pose=buk?{x:0,z:-80,yaw:0}:itinerary.pad
+      const initial=await at(page,pose)
       const before=await mini(page)
       const rects=[]
       for(const sel of ['[data-dir="1"]','[data-dir="2"]','[data-dir="4"]','[data-dir="8"]','#map','#help-open','#recenter']){
@@ -395,7 +455,7 @@ async function touch(page,engine){
          await page.evaluate(()=>window.addEventListener('pointerdown',()=>palaceTest.advance(.72,false),{once:true}))
          await page.touchscreen.tap(f.x,f.y)
          precision(initial.pos[2]-(await state(page)).pos[2],1.73*.72)
-         await at(page,{x:0,z:-80,yaw:0},false)
+         await at(page,pose,false)
       }
       await contact('touchStart',f)
       await page.evaluate(()=>window.dispatchEvent(new Event('resize')))
@@ -444,20 +504,23 @@ async function touch(page,engine){
       await page.locator('#map').tap()
       await page.locator('#atlas').waitFor({state:'visible'})
       await page.locator('#find').tap()
-      await page.locator('#find').fill('아미산 굴뚝')
-      assert.equal(await page.locator('#visits button').count(),4)
+      await page.locator('#find').fill(buk?'아미산 굴뚝':itinerary.hall)
+      if(buk)assert.equal(await page.locator('#visits button').count(),4)
+      else assert.equal(await page.locator('#visits button').first().getAttribute('data-id'),itinerary.hall)
       await page.locator('#walk-mode').tap()
       await page.locator('#visits button').first().tap()
       await page.locator('#follow').waitFor()
       const dist=parseInt(await page.locator('#journey b').innerText())
-      assert.ok(dist>390&&dist<750,'아미산 도보 거리')
+      if(buk)assert.ok(dist>390&&dist<750,'아미산 도보 거리')
+      else assert(dist>itinerary.routes.axis.minimum*.4&&dist<itinerary.routes.axis.minimum*2,'도보 거리 '+dist)
       await page.locator('#cancel-route').tap()
       await page.locator('#jump-mode').tap()
       await page.locator('#clear-find').tap()
-      await page.locator('#visits button').filter({hasText:'근정전'}).tap()
+      const hall=buk?'근정전':itinerary.hall
+      await page.locator('#visits button[data-id="'+hall+'"]').tap()
       await page.locator('#atlas').waitFor({state:'hidden'})
       const end=await state(page)
-      assert.equal(end.label,'근정전')
+      assert.equal(end.label,hall)
       assert.ok(!end.paused)
       results.push({width:v.width,height:v.height,advance:+length(initial.pos,after.pos).toFixed(3),diagonal:true,pinch:true,slide:true,rotate:true,resizeHeld:true,multiTouch:cdp?'CDP Input.dispatchTouchEvent':'DOM PointerEvent (synthetic)',button:rects[0].width})
       console.log('터치',v.width+'×'+v.height,cdp?'CDP':'탭 및 합성 PointerEvent','4방향·동시 누름·밀기·확대·회전·지도 통과')
@@ -486,14 +549,20 @@ async function suite(engine,url){
   try{
     const {page,device,check}=await app(browser,url,desktop,'?test',traceGlyphs)
     results.device=device
-    results.keyboard=await keyboard(page)
+    results.keyboard=buk?await keyboard(page):await surveyKeyboard(page)
     results.controls=await controls(page)
+    if(!buk){
+      results.traversals={}
+      for(const [key,journey] of Object.entries(itinerary.routes))results.traversals[key]=await traverse(page,key,journey)
+      results.font=await glyphs(page)
+    }else{
     results.travel=await travel(page)
     results.directory=await directory(page)
     results.font=await glyphs(page)
     results.passage=await traverse(page)
     results.west=await traverse(page,'west')
     results.lake=await traverse(page,'lake')
+    }
     check()
   }finally{await browser.close()}
   browser=await launch(engine)
@@ -512,11 +581,11 @@ try{
    const log=[]
    for(const engine of ['chromium','webkit']){
       console.log('검증 시작',engine)
-      const result=await suite(engine,s.url)
+      const result=await suite(engine,s.url+entry)
       if(result.skipped)console.warn('이 환경에서 실행 불가',engine,result.skipped)
       log.push(result)
    }
-   fs.writeFileSync('artifacts/test.json',JSON.stringify(log,null,2)+'\n')
+   fs.writeFileSync(artifacts+'test.json',JSON.stringify(log,null,2)+'\n')
    console.log('통과한 브라우저',log.filter(a=>!a.skipped).map(a=>a.engine).join(', '))
    if(process.argv.includes('--require-webkit'))assert.ok(!log.some(row=>row.skipped),'WebKit까지 두 브라우저 모두 필요')
 }finally{await s.close()}

@@ -8,7 +8,7 @@ const {min,max,hypot,sin,cos,PI,abs}=Math
 
 // Three pieces of dark fired clay embracing the meeting of the two roof
 // ridges. The face on the side looks back at the centre of the roof (+z).
-function tablet(s:Stone,y:number,z:number,w:number,h:number,d:number,r:number){
+export function tablet(s:Stone,y:number,z:number,w:number,h:number,d:number,r:number){
    s.tool([-w/2,y-h/2,z-d/2],[w/2,y+h/2,z+d/2],.003,(X,Y,Z)=>{
       const a=abs(X)-w/2+r,b=abs(Y-y)-h/2+r,c=abs(Z-z)-d/2+r
       return hypot(max(0,a),max(0,b),max(0,c))+min(0,max(a,b,c))-r
@@ -190,13 +190,13 @@ function rolled(scales:boolean){
 const curling=rolled(true),plain=rolled(false)
 export function chwidu(g:Brush,b:Building,p:V3,side:number,ridge:number,fine:boolean){
    const full=b.id==='근정전'||b.id==='경회루'
-   const height=full?1.716:b.id==='사정전'?.732:b.form==='arch'||b.form==='stacked'?.812:.632
+   const height=b.survey?.chwidu??(full?1.716:b.id==='사정전'?.732:b.form==='arch'||b.form==='stacked'?.812:.632)
    const crest=full?great:side<0?curling:plain
-   const d=full?1.121:.982*height,w=full?.5:.32*height
+   const d=b.survey?.crestDepth??(full?1.121:.982*height),w=b.survey?.crestWidth??(full?.5:.32*height)
    const angle=-side*PI/2
    const [x,y,z]=p
-   const bottom=y+(full?-.363:.329)*ridge
+   const bottom=b.survey?.ridgeSection?b.survey.ridgeSection[1]-height:y+(full?-.363:.329)*ridge
    const apron=bottom-y+.173
    g.pin(x-side*d*.408,(bottom+y-.133)*.5,z,d*.746,apron,w*.697,0x54544e,Tex.Granite)
-   g.part(fine?crest.near:crest.far,x-side*d*.294,bottom,z,w,height,d,0x686961,Tex.White,1,1,angle)
+   g.part(fine?crest.near:crest.far,x-side*d*.294,bottom,z,w,height,d,b.survey?.glaze?0x315a5c:0x686961,Tex.White,1,1,angle)
 }

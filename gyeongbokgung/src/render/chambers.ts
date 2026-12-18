@@ -1,3 +1,4 @@
+import {buk} from '../edition'
 import {sashes,hung,hanger,sillBand,transoms} from './carvings/domestic'
 import {windowPull} from './carvings/fittings'
 import {chamberField} from './carvings/tablet-cut'
@@ -13,7 +14,7 @@ import type {Level} from './roofs'
 // The royal bedrooms have square posts, light paper screens and an open
 // three-bay daechong. The stone piers of the king's end rooms are exposed.
 export function chamber(b:Building){
-   return b.id==='강녕전'||b.id==='교태전'||b.id==='수정전'||b.form==='annex'||!!b.survey?.daechong
+   return b.id==='강녕전'||b.id==='교태전'||buk&&b.id==='수정전'||b.form==='annex'||!!b.survey?.daechong
 }
 function pier(g:Brush,x:number,z:number,y:number,top:number,w:number,bottom:number){
    const a=(s:number,t:number,lo:boolean):V3=>{
@@ -323,7 +324,7 @@ export function chamberFace(g:Brush,b:Building,xs:number[],side:number,base:numb
    if(b.form==='ritual')return ritualRooms(g,b,xs,side,base,crown,lod)
    if(b.survey?.daechong)return courtRooms(g,b,xs,side,base,crown,lod)
    const h=crown-base,width=xs.at(-1)!-xs[0],front=side===0,lateral=side%2===1
-   const queen=b.id==='교태전',king=b.id==='강녕전',office=b.id==='수정전'
+   const queen=b.id==='교태전',king=b.id==='강녕전',office=buk&&b.id==='수정전'
    if(king&&lateral)return kingPorch(g,b,xs,base,crown,lod)
    const wing=b.form==='annex'
    const block=(l:number,r:number,z:number,y:number,top:number,color:number,tex=Tex.White,u=1,v=1,ao=.918)=>{

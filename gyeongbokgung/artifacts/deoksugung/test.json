@@ -1,0 +1,772 @@
+[
+  {
+    "engine": "chromium",
+    "device": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    "keyboard": {
+      "records": 1296,
+      "stops": [
+        {
+          "id": "대한문",
+          "label": "대한문",
+          "cameraSafe": 1,
+          "pos": [
+            226.165,
+            0,
+            53.65
+          ]
+        },
+        {
+          "id": "금천교",
+          "label": "금천교",
+          "cameraSafe": 1,
+          "pos": [
+            148.42,
+            0,
+            56.155
+          ]
+        },
+        {
+          "id": "중화문",
+          "label": "중화문",
+          "cameraSafe": 1,
+          "pos": [
+            1.46,
+            0,
+            83.502
+          ]
+        },
+        {
+          "id": "중화전",
+          "label": "중화전",
+          "cameraSafe": 1,
+          "pos": [
+            -2.47,
+            0.43100000000000005,
+            35.61
+          ]
+        },
+        {
+          "id": "즉조당",
+          "label": "즉조당",
+          "cameraSafe": 1,
+          "pos": [
+            3.2670000000000003,
+            0.6933463931083678,
+            -42.313
+          ]
+        },
+        {
+          "id": "석어당",
+          "label": "석어당",
+          "cameraSafe": 1,
+          "pos": [
+            23.579,
+            0.1264042272604961,
+            -30.083
+          ]
+        },
+        {
+          "id": "함녕전",
+          "label": "함녕전",
+          "cameraSafe": 1,
+          "pos": [
+            94.804,
+            0.1728037468343968,
+            -21.259999999999998
+          ]
+        },
+        {
+          "id": "경효전",
+          "label": "경효전",
+          "cameraSafe": 1,
+          "pos": [
+            58.109,
+            0,
+            -16.304
+          ]
+        },
+        {
+          "id": "정관헌",
+          "label": "정관헌",
+          "cameraSafe": 1,
+          "pos": [
+            44.58350031456287,
+            2.180999994277954,
+            -73.39311969543081
+          ]
+        },
+        {
+          "id": "석조전",
+          "label": "석조전",
+          "cameraSafe": 1,
+          "pos": [
+            -61.246736431511984,
+            0.000472239705050282,
+            -3.923435783978796
+          ]
+        },
+        {
+          "id": "돈덕전",
+          "label": "돈덕전",
+          "cameraSafe": 1,
+          "pos": [
+            -129.2138890860961,
+            4.7270002365112305,
+            -103.95275435056494
+          ]
+        },
+        {
+          "id": "구성헌",
+          "label": "구성헌",
+          "cameraSafe": 1,
+          "pos": [
+            -46.44125147116227,
+            1.8629468933059676,
+            -83.50331461306706
+          ]
+        },
+        {
+          "id": "중명전",
+          "label": "중명전",
+          "cameraSafe": 1,
+          "pos": [
+            -215.62183693454244,
+            4.855999946594238,
+            -41.262559664789926
+          ]
+        },
+        {
+          "id": "환벽정",
+          "label": "환벽정",
+          "cameraSafe": 1,
+          "pos": [
+            -258.70731786571315,
+            8.011610850168266,
+            -108.88592950801616
+          ]
+        },
+        {
+          "id": "선원전",
+          "label": "선원전",
+          "cameraSafe": 1,
+          "pos": [
+            -190.36225382116228,
+            11.28600025177002,
+            -214.4582419557186
+          ]
+        },
+        {
+          "id": "흥덕전",
+          "label": "흥덕전",
+          "cameraSafe": 1,
+          "pos": [
+            -176.1808703511336,
+            9.574999809265137,
+            -290.8292902316561
+          ]
+        },
+        {
+          "id": "흥복전",
+          "label": "흥복전",
+          "cameraSafe": 1,
+          "pos": [
+            -158.12144400330226,
+            8.402000427246094,
+            -335.4864676727047
+          ]
+        },
+        {
+          "id": "의효전",
+          "label": "의효전",
+          "cameraSafe": 1,
+          "pos": [
+            -97.78732960084166,
+            6.625,
+            -318.45534800286794
+          ]
+        },
+        {
+          "id": "양이재",
+          "label": "양이재",
+          "cameraSafe": 1,
+          "pos": [
+            16.58468797888439,
+            4.052000045776367,
+            -172.01596232691563
+          ]
+        },
+        {
+          "id": "궁내부",
+          "label": "궁내부",
+          "cameraSafe": 1,
+          "pos": [
+            230.06982960330302,
+            0.125,
+            16.220025759536906
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "id": "중화전",
+          "kind": "hall",
+          "gap": 0.26793885297085573,
+          "position": [
+            0,
+            3.074,
+            8.897438852970856
+          ]
+        },
+        {
+          "id": "대한문과 조원문-궁장-001",
+          "kind": "wall",
+          "gap": 0.2977272727274749,
+          "position": [
+            200.94272727272747,
+            0,
+            63.997
+          ]
+        }
+      ],
+      "links": [
+        "../gyeongbokgung/",
+        "../changdeokgung/",
+        "../changgyeonggung/",
+        "../gyeonghuigung/"
+      ]
+    },
+    "controls": {
+      "focus": true,
+      "space": true,
+      "cmdDown": true,
+      "cmdUp": true,
+      "searchContextMenu": true
+    },
+    "traversals": {
+      "axis": {
+        "route": [
+          {
+            "name": "대한문",
+            "position": [
+              200.16499999999976,
+              0.618,
+              52.515999999999515
+            ],
+            "label": "대한문",
+            "distance": 26.025
+          },
+          {
+            "name": "금천교",
+            "position": [
+              138.18999999999852,
+              0.1859997245394579,
+              53.20499999999984
+            ],
+            "label": "금천교",
+            "distance": 88.004
+          },
+          {
+            "name": "조원문",
+            "position": [
+              80.1799999999978,
+              0.194,
+              54.1719999999985
+            ],
+            "label": "조원문",
+            "distance": 146.022
+          },
+          {
+            "name": "중화문 앞",
+            "position": [
+              1.4599999999863797,
+              0,
+              83.50200000000288
+            ],
+            "label": "용강문",
+            "distance": 230.028
+          },
+          {
+            "name": "중화문",
+            "position": [
+              2.1744411826674082e-13,
+              0.86,
+              65.36200000000215
+            ],
+            "label": "중화문",
+            "distance": 248.227
+          },
+          {
+            "name": "중화전 조정",
+            "position": [
+              -3.169031749976479e-26,
+              0.544,
+              31.99999999999454
+            ],
+            "label": "중화전",
+            "distance": 281.589
+          },
+          {
+            "name": "중화전 월대",
+            "position": [
+              -3.3023127979790146e-34,
+              3.0739999999999967,
+              10.420000224876041
+            ],
+            "label": "중화전",
+            "distance": 303.169
+          }
+        ],
+        "distance": 303.169,
+        "sectors": 7,
+        "cameraChecks": 384,
+        "retractions": 0
+      }
+    },
+    "font": {
+      "face": "LXGW WenKai KR Medium",
+      "drawn": 247,
+      "withMap": 247,
+      "covered": 416,
+      "missing": []
+    },
+    "emulation": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "width": 786,
+      "height": 1704,
+      "samples": 4,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    "touch": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "CDP Input.dispatchTouchEvent",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "CDP Input.dispatchTouchEvent",
+        "button": 57.765625
+      }
+    ],
+    "synthetic": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 57.765625
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "device": {
+      "gpu": "Apple GPU",
+      "width": 1280,
+      "height": 800,
+      "samples": 4,
+      "webgl": "WebGL 2.0",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+    },
+    "keyboard": {
+      "records": 1296,
+      "stops": [
+        {
+          "id": "대한문",
+          "label": "대한문",
+          "cameraSafe": 1,
+          "pos": [
+            226.165,
+            0,
+            53.65
+          ]
+        },
+        {
+          "id": "금천교",
+          "label": "금천교",
+          "cameraSafe": 1,
+          "pos": [
+            148.42,
+            0,
+            56.155
+          ]
+        },
+        {
+          "id": "중화문",
+          "label": "중화문",
+          "cameraSafe": 1,
+          "pos": [
+            1.46,
+            0,
+            83.502
+          ]
+        },
+        {
+          "id": "중화전",
+          "label": "중화전",
+          "cameraSafe": 1,
+          "pos": [
+            -2.47,
+            0.43100000000000005,
+            35.61
+          ]
+        },
+        {
+          "id": "즉조당",
+          "label": "즉조당",
+          "cameraSafe": 1,
+          "pos": [
+            3.2670000000000003,
+            0.6933463931083678,
+            -42.313
+          ]
+        },
+        {
+          "id": "석어당",
+          "label": "석어당",
+          "cameraSafe": 1,
+          "pos": [
+            23.579,
+            0.1264042272604961,
+            -30.083
+          ]
+        },
+        {
+          "id": "함녕전",
+          "label": "함녕전",
+          "cameraSafe": 1,
+          "pos": [
+            94.804,
+            0.1728037468343968,
+            -21.259999999999998
+          ]
+        },
+        {
+          "id": "경효전",
+          "label": "경효전",
+          "cameraSafe": 1,
+          "pos": [
+            58.109,
+            0,
+            -16.304
+          ]
+        },
+        {
+          "id": "정관헌",
+          "label": "정관헌",
+          "cameraSafe": 1,
+          "pos": [
+            44.58350031456287,
+            2.180999994277954,
+            -73.39311969543081
+          ]
+        },
+        {
+          "id": "석조전",
+          "label": "석조전",
+          "cameraSafe": 1,
+          "pos": [
+            -61.246736431511984,
+            0.000472239705050282,
+            -3.923435783978796
+          ]
+        },
+        {
+          "id": "돈덕전",
+          "label": "돈덕전",
+          "cameraSafe": 1,
+          "pos": [
+            -129.2138890860961,
+            4.7270002365112305,
+            -103.95275435056494
+          ]
+        },
+        {
+          "id": "구성헌",
+          "label": "구성헌",
+          "cameraSafe": 1,
+          "pos": [
+            -46.44125147116227,
+            1.8629468933059676,
+            -83.50331461306706
+          ]
+        },
+        {
+          "id": "중명전",
+          "label": "중명전",
+          "cameraSafe": 1,
+          "pos": [
+            -215.62183693454244,
+            4.855999946594238,
+            -41.262559664789926
+          ]
+        },
+        {
+          "id": "환벽정",
+          "label": "환벽정",
+          "cameraSafe": 1,
+          "pos": [
+            -258.70731786571315,
+            8.011610850168266,
+            -108.88592950801616
+          ]
+        },
+        {
+          "id": "선원전",
+          "label": "선원전",
+          "cameraSafe": 1,
+          "pos": [
+            -190.36225382116228,
+            11.28600025177002,
+            -214.4582419557186
+          ]
+        },
+        {
+          "id": "흥덕전",
+          "label": "흥덕전",
+          "cameraSafe": 1,
+          "pos": [
+            -176.1808703511336,
+            9.574999809265137,
+            -290.8292902316561
+          ]
+        },
+        {
+          "id": "흥복전",
+          "label": "흥복전",
+          "cameraSafe": 1,
+          "pos": [
+            -158.12144400330226,
+            8.402000427246094,
+            -335.4864676727047
+          ]
+        },
+        {
+          "id": "의효전",
+          "label": "의효전",
+          "cameraSafe": 1,
+          "pos": [
+            -97.78732960084166,
+            6.625,
+            -318.45534800286794
+          ]
+        },
+        {
+          "id": "양이재",
+          "label": "양이재",
+          "cameraSafe": 1,
+          "pos": [
+            16.58468797888439,
+            4.052000045776367,
+            -172.01596232691563
+          ]
+        },
+        {
+          "id": "궁내부",
+          "label": "궁내부",
+          "cameraSafe": 1,
+          "pos": [
+            230.06982960330302,
+            0.125,
+            16.220025759536906
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "id": "중화전",
+          "kind": "hall",
+          "gap": 0.26793885297085573,
+          "position": [
+            0,
+            3.074,
+            8.897438852970856
+          ]
+        },
+        {
+          "id": "대한문과 조원문-궁장-001",
+          "kind": "wall",
+          "gap": 0.2977272727274749,
+          "position": [
+            200.94272727272747,
+            0,
+            63.997
+          ]
+        }
+      ],
+      "links": [
+        "../gyeongbokgung/",
+        "../changdeokgung/",
+        "../changgyeonggung/",
+        "../gyeonghuigung/"
+      ]
+    },
+    "controls": {
+      "focus": true,
+      "space": true,
+      "cmdDown": true,
+      "cmdUp": true,
+      "searchContextMenu": true
+    },
+    "traversals": {
+      "axis": {
+        "route": [
+          {
+            "name": "대한문",
+            "position": [
+              200.16499999999976,
+              0.618,
+              52.515999999999515
+            ],
+            "label": "대한문",
+            "distance": 26.025
+          },
+          {
+            "name": "금천교",
+            "position": [
+              138.18999999999852,
+              0.1859997245394579,
+              53.20499999999984
+            ],
+            "label": "금천교",
+            "distance": 88.004
+          },
+          {
+            "name": "조원문",
+            "position": [
+              80.1799999999978,
+              0.194,
+              54.1719999999985
+            ],
+            "label": "조원문",
+            "distance": 146.022
+          },
+          {
+            "name": "중화문 앞",
+            "position": [
+              1.4599999999863797,
+              0,
+              83.50200000000288
+            ],
+            "label": "용강문",
+            "distance": 230.028
+          },
+          {
+            "name": "중화문",
+            "position": [
+              2.1744411826674082e-13,
+              0.86,
+              65.36200000000215
+            ],
+            "label": "중화문",
+            "distance": 248.227
+          },
+          {
+            "name": "중화전 조정",
+            "position": [
+              -3.169031749976479e-26,
+              0.544,
+              31.99999999999454
+            ],
+            "label": "중화전",
+            "distance": 281.589
+          },
+          {
+            "name": "중화전 월대",
+            "position": [
+              -3.3023127979790146e-34,
+              3.0739999999999967,
+              10.420000224876041
+            ],
+            "label": "중화전",
+            "distance": 303.169
+          }
+        ],
+        "distance": 303.169,
+        "sectors": 7,
+        "cameraChecks": 384,
+        "retractions": 0
+      }
+    },
+    "font": {
+      "face": "LXGW WenKai KR Medium",
+      "drawn": 247,
+      "withMap": 247,
+      "covered": 416,
+      "missing": []
+    },
+    "emulation": {
+      "gpu": "Apple GPU",
+      "width": 786,
+      "height": 1704,
+      "samples": 4,
+      "webgl": "WebGL 2.0",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+    },
+    "touch": [
+      {
+        "width": 393,
+        "height": 852,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 60.515625
+      },
+      {
+        "width": 852,
+        "height": 393,
+        "advance": 1.246,
+        "diagonal": true,
+        "pinch": true,
+        "slide": true,
+        "rotate": true,
+        "resizeHeld": true,
+        "multiTouch": "DOM PointerEvent (synthetic)",
+        "button": 57.765625
+      }
+    ]
+  }
+]

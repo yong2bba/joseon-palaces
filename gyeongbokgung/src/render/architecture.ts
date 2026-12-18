@@ -1,3 +1,6 @@
+import {foundation,redGate,roofless,steppedStand} from './vestiges'
+import {edition} from '../edition'
+import {buildingBase} from '../land'
 import {clockCorner,dial} from './carvings/clock'
 import {stack} from './carvings/stack'
 import {lotusWing} from './carvings/wings'
@@ -15,6 +18,9 @@ import {Tex,paint as p} from './paint'
 import {wall,stair,moonGate,bridgeDeck,wh} from './masonry'
 import {frame,balustrade,column,frontage,sign,timber} from './timber'
 import {radialRoof,roof,type Level} from './roofs'
+
+// Additional construction systems are only requested by their own scene.
+const localBuilder=(await edition.architecture?.())?.default
 
 // 48 stone piers. The inside supports are round and the outer ones are square.
 function* gyeonghoe(g:Brush,b:Building,lod:Level){
@@ -65,13 +71,24 @@ export function build(g:Brush,b:Building,lod:Level){
  finish(buildParts(g,b,lod))
 }
 export function* buildParts(g:Brush,b:Building,lod:Level){
+ g.datum=buildingBase(b)
  g.origin(b)
  for(const {x,z,h} of seasonalStacks(b)){
     g.set(...g.place([x,0,z]),b.orientation*rad)
     stack(g,h,lod===2)
     g.origin(b)
  }
+ const special=localBuilder?.(b)
+ if(special){
+    const parts=special(g,b,lod)
+    if(parts)yield* parts
+    return
+ }
  if(b.structure==='wall')return wall(g,b,lod)
+ if(b.structure==='foundation')return foundation(g,b,lod)
+ if(b.structure==='sundial'&&b.form==='stepped')return steppedStand(g,b,lod)
+ if(b.form==='hongsal')return redGate(g,b,lod)
+ if(b.structure==='service'&&b.roof==='none')return roofless(g,b,lod)
  if(b.survey?.roofSize)return gardenGate(g,b,lod)
  if(b.form==='moon'||b.form==='postern'){
     moonGate(g,b,lod)

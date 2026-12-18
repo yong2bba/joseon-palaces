@@ -1,0 +1,310 @@
+{
+  "railings": [],
+  "stonework": [],
+  "buildings": 1457,
+  "checked": 4371,
+  "totals": [
+    {
+      "level": 0,
+      "buildings": 1457,
+      "faces": 200292,
+      "instances": 2617,
+      "vertices": 279993,
+      "roofs": 1452,
+      "panels": 0
+    },
+    {
+      "level": 1,
+      "buildings": 1457,
+      "faces": 1999674,
+      "instances": 68996,
+      "vertices": 726143,
+      "roofs": 1452,
+      "panels": 167
+    },
+    {
+      "level": 2,
+      "buildings": 1457,
+      "faces": 39524048,
+      "instances": 405277,
+      "vertices": 7551525,
+      "roofs": 1452,
+      "panels": 167
+    }
+  ],
+  "joinedRows": 429,
+  "throughGates": 136,
+  "sharedRoofs": 0,
+  "coveredCorners": 0,
+  "seams": 322,
+  "turns": 0,
+  "checks": 2898,
+  "stepFaces": 48,
+  "courses": [],
+  "water": {
+    "samples": 1161,
+    "clearance": 1.797,
+    "lowest": -2.703
+  },
+  "trusses": [
+    {
+      "id": "자정문",
+      "level": 0,
+      "checked": 144,
+      "clearanceMM": 748.3038
+    },
+    {
+      "id": "숭정문",
+      "level": 1,
+      "checked": 1038,
+      "clearanceMM": 403.9724
+    },
+    {
+      "id": "자정문",
+      "level": 1,
+      "checked": 1238,
+      "clearanceMM": 405.9149
+    },
+    {
+      "id": "건명문",
+      "level": 1,
+      "checked": 1038,
+      "clearanceMM": 354.0372
+    },
+    {
+      "id": "흥화문",
+      "level": 1,
+      "checked": 432,
+      "clearanceMM": 176.0399
+    },
+    {
+      "id": "숭정문",
+      "level": 2,
+      "checked": 1694,
+      "clearanceMM": 375.7501
+    },
+    {
+      "id": "자정문",
+      "level": 2,
+      "checked": 2138,
+      "clearanceMM": 395.764
+    },
+    {
+      "id": "건명문",
+      "level": 2,
+      "checked": 1750,
+      "clearanceMM": 328.2781
+    },
+    {
+      "id": "흥화문",
+      "level": 2,
+      "checked": 2108,
+      "clearanceMM": 159.3532
+    }
+  ],
+  "valleys": 4,
+  "maxSeamErrorMM": 1.3331,
+  "failures": [],
+  "notes": [],
+  "brackets": [
+    {
+      "id": "숭정전",
+      "ganpo": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "instances": [
+        26
+      ]
+    },
+    {
+      "id": "숭정문",
+      "ganpo": [
+        [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        44
+      ],
+      "inside": 18
+    },
+    {
+      "id": "건명문",
+      "ganpo": [
+        [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        40
+      ],
+      "inside": 14
+    },
+    {
+      "id": "흥화문",
+      "ganpo": [
+        [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "instances": [
+        44
+      ],
+      "inside": 18
+    }
+  ],
+  "tablets": [
+    {
+      "id": "숭정전",
+      "boards": 1,
+      "field": [
+        2.845,
+        0.919
+      ],
+      "frame": [
+        3.039,
+        1.113
+      ],
+      "outline": [
+        3.695,
+        1.485
+      ]
+    },
+    {
+      "id": "숭정문",
+      "boards": 1,
+      "field": [
+        1.878,
+        0.687
+      ],
+      "frame": [
+        2.086,
+        0.895
+      ],
+      "outline": [
+        2.086,
+        0.895
+      ]
+    },
+    {
+      "id": "자정문",
+      "boards": 1,
+      "field": [
+        1.552,
+        0.527
+      ],
+      "frame": [
+        1.714,
+        0.689
+      ],
+      "outline": [
+        2.076,
+        0.885
+      ]
+    },
+    {
+      "id": "자정전",
+      "boards": 1,
+      "field": [
+        1.843,
+        0.641
+      ],
+      "frame": [
+        2.013,
+        0.811
+      ],
+      "outline": [
+        2.013,
+        0.811
+      ]
+    },
+    {
+      "id": "태령전",
+      "boards": 1,
+      "field": [
+        1.561,
+        0.518
+      ],
+      "frame": [
+        1.755,
+        0.712
+      ],
+      "outline": [
+        1.989,
+        0.8
+      ]
+    },
+    {
+      "id": "건명문",
+      "boards": 1,
+      "field": [
+        1.855,
+        0.623
+      ],
+      "frame": [
+        2.013,
+        0.781
+      ],
+      "outline": [
+        2.013,
+        0.781
+      ]
+    },
+    {
+      "id": "흥화문",
+      "boards": 1,
+      "field": [
+        2.202,
+        0.718
+      ],
+      "frame": [
+        2.42,
+        0.936
+      ],
+      "outline": [
+        2.42,
+        0.936
+      ]
+    }
+  ],
+  "footings": [],
+  "residence": []
+}

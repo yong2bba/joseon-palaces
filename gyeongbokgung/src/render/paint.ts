@@ -3,6 +3,7 @@ export {Tex,paint,tint} from './palette'
 import * as THREE from 'three'
 import {finish} from './pixels'
 import {ceilingPaintings} from './ceilings'
+import {edition,scene} from '../edition'
 import {hallWindows} from './court-art'
 import {banquetArt} from './banquet-art'
 import {clearSash,jadeLeaf,goldTransom} from './library-art'
@@ -40,19 +41,27 @@ function collect(words:string[],columns:boolean,n:number){
 }
 const tabletColors=new Map(buildings.filter(b=>b.survey?.tablet).map(b=>[b.hanja,b.survey!.tablet!.color]))
 for(const b of buildings)if(b.area==='경회루'&&b.form==='wicket')tabletColors.set(b.hanja,'ink')
-const signed=buildings.filter(b=>b.tier!=='C'&&b.structure!=='bridge'&&b.structure!=='chimney')
+for(const b of buildings)for(const [,name,board] of b.survey?.boards??[])tabletColors.set(name,(board??b.survey!.tablet!).color)
+const signed=buildings.filter(b=>b.hanja!=='不老門'&&b.tier!=='C'&&b.structure!=='bridge'&&b.structure!=='chimney')
 collect(signed.map(b=>b.hanja),true,2)
-collect(signed.filter(b=>b.tier==='A'||b.survey?.daechong||b.survey?.tablet||residencePlaque(b.hanja)).flatMap(b=>b.survey?.eastName?[b.hanja,b.survey.eastName[1]]:[b.hanja]),false,2)
-collect(signed.map(b=>b.signboard??b.hanja),false,4)
+collect(signed.filter(b=>b.tier==='A'||b.survey?.daechong||b.survey?.tablet||residencePlaque(b.hanja)).flatMap(b=>
+   [b.hanja,...b.survey?.eastName?[b.survey.eastName[1]]:[],...(b.survey?.boards??[]).map(([,name])=>name)]),false,2)
+// A page of small Donggwol signs has at least 42 px of height. Keep
+// the larger calligraphy panels at 128 px in every scene.
+const secondary=signed.map(b=>b.signboard??b.hanja)
+const remaining=new Set(secondary.filter(k=>k&&k.length<=5&&!labels.has(k)))
+collect(secondary,false,Math.max(4,Math.ceil(remaining.size/(Tex.Dapdo-Tex.Sign-signPages.length))))
 const libraryVerses=[['稱物納照鏡心彌光','寶花留硏筆墨生香','太華夜碧人聞淸鐘'],['西山朝來致有爽氣','玉樹淩霄雲煙煥采','灑潤含膏雲氣多壽']]
+const signedByKing=(word:string)=>word==='香遠亭'||word==='長安堂'||word==='坤寧閤'||word==='望月樓'||word==='賞春樓'
 const hallVerses=['偶坐南池注水經','閒眠東閣修花史','能招過客飮文字','雲裏帝城雙鳳闕','可釣可畊盤谷序']
 // Only lettering actually painted with the bundled face belongs here.
 // The other boards, ranks and the spring have their own cut strokes.
 export function inscriptions(){
- const verses=['향원정','곤녕합','옥호루'].flatMap(name=>buildings.find(b=>b.id===name)!.survey!.verses!.map(v=>v[1]))
+ const verses=['향원정','곤녕합','옥호루','부용정'].flatMap(name=>buildings.find(b=>b.id===name)?.survey?.verses?.map(v=>v[1])??[])
  const printed=signPages.flat().filter(word=>!vertical(word)&&word!=='乾淸宮'&&word!=='玉壺樓'&&
-     !(tabletColors.has(word)&&hasInscription(word)))
- return [...printed,...libraryVerses.flat(),...hallVerses,...verses,'御筆','XVI','門輝延',...stoneWords.slice(0,2),dialWords].join('')
+     !(tabletColors.has(word)&&(hasInscription(word)||edition.tablets?.[word])))
+ const signature=signPages.some(boards=>boards.some(w=>signedByKing(w)&&tabletColors.has(w)))?'御筆':''
+ return [...printed,...libraryVerses.flat(),...hallVerses,...verses,signature,'XVI','門輝延',...stoneWords.slice(0,2),dialWords,edition.lettering].join('')
 }
 export function plaque(hanja:string){return labels.get(hanja)}
 const N=256
@@ -95,6 +104,7 @@ export function* paintLayers(){
  const pixels=new Uint8Array(N*N*4*layers)
  let layer=0
  function save(source=g){
+  if(layer<Tex.Sign)edition.art?.[layer]?.(source)
   // The atlas repeats at the seam. Leave a transparent guard around
   // foliage so the base of a tuft cannot leak into its sky-facing edge.
   if(layer>=Tex.Leaves&&layer<=Tex.Grass){
@@ -433,7 +443,7 @@ export function* paintLayers(){
  }
  g.restore()
  grain(13,6);save();yield layer/layers
- ceilingPaintings(g,save);yield layer/layers
+ ceilingPaintings(g,save,scene==='donggwol');yield layer/layers
  // The outer meadow uses the same sand aggregate as the inner yards.
  pixels.copyWithin(layer*N*N*4,Tex.Earth*N*N*4,(Tex.Earth+1)*N*N*4)
  layer++
@@ -478,7 +488,7 @@ export function* paintLayers(){
  // Keep the seeded grain sequence on subsequent windows and eaves
  // when the two old flat reliefs move into the separate height atlas.
  for(let i=0;i<2*(21840+N*N);i++)rand()
- hallWindows(g,()=>{grain(21,13);save()});yield layer/layers
+ hallWindows(g,()=>{grain(21,13);save()},scene==='donggwol');yield layer/layers
  banquetArt(g,()=>{grain(28,12);save()});yield layer/layers
  patina(g);save();yield layer/layers
  // Pale mokchang doors with horizontal bands crossing long narrow slats.
@@ -606,13 +616,14 @@ export function* paintLayers(){
  bracketArt(g,()=>{grain(9,7);save()});yield layer/layers
  beamArt(g,save);yield layer/layers
  tabletArt(g,()=>{grain(10,6);save()});yield layer/layers
- pavilionArt(g,buildings.find(b=>b.id==='향원정')!.survey!.verses,()=>{grain(11,7);save()});yield layer/layers
+ pavilionArt(g,buildings.find(b=>b.id==='향원정')?.survey?.verses,()=>{grain(11,7);save()});yield layer/layers
  clearSash(g);grain(12,6);save();yield layer/layers
  // Five inscriptions facing the women's court and three on the corner
  // pavilion. The break is between the two buildings sharing one roof.
- for(const name of ['곤녕합','옥호루']){
-    const inscriptions=buildings.find(b=>b.id===name)!.survey!.verses!
-    const span=256/inscriptions.length
+ const lotus=buildings.find(b=>b.id==='부용정')?.survey?.verses
+ for(const [i,name] of ['곤녕합','옥호루'].entries()){
+    const inscriptions=lotus?lotus.slice(5*i,5*i+5):buildings.find(b=>b.id===name)?.survey?.verses??[]
+    const span=256/Math.max(1,inscriptions.length)
     fill('#ede4d2')
     for(const [slot,[,line]] of inscriptions.entries()){
        g.save();g.translate((slot+.5)*span,0);g.scale(span/34,1)
@@ -687,9 +698,12 @@ export function* paintLayers(){
     g.textAlign='center';g.textBaseline='alphabetic'
     // This face has full brush strokes. Synthetic bold closes the white
     // space in dense forms such as 勤 and 殿 when the board is minified.
+    const sideTitle=word==='賞春樓'||word==='望月樓'
     g.font='73px Bukgwol'
-    if(!inscription(g,word,letter))for(const [i,v] of chars.entries()){
-       const x=word==='香遠亭'?56+i*69:(i+.5)*256/chars.length
+    const local=edition.tablets?.[word]
+    if(local)local(g,letter)
+    else if(!inscription(g,word,letter))for(const [i,v] of chars.entries()){
+       const x=word==='香遠亭'?56+i*69:sideTitle?53+i*71:(i+.5)*256/chars.length
        // The calligraphic em box can sit well above the
        // visual centre. Centre the measured ink, keeping a clear margin.
        const m=g.measureText(v)
@@ -698,7 +712,7 @@ export function* paintLayers(){
        const bias=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5
        g.save()
        g.translate(x,127)
-       g.scale(word==='香遠亭'?.739:.953,(word==='香遠亭'?167:196)/h)
+       g.scale(word==='香遠亭'?.739:sideTitle?.872:.953,(word==='香遠亭'?167:196)/h)
        const y=(a-d)*.5
        g.fillStyle='#100b0b84';g.fillText(v,bias+1.71,y+1.71,231/chars.length)
        g.fillStyle=g.strokeStyle=letter
@@ -706,14 +720,14 @@ export function* paintLayers(){
        g.strokeText(v,bias,y,231/chars.length);g.fillText(v,bias,y,231/chars.length)
        g.restore()
     }
-    if(word==='香遠亭'||word==='長安堂'||word==='坤寧閤'){
+    if(signedByKing(word)){
        g.font='14px Bukgwol'
        g.fillStyle=word==='坤寧閤'?'#f3c776':'#382926'
-       g.save();g.translate(236,17);g.scale(1,2.9)
+       g.save();g.translate(sideTitle?240:236,17);g.scale(sideTitle?1.15:1,sideTitle?5.97:2.9)
        g.fillText('御',0,13);g.fillText('筆',0,28)
        g.restore()
        // Indicate the three seals without imitating their engraving.
-       for(const [x,y] of [[15,138],[14,186],[221,39]]){
+       for(const [x,y] of sideTitle?[]:[[15,138],[14,186],[221,39]]){
           edge('#ae4c2fcc',1.7,x,y,8,27)
           fill('#b7613a87',x+2,y+5,5,18)
        }

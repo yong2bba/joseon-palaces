@@ -8,7 +8,7 @@ const {sin,cos,PI}=Math
 const copper=0x4f4037,lip=0x5c4c3e,edge=0x645044
 // The three cut stones have broad feet and narrower seats. The rear
 // ones are offset by about 108 degrees rather than an equal division.
-const pad=carving('드므 굄돌',(g,fine)=>{
+export const pad=carving('드므 굄돌',(g,fine)=>{
    const n=fine?19:9
    const levels=[[.155,0],[.165,.016],[.167,.072],[.158,.17],[.147,.23],[.139,.246],[.021,.248]]
    for(const [j,[r,y]] of levels.entries()){

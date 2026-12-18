@@ -7,8 +7,8 @@ import {carving,curl,finishBlock,frame,ridge} from './chisel'
 const {sin,cos,abs,PI}=Math
 // Iron socket cast like a head looking up, with the rear folded over the
 // timber. Its underside, not just its profile, is visible from the ground.
-function mask(pearl:boolean){
-   return carving(pearl?'토수 여의주':'토수 치켜든 코',(g,fine)=>{
+export function mask(pearl:boolean,clay=false){
+   return carving(clay?'선정전 녹유 토수':pearl?'토수 여의주':'토수 치켜든 코',(g,fine)=>{
       const s=new Stone([-.179,-.079,-.278],[.358,.474,.553],fine?.0053:.031)
       if(fine)s.reduction=(_x,y,z)=>z<.011||y<.086?2:1
       const b=frame(s)
@@ -52,12 +52,38 @@ function mask(pearl:boolean){
             }
          }
       }
+      if(clay){
+         // The excavated Seonjeongjeon terminal has a shallow peaked
+         // back, a central stud and high leaf-like ridges over both eyes.
+         s.tool([-.139,.126,-.22],[.139,.336,.074],.014,(x,y,z)=>
+            Math.max(abs(x)-.112,abs(z+.081)-.114,y-.303+abs(x)*.313+z*.093,.154-y)-.012)
+         b.oval(0,.327,-.077,.015,.013,.015,.003)
+         b.pen(.004,[0,.28,.057,.017],[0,.33,-.174,.011])
+         for(const k of [-1,1]){
+           b.pen(.009,[.018*k,.243,.155,.021],[.082*k,.288,.109,.021],
+              [.097*k,.302,.061,.023],[.087*k,.337,.014,.011])
+           b.pen(.007,[.088*k,.288,.091,.019],[.119*k,.282,.036,.017],[.119*k,.279,-.199,.015])
+           b.pen(.007,[.093*k,.33,.022,.012],[.077*k,.318,.005,.016],[.084*k,.301,-.014,.013])
+         }
+      }
       if(pearl)b.oval(0,.28,.159,.041,.039,.041,.005)
       else{
          b.oval(0,.243,.161,.058,.035,.041,.006)
          for(const k of [-1,1])b.oval(k*.03,.261,.192,.012,.014,.015,-.003)
       }
       finishBlock(g,s,fine,g=>{
+         if(clay){
+            for(const k of [-1,1]){
+               for(let j=0;j<3;j++){
+                  ridge(g,s,t=>b.top(k*(.012+.029*j+.016*sin(t*PI)),.104-.286*t,.393,.3),.0055,14)
+                  ridge(g,s,t=>b.side(k,.289-.009*j+.044*t,.101-.113*t-j*.018,.195,.184),.004,13)
+               }
+               ridge(g,s,t=>{
+                 const [x,y]=curl(t,-.74,1.231)
+                 return b.side(k,.254+y*.036,.107+x*.037,.191,.18)
+               },.006,24)
+            }
+         }
          for(const k of [-1,1]){
             const side=(y:number,z:number)=>b.side(k,y,z,.161,.155)
             for(let j=0;j<4;j++)ridge(g,s,t=>{
@@ -99,10 +125,10 @@ const collar=carving('토수 뒤 감잡이',(g,fine)=>{
       }
    }
 },8)
-export function tosu(g:Brush,b:Building,a:V3,u:number,v:number,thick:number,scale:number,fine:boolean){
-   const top=b.id==='근정전'||b.id==='경회루',socket=top?pearl:nose
-   const size=top?1:b.id==='광화문'||b.form==='stacked'?.919:Math.min(1,.655+scale*.189)
-   const [w,h,d]=top?[.233,.328,.404]:[.24,.301,.399]
+export function tosu(g:Brush,b:Building,a:V3,u:number,v:number,thick:number,scale:number,fine:boolean,custom?:ReturnType<typeof mask>){
+   const top=b.id==='근정전'||b.id==='경회루',socket=custom??(top?pearl:nose)
+   const size=top||b.survey?.tosu?1:b.id==='광화문'||b.form==='stacked'?.919:Math.min(1,.655+scale*.189)
+   const [w,h,d]=b.survey?.tosu??(top?[.233,.328,.404]:[.24,.301,.399])
    const ang=.219,r=cos(ang),t=sin(ang),dx=u/Math.SQRT2,dz=v/Math.SQRT2
    const base:V3=[a[0]+dx*.181*size,a[1]-thick*1.399,a[2]+dz*.181*size]
    const axis=(x:number,y:number,z:number):V3=>[dz*x+dx*(z*r-y*t),y*r+z*t,-dx*x+dz*(z*r-y*t)]
@@ -110,6 +136,13 @@ export function tosu(g:Brush,b:Building,a:V3,u:number,v:number,thick:number,scal
       const q=axis(0,y*size,z*size)
       return [q[0]+base[0],q[1]+base[1],q[2]+base[2]]
    }
-   g.stamp(fine?socket.near:socket.far,p(-.46*h,.192),axis(w*size,0,0),axis(0,h*size,0),axis(0,0,d*size),0x696458,Tex.Iron)
-   g.stamp(fine?collar.near:collar.far,base,axis(size,0,0),axis(0,size,0),axis(0,0,size),0xffffff)
+   // Short sockets must still cover the iron collar on the corner beam.
+   const noseAt=custom?.067:b.id==='숭문당'?d*.391:.192
+   g.stamp(fine?socket.near:socket.far,p(-.46*h,noseAt),axis(w*size,0,0),axis(0,h*size,0),axis(0,0,d*size),b.survey?.glaze?0x3d827e:0x696458,b.survey?.glaze?Tex.Glaze:Tex.Iron)
+   if(custom){
+      // The tenon is inside the glazed shell and reaches back to the
+      // sloping end of the sarae, behind the fascia.
+      g.stamp('cube',p(-.019,-.189),axis(.194,0,0),axis(0,.198,0),axis(0,0,.369),0x784130,Tex.Wood)
+      g.stamp('cube',p(0,-.088),axis(.223,0,0),axis(0,.25,0),axis(0,0,.086),0x3a6661,Tex.Iron)
+   }else g.stamp(fine?collar.near:collar.far,base,axis(size,0,0),axis(0,size,0),axis(0,0,size),0xffffff)
 }
